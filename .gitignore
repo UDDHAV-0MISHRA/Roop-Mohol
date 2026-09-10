@@ -25,3 +25,15 @@ replay_pid*
 
 .idea
 */target/
+*/node_modules/
+*.package-lock.json
+*/package-lock.json
+*.lock
+*/.env
+*/.env.development
+*/.env.production
+*/.env.local
+*/.vscode
+*/.next
+*.next
+.next
