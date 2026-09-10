@@ -1,0 +1,126 @@
+import React, { useEffect, useState } from 'react';
+import { Container, Box, Typography, Chip } from '@mui/material';
+import { useParams, Link } from 'react-router-dom';
+import { PageContainer } from '../../../components/layout/PageContainer/PageContainer';
+import { ProductGrid } from '../../../components/product/ProductGrid/ProductGrid';
+import { ErrorState } from '../../../components/common/ErrorState/ErrorState';
+import { categoryService } from '../services/categoryService';
+import { productService } from '../../products/services/productService';
+import { Category } from '../../../types/category';
+import { Product } from '../../../types/product';
+
+export const CategoryDetailsPage: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+
+  const [category, setCategory] = useState<Category | null>(null);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!slug) return;
+    const fetchCategoryData = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const cat = await categoryService.getCategoryBySlug(slug);
+        setCategory(cat);
+
+        const prodRes = await productService.getProducts({
+          category: slug,
+          size: 24,
+        });
+        setProducts(prodRes.content);
+      } catch (err: any) {
+        setError(err.message || 'Failed to load category');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCategoryData();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [slug]);
+
+  if (error || (!loading && !category)) {
+    return (
+      <PageContainer>
+        <Container maxWidth="xl" sx={{ py: 8 }}>
+          <ErrorState
+            title="Category Not Found"
+            message="The requested cosmetics category could not be located."
+          />
+        </Container>
+      </PageContainer>
+    );
+  }
+
+  return (
+    <PageContainer>
+      <Container maxWidth="xl" sx={{ py: 4 }}>
+        {/* Breadcrumb */}
+        <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
+          <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+            Home
+          </Typography>
+          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+          <Typography component={Link} to="/categories" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+            Categories
+          </Typography>
+          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+          <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
+            {category?.name || 'Category'}
+          </Typography>
+        </Box>
+
+        {/* Category Header */}
+        <Box sx={{ mb: 4, textAlign: 'center' }}>
+          <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.12em' }}>
+            CATEGORY SPOTLIGHT
+          </Typography>
+          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', sm: '2.75rem' }, color: '#1C1A1A', mb: 1 }}>
+            {category?.name}
+          </Typography>
+          {category?.description && (
+            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 680, mx: 'auto', mb: 2 }}>
+              {category.description}
+            </Typography>
+          )}
+
+          {/* Subcategories list */}
+          {category?.children && category.children.length > 0 && (
+            <Box sx={{ display: 'flex', gap: 1, justifyContent: 'center', flexWrap: 'wrap', mt: 2 }}>
+              {category.children.map((sub) => (
+                <Chip
+                  key={sub.id}
+                  component={Link}
+                  to={`/categories/${sub.slug}`}
+                  label={sub.name}
+                  clickable
+                  sx={{
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #EAE3DD',
+                    fontWeight: 600,
+                    '&:hover': {
+                      backgroundColor: '#FDF0ED',
+                      borderColor: '#B86B60',
+                      color: '#B86B60',
+                    },
+                  }}
+                />
+              ))}
+            </Box>
+          )}
+        </Box>
+
+        {/* Product Grid */}
+        <ProductGrid
+          products={products}
+          loading={loading}
+          emptyTitle={`No products currently listed in ${category?.name || 'this category'}`}
+          emptyDescription="Check back soon as we continuously curate new luxury cosmetics into this department."
+        />
+      </Container>
+    </PageContainer>
+  );
+};

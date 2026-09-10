@@ -1,0 +1,14 @@
+package com.roopmohol.collection.repository;
+
+import com.roopmohol.collection.entity.CollectionProduct;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface CollectionProductRepository extends JpaRepository<CollectionProduct, Long> {
+    List<CollectionProduct> findByCollectionIdOrderByDisplayOrderAsc(Long collectionId);
+    void deleteByCollectionId(Long collectionId);
+    boolean existsByCollectionIdAndProductId(Long collectionId, Long productId);
+}
