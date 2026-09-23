@@ -92,3 +92,29 @@ button {
 .pulse-whatsapp {
   animation: pulseGlow 2s infinite;
 }
+
+/* Mobile Responsive Layout & Viewport Overflow Safety */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px; /* Decreases base font size on mobile view */
+  }
+
+  body {
+    font-size: 0.9rem;
+  }
+
+  html, body, #root {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .admin-header-title {
+    font-size: 0.95rem;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+
