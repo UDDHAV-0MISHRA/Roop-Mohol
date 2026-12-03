@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { TextField, useTheme, useMediaQuery } from '@mui/material';
 
-export const Input = forwardRef(({ size, sx, ...props }, ref) => {
+export const Input = forwardRef(({ size, sx, InputLabelProps, ...props }, ref) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const effectiveSize = size || (isMobile ? 'small' : 'medium');
@@ -12,6 +12,10 @@ export const Input = forwardRef(({ size, sx, ...props }, ref) => {
       variant="outlined"
       fullWidth
       size={effectiveSize}
+      InputLabelProps={{
+        shrink: true,
+        ...InputLabelProps,
+      }}
       {...props}
       sx={{
         '& .MuiOutlinedInput-root': {
@@ -74,7 +78,8 @@ export const Input = forwardRef(({ size, sx, ...props }, ref) => {
           }),
           '&::placeholder': {
             textAlign: 'left',
-            opacity: 0.7,
+            opacity: 0.45,
+            color: (t) => t.palette.text.secondary,
           },
         },
         '& input': {
@@ -82,14 +87,16 @@ export const Input = forwardRef(({ size, sx, ...props }, ref) => {
         },
         '& input::placeholder': {
           textAlign: 'left',
-          opacity: 0.7,
+          opacity: 0.45,
+          color: (t) => t.palette.text.secondary,
         },
         '& textarea': {
           textAlign: 'left',
         },
         '& textarea::placeholder': {
           textAlign: 'left',
-          opacity: 0.7,
+          opacity: 0.45,
+          color: (t) => t.palette.text.secondary,
         },
         '& .MuiInputBase-multiline': {
           padding: '11px !important',

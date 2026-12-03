@@ -21,6 +21,7 @@ import { ProductPrice } from '../../../components/product/ProductPrice/ProductPr
 import { ProductBadges } from '../../../components/product/ProductBadges/ProductBadges';
 import { ProductFeatures } from '../../../components/product/ProductFeatures/ProductFeatures';
 import { ProductEnquiryModal } from '../../../components/product/ProductEnquiry/ProductEnquiryModal';
+import { WhatsAppWelcomeModal } from '../../../components/product/WhatsAppWelcome/WhatsAppWelcomeModal';
 import { ProductGrid } from '../../../components/product/ProductGrid/ProductGrid';
 import { ErrorState } from '../../../components/common/ErrorState/ErrorState';
 import { productService } from '../services/productService';
@@ -36,6 +37,7 @@ export const ProductDetailsPage = () => {
   const [error, setError] = useState(null);
 
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
+  const [whatsAppModalOpen, setWhatsAppModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
 
   useEffect(() => {
@@ -102,9 +104,13 @@ export const ProductDetailsPage = () => {
 
   const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
   const whatsAppOrderUrl = getProductWhatsAppUrl(
-    selectedVariant ? `${product.name} (${selectedVariant.variantName}: ${selectedVariant.variantValue})` : product.name,
-    currentPrice,
-    currentUrl
+    product,
+    currentUrl,
+    undefined,
+    {
+      price: currentPrice,
+      variant: selectedVariant,
+    }
   );
 
   const handleShare = async () => {
@@ -300,10 +306,7 @@ export const ProductDetailsPage = () => {
             {/* Desktop Action Buttons */}
             <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 2, mb: 4 }}>
               <Button
-                component="a"
-                href={whatsAppOrderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => setWhatsAppModalOpen(true)}
                 variant="contained"
                 size="large"
                 startIcon={<WhatsAppIcon sx={{ fontSize: 24 }} />}
@@ -389,10 +392,7 @@ export const ProductDetailsPage = () => {
           </Button>
 
           <Button
-            component="a"
-            href={whatsAppOrderUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => setWhatsAppModalOpen(true)}
             variant="contained"
             fullWidth
             startIcon={<WhatsAppIcon sx={{ fontSize: 22 }} />}
@@ -415,6 +415,14 @@ export const ProductDetailsPage = () => {
           onClose={() => setEnquiryModalOpen(false)}
           productId={product.id}
           productName={product.name}
+        />
+
+        {/* WhatsApp Welcome & Product Viewed Modal */}
+        <WhatsAppWelcomeModal
+          open={whatsAppModalOpen}
+          onClose={() => setWhatsAppModalOpen(false)}
+          product={product}
+          whatsAppUrl={whatsAppOrderUrl}
         />
 
         {/* Share Copy Notification */}

@@ -16,20 +16,26 @@ import {
   MenuItem,
   Pagination,
   Tooltip,
+  InputBase,
 } from '@mui/material';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import SearchIcon from '@mui/icons-material/Search';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { Button } from '../../../components/common/Button/Button';
 import { Modal } from '../../../components/common/Modal/Modal';
 import { Input } from '../../../components/common/Input/Input';
 import { enquiryService } from '../../../features/enquiries/services/enquiryService';
 import { buildWhatsAppUrl } from '../../../components/layout/WhatsAppButton/WhatsAppButton';
+import { SortableHeaderCell } from '../../components/SortableHeaderCell';
+import { sortTableData } from '../../utils/sortUtils';
 
 export const AdminEnquiriesPage = () => {
   const [enquiries, setEnquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusTab, setStatusTab] = useState('ALL');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortState, setSortState] = useState({ field: 'createdAt', direction: 'desc' });
 
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
@@ -45,7 +51,7 @@ export const AdminEnquiriesPage = () => {
     setLoading(true);
     try {
       const statusParam = statusTab === 'ALL' ? undefined : statusTab;
-      const res = await enquiryService.getEnquiriesAdmin(statusParam, page, 15);
+      const res = await enquiryService.getEnquiriesAdmin(statusParam, page, 25);
       setEnquiries(res.content);
       setTotalPages(res.totalPages);
       setTotalElements(res.totalElements);
@@ -60,6 +66,10 @@ export const AdminEnquiriesPage = () => {
     fetchEnquiries();
   }, [statusTab, page]);
 
+  const handleSort = (field, direction) => {
+    setSortState({ field, direction });
+  };
+
   const handleOpenDetail = (enq) => {
     setSelectedEnquiry(enq);
     setNewStatus(enq.status);
@@ -71,8 +81,15 @@ export const AdminEnquiriesPage = () => {
     setUpdating(true);
     try {
       await enquiryService.updateStatus(selectedEnquiry.id, newStatus, adminNotes);
+      // Requirement 2: Preserve exact row position in state without moving to the bottom
+      setEnquiries((prev) =>
+        prev.map((e) =>
+          e.id === selectedEnquiry.id
+            ? { ...e, status: newStatus, adminNotes }
+            : e
+        )
+      );
       setSelectedEnquiry(null);
-      fetchEnquiries();
     } catch (err) {
       console.error(err);
     } finally {
@@ -84,11 +101,27 @@ export const AdminEnquiriesPage = () => {
     if (!window.confirm('Delete this customer inquiry?')) return;
     try {
       await enquiryService.deleteEnquiry(id);
-      fetchEnquiries();
+      setEnquiries((prev) => prev.filter((e) => e.id !== id));
     } catch (err) {
       console.error(err);
     }
   };
+
+  // Filter enquiries by search
+  const filteredEnquiries = enquiries.filter((e) => {
+    if (!searchTerm.trim()) return true;
+    const term = searchTerm.toLowerCase();
+    return (
+      e.customerName?.toLowerCase().includes(term) ||
+      e.phone?.toLowerCase().includes(term) ||
+      e.email?.toLowerCase().includes(term) ||
+      e.productName?.toLowerCase().includes(term) ||
+      e.message?.toLowerCase().includes(term)
+    );
+  });
+
+  // Sort enquiries
+  const sortedEnquiries = sortTableData(filteredEnquiries, sortState.field, sortState.direction);
 
   return (
     <Box>
@@ -104,7 +137,7 @@ export const AdminEnquiriesPage = () => {
       {/* Tabs Filter */}
       <Paper
         sx={{
-          mb: 3,
+          mb: 2,
           borderRadius: 3,
           border: (theme) => `1px solid ${theme.palette.divider}`,
           backgroundColor: (theme) => theme.palette.background.paper,
@@ -127,6 +160,38 @@ export const AdminEnquiriesPage = () => {
         </Tabs>
       </Paper>
 
+      {/* Search Bar */}
+      <Paper
+        sx={{
+          p: 0,
+          pl: 2,
+          mb: 3,
+          borderRadius: '24px',
+          border: (theme) => `1px solid ${theme.palette.divider}`,
+          display: 'flex',
+          alignItems: 'center',
+          backgroundColor: (theme) => theme.palette.background.paper,
+        }}
+      >
+        <SearchIcon sx={{ color: 'text.secondary', mr: 1 }} />
+        <InputBase
+          placeholder="Search inquiries by customer name, phone, email, or message..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          fullWidth
+          sx={{
+            fontSize: '0.9rem',
+            color: (theme) => theme.palette.text.primary,
+            '& .MuiInputBase-input': {
+              padding: '11px !important',
+            },
+            '& input::placeholder': {
+              textAlign: 'left',
+            },
+          }}
+        />
+      </Paper>
+
       {/* Enquiries Table */}
       <Paper
         sx={{
@@ -145,16 +210,37 @@ export const AdminEnquiriesPage = () => {
               }}
             >
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Customer</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Contact Info</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Product Question</TableCell>
+                <SortableHeaderCell
+                  label="Customer"
+                  field="customerName"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Contact Info"
+                  field="phone"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Product Question"
+                  field="productName"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
                 <TableCell sx={{ fontWeight: 700 }}>Status</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Date</TableCell>
+                <SortableHeaderCell
+                  label="Date"
+                  field="createdAt"
+                  type="date"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
                 <TableCell align="right" sx={{ fontWeight: 700 }}>Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {enquiries.map((enq) => (
+              {sortedEnquiries.map((enq) => (
                 <TableRow key={enq.id} hover>
                   <TableCell sx={{ fontWeight: 600 }}>{enq.customerName}</TableCell>
                   <TableCell>

@@ -9,5 +9,6 @@ import java.util.List;
 @Repository
 public interface BannerRepository extends JpaRepository<HomepageBanner, Long> {
     List<HomepageBanner> findByIsActiveTrueOrderByDisplayOrderAsc();
+    List<HomepageBanner> findAllByOrderByDisplayOrderAscIdAsc();
     List<HomepageBanner> findAllByOrderByDisplayOrderAsc();
 }

@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { Card, CardContent, Box, Typography, IconButton, Tooltip } from '@mui/material';
+import { Card, CardContent, Box, Typography, IconButton, Tooltip, Button } from '@mui/material';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { Link } from 'react-router-dom';
 import { ProductPrice } from '../ProductPrice/ProductPrice';
 import { ProductBadges } from '../ProductBadges/ProductBadges';
 import { getProductWhatsAppUrl } from '../../layout/WhatsAppButton/WhatsAppButton';
+import { WhatsAppWelcomeModal } from '../WhatsAppWelcome/WhatsAppWelcomeModal';
 
 export const ProductCard = ({ product }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
 
   const fallbackImage = 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80';
   const primaryImg = product.primaryImageUrl || fallbackImage;
@@ -17,7 +19,7 @@ export const ProductCard = ({ product }) => {
     ? `${window.location.origin}/products/${product.slug}`
     : `/products/${product.slug}`;
 
-  const whatsAppUrl = getProductWhatsAppUrl(product.name, product.price, productUrl);
+  const whatsAppUrl = getProductWhatsAppUrl(product, productUrl);
 
   return (
     <Card
@@ -51,25 +53,30 @@ export const ProductCard = ({ product }) => {
 
       {/* WhatsApp Quick Order Floating Action Button */}
       <Box sx={{ position: 'absolute', top: 10, right: 10, zIndex: 2 }}>
-        <Tooltip title="Order on WhatsApp" arrow>
+        <Tooltip title="Welcome & Order on WhatsApp (8617456310)" arrow placement="left">
           <IconButton
-            component="a"
-            href={whatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setWelcomeOpen(true);
+            }}
             size="small"
+            aria-label="Order on WhatsApp"
             sx={{
-              backgroundColor: 'rgba(255, 255, 255, 0.92)',
-              backdropFilter: 'blur(4px)',
-              color: '#25D366',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              backgroundColor: '#25D366',
+              color: '#FFFFFF',
+              width: 32,
+              height: 32,
+              boxShadow: '0 3px 10px rgba(37, 211, 102, 0.4)',
+              transition: 'all 0.25s ease',
               '&:hover': {
-                backgroundColor: '#25D366',
-                color: '#FFFFFF',
+                backgroundColor: '#1EBE5D',
+                transform: 'scale(1.12)',
+                boxShadow: '0 5px 14px rgba(37, 211, 102, 0.6)',
               },
             }}
           >
-            <WhatsAppIcon sx={{ fontSize: 18 }} />
+            <WhatsAppIcon sx={{ fontSize: 19 }} />
           </IconButton>
         </Tooltip>
       </Box>
@@ -171,8 +178,48 @@ export const ProductCard = ({ product }) => {
               Only {product.stockQuantity} left in stock!
             </Typography>
           )}
+
+          {/* WhatsApp Order Action Button */}
+          <Box sx={{ mt: 1.5 }}>
+            <Button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setWelcomeOpen(true);
+              }}
+              variant="outlined"
+              size="small"
+              fullWidth
+              startIcon={<WhatsAppIcon sx={{ fontSize: 16 }} />}
+              sx={{
+                borderColor: '#25D366',
+                color: '#25D366',
+                fontWeight: 600,
+                fontSize: { xs: '0.725rem', sm: '0.775rem' },
+                py: 0.5,
+                borderRadius: 2,
+                textTransform: 'none',
+                transition: 'all 0.2s ease',
+                '&:hover': {
+                  backgroundColor: '#25D366',
+                  color: '#FFFFFF',
+                  borderColor: '#25D366',
+                },
+              }}
+            >
+              Order on WhatsApp
+            </Button>
+          </Box>
         </Box>
       </CardContent>
+
+      {/* WhatsApp Welcome & Product Viewed Dialog */}
+      <WhatsAppWelcomeModal
+        open={welcomeOpen}
+        onClose={() => setWelcomeOpen(false)}
+        product={product}
+        whatsAppUrl={whatsAppUrl}
+      />
     </Card>
   );
 };

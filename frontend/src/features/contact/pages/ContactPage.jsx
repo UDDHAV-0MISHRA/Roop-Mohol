@@ -87,10 +87,10 @@ export const ContactPage = () => {
                 <LocationOnOutlinedIcon sx={{ color: '#B86B60', fontSize: 28 }} />
                 <Box>
                   <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-                    Flagship Store &amp; Headquarters
+                    Store Address &amp; Location
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    Heritage House, Park Mansions, Park Street, Kolkata, WB 700016
+                    Village – Chakaltore, District – Purulia, PIN – 723201
                   </Typography>
                 </Box>
               </Box>
@@ -99,10 +99,10 @@ export const ContactPage = () => {
                 <PhoneOutlinedIcon sx={{ color: '#B86B60', fontSize: 28 }} />
                 <Box>
                   <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
-                    Concierge Helpline
+                    Contact Number
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    +91 98765 43210 (Mon – Sat, 10 AM – 8 PM)
+                    8617456310 (+91 8617456310)
                   </Typography>
                 </Box>
               </Box>
@@ -149,7 +149,7 @@ export const ContactPage = () => {
 
               {success ? (
                 <Alert severity="success" sx={{ mb: 2 }}>
-                  Thank you! Your message has been received. Our beauty advisor will get in touch with you shortly.
+                  Thank you! Your message has been received. Our team will get in touch with you shortly.
                 </Alert>
               ) : (
                 <Box component="form" onSubmit={handleSubmit(onSubmit)} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -164,7 +164,6 @@ export const ContactPage = () => {
 
                   <Input
                     label="WhatsApp / Phone Number *"
-                    placeholder="+91 98765 43210"
                     {...register('phone')}
                     error={!!errors.phone}
                     helperText={errors.phone?.message}

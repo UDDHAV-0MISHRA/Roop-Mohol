@@ -1,9 +1,15 @@
 import { axiosInstance } from '../../../services/api/axiosInstance';
 
 export const productService = {
-  getProducts: async (params) => {
+  getProducts: async (params = {}) => {
+    const formattedParams = { ...params };
+    ['categoryId', 'categoryIds', 'brandId', 'brandIds', 'category', 'categories', 'brand', 'brands'].forEach((key) => {
+      if (Array.isArray(formattedParams[key])) {
+        formattedParams[key] = formattedParams[key].filter((v) => v !== null && v !== undefined && v !== '').join(',');
+      }
+    });
     const response = await axiosInstance.get('/products', {
-      params,
+      params: formattedParams,
     });
     return response.data.data;
   },

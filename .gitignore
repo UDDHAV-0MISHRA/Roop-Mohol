@@ -35,5 +35,6 @@ replay_pid*
 */.env.local
 */.vscode
 */.next
-*.next
 .next
+dist/
+*/dist/

@@ -23,10 +23,13 @@ import AddIcon from '@mui/icons-material/Add';
 import { Link } from 'react-router-dom';
 import { Button } from '../../../components/common/Button/Button';
 import { dashboardService } from '../services/dashboardService';
+import { SortableHeaderCell } from '../../components/SortableHeaderCell';
+import { sortTableData } from '../../utils/sortUtils';
 
 export const DashboardPage = () => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [sortState, setSortState] = useState({ field: 'createdAt', direction: 'desc' });
 
   useEffect(() => {
     dashboardService
@@ -35,6 +38,10 @@ export const DashboardPage = () => {
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
+
+  const handleSort = (field, direction) => {
+    setSortState({ field, direction });
+  };
 
   const kpis = [
     {
@@ -194,15 +201,36 @@ export const DashboardPage = () => {
             <Table size="small">
               <TableHead sx={{ backgroundColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : (theme.palette.subtle || '#FAF7F5') }}>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700 }}>Customer</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Contact</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Product</TableCell>
+                  <SortableHeaderCell
+                    label="Customer"
+                    field="customerName"
+                    currentSort={sortState}
+                    onSort={handleSort}
+                  />
+                  <SortableHeaderCell
+                    label="Contact"
+                    field="phone"
+                    currentSort={sortState}
+                    onSort={handleSort}
+                  />
+                  <SortableHeaderCell
+                    label="Product"
+                    field="productName"
+                    currentSort={sortState}
+                    onSort={handleSort}
+                  />
                   <TableCell sx={{ fontWeight: 700 }}>Status</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Date</TableCell>
+                  <SortableHeaderCell
+                    label="Date"
+                    field="createdAt"
+                    type="date"
+                    currentSort={sortState}
+                    onSort={handleSort}
+                  />
                 </TableRow>
               </TableHead>
               <TableBody>
-                {stats.recentEnquiries.map((enq) => (
+                {sortTableData(stats.recentEnquiries, sortState.field, sortState.direction).map((enq) => (
                   <TableRow key={enq.id} hover>
                     <TableCell sx={{ fontWeight: 600 }}>{enq.customerName}</TableCell>
                     <TableCell>

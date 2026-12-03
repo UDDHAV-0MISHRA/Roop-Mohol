@@ -13,20 +13,28 @@ import {
   IconButton,
   Alert,
   Tooltip,
+  InputBase,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import SearchIcon from '@mui/icons-material/Search';
 import { Button } from '../../../components/common/Button/Button';
 import { Modal } from '../../../components/common/Modal/Modal';
 import { Input } from '../../../components/common/Input/Input';
 import { collectionService } from '../../../features/collections/services/collectionService';
+import { SortableHeaderCell } from '../../components/SortableHeaderCell';
+import { AdminImageUpload } from '../../components/AdminImageUpload';
+import { sortTableData } from '../../utils/sortUtils';
 
 export const AdminCollectionsPage = () => {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCollection, setEditingCollection] = useState(null);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortState, setSortState] = useState({ field: 'displayOrder', direction: 'asc' });
 
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
@@ -54,6 +62,10 @@ export const AdminCollectionsPage = () => {
     fetchCollections();
   }, []);
 
+  const handleSort = (field, direction) => {
+    setSortState({ field, direction });
+  };
+
   const handleOpenCreate = () => {
     setEditingCollection(null);
     setName('');
@@ -68,11 +80,11 @@ export const AdminCollectionsPage = () => {
 
   const handleOpenEdit = (col) => {
     setEditingCollection(col);
-    setName(col.name);
-    setSlug(col.slug);
+    setName(col.name || '');
+    setSlug(col.slug || '');
     setDescription(col.description || '');
     setBannerImageUrl(col.bannerImageUrl || '');
-    setDisplayOrder(col.displayOrder || 0);
+    setDisplayOrder(col.displayOrder ?? 0);
     setIsActive(Boolean(col.isActive));
     setError(null);
     setModalOpen(true);
@@ -95,13 +107,17 @@ export const AdminCollectionsPage = () => {
       };
 
       if (editingCollection) {
-        await collectionService.updateCollection(editingCollection.id, payload);
+        const updated = await collectionService.updateCollection(editingCollection.id, payload);
+        // Requirement 2: Preserve exact row position in state without moving to the bottom
+        setCollections((prev) =>
+          prev.map((c) => (c.id === editingCollection.id ? { ...c, ...updated } : c))
+        );
       } else {
-        await collectionService.createCollection(payload);
+        const created = await collectionService.createCollection(payload);
+        setCollections((prev) => [created, ...prev]);
       }
 
       setModalOpen(false);
-      fetchCollections();
     } catch (err) {
       setError(err.message || 'Failed to save collection');
     } finally {
@@ -113,21 +129,35 @@ export const AdminCollectionsPage = () => {
     if (!window.confirm('Delete this collection edit?')) return;
     try {
       await collectionService.deleteCollection(id);
-      fetchCollections();
+      setCollections((prev) => prev.filter((c) => c.id !== id));
     } catch (err) {
       console.error(err);
     }
   };
 
+  // Filter collections by search
+  const filteredCollections = collections.filter((c) => {
+    if (!searchTerm.trim()) return true;
+    const term = searchTerm.toLowerCase();
+    return (
+      c.name?.toLowerCase().includes(term) ||
+      c.slug?.toLowerCase().includes(term) ||
+      c.description?.toLowerCase().includes(term)
+    );
+  });
+
+  // Sort collections
+  const sortedCollections = sortTableData(filteredCollections, sortState.field, sortState.direction);
+
   return (
     <Box>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
         <Box>
           <Typography variant="h4" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
             Signature Collections
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Curate thematic edits (e.g. Royal Bridal Glam, Clean Beauty, Festive Radiance).
+            Curate thematic edits (e.g. Royal Bridal Glam, Clean Beauty, Festive Radiance). ({collections.length} edits)
           </Typography>
         </Box>
         <Button
@@ -140,6 +170,38 @@ export const AdminCollectionsPage = () => {
           New Collection
         </Button>
       </Box>
+
+      {/* Search Bar */}
+      <Paper
+        sx={{
+          p: 0,
+          pl: 2,
+          mb: 3,
+          borderRadius: '24px',
+          border: (theme) => `1px solid ${theme.palette.divider}`,
+          display: 'flex',
+          alignItems: 'center',
+          backgroundColor: (theme) => theme.palette.background.paper,
+        }}
+      >
+        <SearchIcon sx={{ color: 'text.secondary', mr: 1 }} />
+        <InputBase
+          placeholder="Search collections by name or slug..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          fullWidth
+          sx={{
+            fontSize: '0.9rem',
+            color: (theme) => theme.palette.text.primary,
+            '& .MuiInputBase-input': {
+              padding: '11px !important',
+            },
+            '& input::placeholder': {
+              textAlign: 'left',
+            },
+          }}
+        />
+      </Paper>
 
       <Paper
         sx={{
@@ -158,16 +220,32 @@ export const AdminCollectionsPage = () => {
               }}
             >
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Collection</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Slug</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Order</TableCell>
+                <SortableHeaderCell
+                  label="Collection"
+                  field="name"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Slug"
+                  field="slug"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Order"
+                  field="displayOrder"
+                  type="number"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
                 <TableCell sx={{ fontWeight: 700 }}>Products</TableCell>
                 <TableCell sx={{ fontWeight: 700 }}>Active</TableCell>
                 <TableCell align="right" sx={{ fontWeight: 700 }}>Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {collections.map((col) => (
+              {sortedCollections.map((col) => (
                 <TableRow key={col.id} hover>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -197,8 +275,8 @@ export const AdminCollectionsPage = () => {
                   </TableCell>
                   <TableCell sx={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>{col.slug}</TableCell>
                   <TableCell>{col.displayOrder}</TableCell>
-                  <TableCell>{col.productCount || 0}</TableCell>
-                  <TableCell>{col.isActive ? 'Active' : 'Draft'}</TableCell>
+                  <TableCell>{col.products?.length ?? col.productCount ?? 0} items</TableCell>
+                  <TableCell>{col.isActive ? 'Active' : 'Hidden'}</TableCell>
                   <TableCell align="right">
                     <Tooltip title="Edit Collection" arrow enterDelay={200}>
                       <IconButton size="small" onClick={() => handleOpenEdit(col)}>
@@ -213,6 +291,14 @@ export const AdminCollectionsPage = () => {
                   </TableCell>
                 </TableRow>
               ))}
+
+              {sortedCollections.length === 0 && !loading && (
+                <TableRow>
+                  <TableCell colSpan={6} sx={{ textAlign: 'center', py: 4, color: 'text.secondary' }}>
+                    No collections found matching your search.
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </TableContainer>
@@ -245,11 +331,14 @@ export const AdminCollectionsPage = () => {
             onChange={(e) => setSlug(e.target.value)}
           />
 
-          <Input
-            label="Banner Image URL"
-            placeholder="https://..."
+          {/* Unified Collection Banner Upload & Preview Component */}
+          <AdminImageUpload
+            label="Collection Banner Image"
             value={bannerImageUrl}
-            onChange={(e) => setBannerImageUrl(e.target.value)}
+            onChange={setBannerImageUrl}
+            previewHeight={110}
+            aspectRatio="16/9"
+            helperText="Upload wide collection banner. If editing, existing banner is preserved if no new file is chosen."
           />
 
           <Input
@@ -272,7 +361,7 @@ export const AdminCollectionsPage = () => {
               Cancel
             </Button>
             <Button type="submit" variant="contained" color="primary" loading={saving} size="small">
-              Save Collection
+              {editingCollection ? 'Update Collection' : 'Save Collection'}
             </Button>
           </Box>
         </Box>

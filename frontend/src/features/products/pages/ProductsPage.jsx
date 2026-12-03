@@ -50,12 +50,27 @@ export const ProductsPage = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [totalElements, setTotalElements] = useState(0);
 
+  // Helper to parse numeric ID array parameters from URL (e.g. ?categoryId=1,2 or ?brandId=3,4)
+  const parseIdArrayParam = (paramName) => {
+    const values = [
+      ...searchParams.getAll(paramName),
+      ...searchParams.getAll(paramName + 's'),
+      ...searchParams.getAll(paramName + 'Id'),
+      ...searchParams.getAll(paramName + 'Ids'),
+    ];
+    if (values.length === 0) return [];
+    return values
+      .flatMap((v) => v.split(','))
+      .map((s) => Number(s.trim()))
+      .filter((n) => !isNaN(n) && n > 0);
+  };
+
   // Filter & Search states (initialized from URL params)
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
   const debouncedSearch = useDebounce(searchTerm, 400);
 
-  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || '');
-  const [selectedBrand, setSelectedBrand] = useState(searchParams.get('brand') || '');
+  const [selectedCategoryIds, setSelectedCategoryIds] = useState(() => parseIdArrayParam('category'));
+  const [selectedBrandIds, setSelectedBrandIds] = useState(() => parseIdArrayParam('brand'));
   const [priceRange, setPriceRange] = useState([0, 10000]);
   const [inStockOnly, setInStockOnly] = useState(searchParams.get('inStock') === 'true');
   const [sortOption, setSortOption] = useState(searchParams.get('sort') || 'newest');
@@ -69,6 +84,86 @@ export const ProductsPage = () => {
     brandService.getBrands().then(setBrands).catch(console.error);
   }, []);
 
+  // Convert any slug-based category or brand in initial URL into IDs once data is loaded
+  useEffect(() => {
+    if (categories.length > 0) {
+      const rawCategories = [
+        ...searchParams.getAll('category'),
+        ...searchParams.getAll('categories'),
+      ];
+      if (rawCategories.length > 0) {
+        const matchedIds = rawCategories
+          .flatMap((v) => v.split(','))
+          .map((s) => s.trim().toLowerCase())
+          .map((term) => {
+            const num = Number(term);
+            if (!isNaN(num) && num > 0) return num;
+            const found = categories.find((c) => c.slug.toLowerCase() === term);
+            return found ? found.id : null;
+          })
+          .filter(Boolean);
+
+        if (matchedIds.length > 0) {
+          setSelectedCategoryIds((prev) => Array.from(new Set([...prev, ...matchedIds])));
+        }
+      }
+    }
+  }, [categories, searchParams]);
+
+  useEffect(() => {
+    if (brands.length > 0) {
+      const rawBrands = [
+        ...searchParams.getAll('brand'),
+        ...searchParams.getAll('brands'),
+      ];
+      if (rawBrands.length > 0) {
+        const matchedIds = rawBrands
+          .flatMap((v) => v.split(','))
+          .map((s) => s.trim().toLowerCase())
+          .map((term) => {
+            const num = Number(term);
+            if (!isNaN(num) && num > 0) return num;
+            const found = brands.find((b) => b.slug.toLowerCase() === term);
+            return found ? found.id : null;
+          })
+          .filter(Boolean);
+
+        if (matchedIds.length > 0) {
+          setSelectedBrandIds((prev) => Array.from(new Set([...prev, ...matchedIds])));
+        }
+      }
+    }
+  }, [brands, searchParams]);
+
+  // Synchronize URL parameters with filter state using numeric IDs
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (debouncedSearch) params.set('search', debouncedSearch);
+    if (selectedCategoryIds.length > 0) params.set('categoryId', selectedCategoryIds.join(','));
+    if (selectedBrandIds.length > 0) params.set('brandId', selectedBrandIds.join(','));
+    if (priceRange[0] > 0) params.set('minPrice', String(priceRange[0]));
+    if (priceRange[1] < 10000) params.set('maxPrice', String(priceRange[1]));
+    if (inStockOnly) params.set('inStock', 'true');
+    if (sortOption && sortOption !== 'newest') params.set('sort', sortOption);
+    if (currentPage > 0) params.set('page', String(currentPage + 1));
+
+    setSearchParams(params, { replace: true });
+  }, [debouncedSearch, selectedCategoryIds, selectedBrandIds, priceRange, inStockOnly, sortOption, currentPage, setSearchParams]);
+
+  // Expand parent categories to also include their child subcategory IDs for product matching
+  const effectiveCategoryIds = useMemo(() => {
+    if (selectedCategoryIds.length === 0) return [];
+    const ids = new Set(selectedCategoryIds);
+    selectedCategoryIds.forEach((catId) => {
+      categories.forEach((cat) => {
+        if (cat.parentId === catId) {
+          ids.add(cat.id);
+        }
+      });
+    });
+    return Array.from(ids);
+  }, [selectedCategoryIds, categories]);
+
   // Fetch Products when filters or debounced search change
   useEffect(() => {
     const fetchProducts = async () => {
@@ -76,8 +171,8 @@ export const ProductsPage = () => {
       try {
         const response = await productService.getProducts({
           search: debouncedSearch || undefined,
-          category: selectedCategory || undefined,
-          brand: selectedBrand || undefined,
+          categoryId: effectiveCategoryIds.length > 0 ? effectiveCategoryIds.join(',') : undefined,
+          brandId: selectedBrandIds.length > 0 ? selectedBrandIds.join(',') : undefined,
           minPrice: priceRange[0] > 0 ? priceRange[0] : undefined,
           maxPrice: priceRange[1] < 10000 ? priceRange[1] : undefined,
           inStock: inStockOnly || undefined,
@@ -97,12 +192,36 @@ export const ProductsPage = () => {
     };
 
     fetchProducts();
-  }, [debouncedSearch, selectedCategory, selectedBrand, priceRange, inStockOnly, sortOption, currentPage]);
+  }, [debouncedSearch, effectiveCategoryIds, selectedBrandIds, priceRange, inStockOnly, sortOption, currentPage]);
+
+  const handleToggleCategory = (catId) => {
+    setCurrentPage(0);
+    setSelectedCategoryIds((prev) =>
+      prev.includes(catId) ? prev.filter((id) => id !== catId) : [...prev, catId]
+    );
+  };
+
+  const handleSelectAllCategories = () => {
+    setCurrentPage(0);
+    setSelectedCategoryIds([]);
+  };
+
+  const handleToggleBrand = (brandId) => {
+    setCurrentPage(0);
+    setSelectedBrandIds((prev) =>
+      prev.includes(brandId) ? prev.filter((id) => id !== brandId) : [...prev, brandId]
+    );
+  };
+
+  const handleSelectAllBrands = () => {
+    setCurrentPage(0);
+    setSelectedBrandIds([]);
+  };
 
   const handleClearFilters = () => {
     setSearchTerm('');
-    setSelectedCategory('');
-    setSelectedBrand('');
+    setSelectedCategoryIds([]);
+    setSelectedBrandIds([]);
     setPriceRange([0, 10000]);
     setInStockOnly(false);
     setSortOption('newest');
@@ -113,48 +232,126 @@ export const ProductsPage = () => {
   const hasActiveFilters = useMemo(() => {
     return (
       searchTerm.length > 0 ||
-      selectedCategory.length > 0 ||
-      selectedBrand.length > 0 ||
+      selectedCategoryIds.length > 0 ||
+      selectedBrandIds.length > 0 ||
       priceRange[0] > 0 ||
       priceRange[1] < 10000 ||
       inStockOnly
     );
-  }, [searchTerm, selectedCategory, selectedBrand, priceRange, inStockOnly]);
+  }, [searchTerm, selectedCategoryIds, selectedBrandIds, priceRange, inStockOnly]);
+
+  const activeFilterCount = useMemo(() => {
+    let count = 0;
+    if (searchTerm) count += 1;
+    count += selectedCategoryIds.length;
+    count += selectedBrandIds.length;
+    if (priceRange[0] > 0 || priceRange[1] < 10000) count += 1;
+    if (inStockOnly) count += 1;
+    return count;
+  }, [searchTerm, selectedCategoryIds, selectedBrandIds, priceRange, inStockOnly]);
+
+  const filterListScrollbar = {
+    maxHeight: 220,
+    overflowY: 'auto',
+    pr: 0.5,
+    '&::-webkit-scrollbar': {
+      width: '4px',
+    },
+    '&::-webkit-scrollbar-track': {
+      backgroundColor: '#F5F0EB',
+      borderRadius: '4px',
+    },
+    '&::-webkit-scrollbar-thumb': {
+      backgroundColor: '#D1C7BD',
+      borderRadius: '4px',
+      '&:hover': {
+        backgroundColor: '#B86B60',
+      },
+    },
+  };
 
   // Render Filter Form (Reused for both desktop sidebar and mobile bottom sheet)
   const renderFilterContent = () => (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       {/* Categories Filter */}
       <Box>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, letterSpacing: '0.04em' }}>
-          Categories
-        </Typography>
-        <FormGroup>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, letterSpacing: '0.04em' }}>
+            Categories
+          </Typography>
+          {selectedCategoryIds.length > 0 && (
+            <Typography
+              variant="caption"
+              onClick={handleSelectAllCategories}
+              sx={{
+                color: '#B86B60',
+                cursor: 'pointer',
+                fontWeight: 600,
+                fontSize: '0.75rem',
+                '&:hover': { textDecoration: 'underline' },
+              }}
+            >
+              Clear ({selectedCategoryIds.length})
+            </Typography>
+          )}
+        </Box>
+        <FormGroup sx={filterListScrollbar}>
           <FormControlLabel
             control={
               <Checkbox
-                checked={selectedCategory === ''}
-                onChange={() => setSelectedCategory('')}
+                checked={selectedCategoryIds.length === 0}
+                onChange={handleSelectAllCategories}
                 size="small"
                 sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
               />
             }
-            label={<Typography variant="body2">All Categories</Typography>}
+            label={
+              <Typography variant="body2" sx={{ fontWeight: selectedCategoryIds.length === 0 ? 600 : 400 }}>
+                All Categories
+              </Typography>
+            }
+            sx={{ m: 0, py: 0.25 }}
           />
-          {categories.map((cat) => (
-            <FormControlLabel
-              key={cat.id}
-              control={
-                <Checkbox
-                  checked={selectedCategory === cat.slug}
-                  onChange={() => setSelectedCategory(selectedCategory === cat.slug ? '' : cat.slug)}
-                  size="small"
-                  sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
-                />
-              }
-              label={<Typography variant="body2">{cat.name}</Typography>}
-            />
-          ))}
+          {categories.map((cat) => {
+            const isChecked = selectedCategoryIds.includes(cat.id);
+            return (
+              <FormControlLabel
+                key={cat.id}
+                control={
+                  <Checkbox
+                    checked={isChecked}
+                    onChange={() => handleToggleCategory(cat.id)}
+                    size="small"
+                    sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
+                  />
+                }
+                label={
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontWeight: isChecked ? 600 : 400,
+                        color: isChecked ? '#1C1A1A' : '#4A423D',
+                      }}
+                    >
+                      {cat.name}
+                    </Typography>
+                    {cat.productCount !== undefined && (
+                      <Typography variant="caption" sx={{ color: '#8A807A', ml: 1 }}>
+                        ({cat.productCount})
+                      </Typography>
+                    )}
+                  </Box>
+                }
+                sx={{
+                  m: 0,
+                  py: 0.25,
+                  borderRadius: 1,
+                  '&:hover': { backgroundColor: 'rgba(184, 107, 96, 0.04)' },
+                }}
+              />
+            );
+          })}
         </FormGroup>
       </Box>
 
@@ -162,35 +359,76 @@ export const ProductsPage = () => {
 
       {/* Brands Filter */}
       <Box>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, letterSpacing: '0.04em' }}>
-          Brands
-        </Typography>
-        <FormGroup>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, letterSpacing: '0.04em' }}>
+            Brands
+          </Typography>
+          {selectedBrandIds.length > 0 && (
+            <Typography
+              variant="caption"
+              onClick={handleSelectAllBrands}
+              sx={{
+                color: '#B86B60',
+                cursor: 'pointer',
+                fontWeight: 600,
+                fontSize: '0.75rem',
+                '&:hover': { textDecoration: 'underline' },
+              }}
+            >
+              Clear ({selectedBrandIds.length})
+            </Typography>
+          )}
+        </Box>
+        <FormGroup sx={filterListScrollbar}>
           <FormControlLabel
             control={
               <Checkbox
-                checked={selectedBrand === ''}
-                onChange={() => setSelectedBrand('')}
+                checked={selectedBrandIds.length === 0}
+                onChange={handleSelectAllBrands}
                 size="small"
                 sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
               />
             }
-            label={<Typography variant="body2">All Brands</Typography>}
+            label={
+              <Typography variant="body2" sx={{ fontWeight: selectedBrandIds.length === 0 ? 600 : 400 }}>
+                All Brands
+              </Typography>
+            }
+            sx={{ m: 0, py: 0.25 }}
           />
-          {brands.map((b) => (
-            <FormControlLabel
-              key={b.id}
-              control={
-                <Checkbox
-                  checked={selectedBrand === b.slug}
-                  onChange={() => setSelectedBrand(selectedBrand === b.slug ? '' : b.slug)}
-                  size="small"
-                  sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
-                />
-              }
-              label={<Typography variant="body2">{b.name}</Typography>}
-            />
-          ))}
+          {brands.map((b) => {
+            const isChecked = selectedBrandIds.includes(b.id);
+            return (
+              <FormControlLabel
+                key={b.id}
+                control={
+                  <Checkbox
+                    checked={isChecked}
+                    onChange={() => handleToggleBrand(b.id)}
+                    size="small"
+                    sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
+                  />
+                }
+                label={
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontWeight: isChecked ? 600 : 400,
+                      color: isChecked ? '#1C1A1A' : '#4A423D',
+                    }}
+                  >
+                    {b.name}
+                  </Typography>
+                }
+                sx={{
+                  m: 0,
+                  py: 0.25,
+                  borderRadius: 1,
+                  '&:hover': { backgroundColor: 'rgba(184, 107, 96, 0.04)' },
+                }}
+              />
+            );
+          })}
         </FormGroup>
       </Box>
 
@@ -312,7 +550,7 @@ export const ProductsPage = () => {
                 flexGrow: 1,
               }}
             >
-              Filters {hasActiveFilters && '(Active)'}
+              Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
             </Button>
 
             {/* Sort Dropdown */}
@@ -344,31 +582,39 @@ export const ProductsPage = () => {
                 label={`Search: "${searchTerm}"`}
                 onDelete={() => setSearchTerm('')}
                 size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60' }}
+                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
               />
             )}
-            {selectedCategory && (
-              <Chip
-                label={`Category: ${categories.find((c) => c.slug === selectedCategory)?.name || selectedCategory}`}
-                onDelete={() => setSelectedCategory('')}
-                size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60' }}
-              />
-            )}
-            {selectedBrand && (
-              <Chip
-                label={`Brand: ${brands.find((b) => b.slug === selectedBrand)?.name || selectedBrand}`}
-                onDelete={() => setSelectedBrand('')}
-                size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60' }}
-              />
-            )}
+            {selectedCategoryIds.map((id) => {
+              const cat = categories.find((c) => c.id === id);
+              return (
+                <Chip
+                  key={`cat-${id}`}
+                  label={`Category: ${cat ? cat.name : `ID: ${id}`}`}
+                  onDelete={() => handleToggleCategory(id)}
+                  size="small"
+                  sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
+                />
+              );
+            })}
+            {selectedBrandIds.map((id) => {
+              const b = brands.find((item) => item.id === id);
+              return (
+                <Chip
+                  key={`brand-${id}`}
+                  label={`Brand: ${b ? b.name : `ID: ${id}`}`}
+                  onDelete={() => handleToggleBrand(id)}
+                  size="small"
+                  sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
+                />
+              );
+            })}
             {(priceRange[0] > 0 || priceRange[1] < 10000) && (
               <Chip
                 label={`Price: ${formatPrice(priceRange[0])} - ${formatPrice(priceRange[1])}`}
                 onDelete={() => setPriceRange([0, 10000])}
                 size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60' }}
+                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
               />
             )}
             {inStockOnly && (
@@ -376,7 +622,7 @@ export const ProductsPage = () => {
                 label="In Stock Only"
                 onDelete={() => setInStockOnly(false)}
                 size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60' }}
+                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
               />
             )}
             <Chip
@@ -384,7 +630,7 @@ export const ProductsPage = () => {
               onClick={handleClearFilters}
               size="small"
               variant="outlined"
-              sx={{ borderColor: '#B86B60', color: '#B86B60' }}
+              sx={{ borderColor: '#B86B60', color: '#B86B60', fontWeight: 600 }}
             />
           </Box>
         )}

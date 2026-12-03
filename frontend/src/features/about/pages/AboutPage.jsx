@@ -11,15 +11,59 @@ export const AboutPage = () => {
       <Container maxWidth="lg" sx={{ py: 6 }}>
         <Box sx={{ textAlign: 'center', mb: 6 }}>
           <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
-            HAUTE BEAUTY HERITAGE
+            ABOUT ROOPMOHOL
           </Typography>
           <Typography variant="h1" sx={{ fontSize: { xs: '2.25rem', md: '3.25rem' }, color: '#1C1A1A', mb: 2 }}>
-            The Story of ROOPMOHOL
+            Welcome to ROOPMOHOL
+          </Typography>
+          <Typography variant="h5" sx={{ maxWidth: 760, mx: 'auto', lineHeight: 1.6, color: '#B86B60', fontWeight: 600, mb: 2 }}>
+            Trendy Imitation Jewellery 💍, all types of Branded Cosmetics 💅, and all types of Gift Items 🎁 are available here.
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 720, mx: 'auto', lineHeight: 1.8 }}>
-            Named after the opulent palace of regal beauty, <strong>ROOPMOHOL</strong> is founded on the belief that modern cosmetics should combine royal grace, dermatological purity, and rich cultural glamour.
+            At <strong>ROOPMOHOL</strong>, we bring together elegance, authentic branded beauty essentials, and captivating gift selections designed to brighten every special celebration.
           </Typography>
         </Box>
+
+        {/* Portfolio & Details Card */}
+        <Paper
+          sx={{
+            p: { xs: 3, md: 4 },
+            mb: 6,
+            borderRadius: 3,
+            border: '1px solid #EAE3DD',
+            backgroundColor: '#FAF7F5',
+          }}
+        >
+          <Grid container spacing={3} alignItems="center">
+            <Grid item xs={12} md={7}>
+              <Typography variant="h5" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, mb: 1.5, color: '#1C1A1A' }}>
+                Our Portfolio
+              </Typography>
+              <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.8, mb: 2, fontSize: '1.05rem' }}>
+                We work with trendy Imitation Jewellery, Branded Cosmetics, and all types of Gift Items.
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                Whether you are seeking statement jewellery for weddings, certified genuine skincare and makeup formulations, or heartfelt gifting items, our portfolio offers quality, variety, and unmatched style.
+              </Typography>
+            </Grid>
+            <Grid item xs={12} md={5}>
+              <Box sx={{ p: 2.5, borderRadius: 2, backgroundColor: '#FFFFFF', border: '1px solid #EAE3DD' }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#B86B60', mb: 1, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  Business &amp; Contact Info
+                </Typography>
+                <Typography variant="body2" sx={{ mb: 1, color: '#1C1A1A', fontWeight: 500 }}>
+                  <strong>Address:</strong> Village – Chakaltore, District – Purulia, PIN – 723201
+                </Typography>
+                <Typography variant="body2" sx={{ mb: 1, color: '#1C1A1A', fontWeight: 500 }}>
+                  <strong>Contact:</strong> 8617456310 (+91 8617456310)
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#1C1A1A', fontWeight: 500 }}>
+                  <strong>WhatsApp:</strong> Available for instant enquiries &amp; customer orders
+                </Typography>
+              </Box>
+            </Grid>
+          </Grid>
+        </Paper>
 
         <Grid container spacing={4} alignItems="center" sx={{ mb: 8 }}>
           <Grid item xs={12} md={6}>
@@ -36,13 +80,13 @@ export const AboutPage = () => {
           </Grid>
           <Grid item xs={12} md={6}>
             <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', sm: '2.25rem' }, mb: 2 }}>
-              Purity, Pigment &amp; Prestige
+              Quality, Variety &amp; Trust
             </Typography>
             <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.8, mb: 2 }}>
-              Every formulation presented at ROOPMOHOL is tested for authentic efficacy and skin safety. We source directly from prestigious international houses and heritage South Asian cosmetic masters.
+              Every item at ROOPMOHOL is curated with care. We offer authentic branded cosmetics, trendy imitation jewellery that complements all occasions, and a versatile selection of gift items.
             </Typography>
             <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.8 }}>
-              Whether you are preparing for a grand wedding ceremony or seeking daily clinical clarity, our curated edits empower your unique radiance.
+              Visit us in Chakaltore, Purulia or reach out directly on WhatsApp and phone for immediate assistance, shade consultations, or gift recommendations.
             </Typography>
           </Grid>
         </Grid>
@@ -56,7 +100,7 @@ export const AboutPage = () => {
                 100% Authentic Guarantee
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Certified original batch imports with verified batch numbers and direct brand distributor authenticity certificates.
+                Genuine branded cosmetics and high-grade imitation jewellery crafted with exquisite design and durability.
               </Typography>
             </Paper>
           </Grid>
@@ -65,10 +109,10 @@ export const AboutPage = () => {
             <Paper sx={{ p: 4, borderRadius: 3, border: '1px solid #EAE3DD', textAlign: 'center', height: '100%' }}>
               <SpaIcon sx={{ color: '#B86B60', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
-                Skin-First Formulations
+                Curated Collections
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Non-comedogenic, dermatologically evaluated ingredients that treat, nourish, and respect your natural skin barrier.
+                A rich variety of bridal &amp; party jewellery, daily cosmetics, and exquisite gifts tailored to your needs.
               </Typography>
             </Paper>
           </Grid>
@@ -77,10 +121,10 @@ export const AboutPage = () => {
             <Paper sx={{ p: 4, borderRadius: 3, border: '1px solid #EAE3DD', textAlign: 'center', height: '100%' }}>
               <AutoAwesomeIcon sx={{ color: '#1C1A1A', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
-                Personalized Artistry
+                Personalized Care
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Our in-house beauty consultants and WhatsApp concierge ensure you receive precise shade matching tailored to your skin tone.
+                Call or message us at 8617456310 on WhatsApp for instant assistance, fast answers, and personal recommendations.
               </Typography>
             </Paper>
           </Grid>

@@ -14,20 +14,29 @@ import {
   MenuItem,
   Alert,
   Tooltip,
+  InputBase,
+  Chip,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import SearchIcon from '@mui/icons-material/Search';
 import { Button } from '../../../components/common/Button/Button';
 import { Modal } from '../../../components/common/Modal/Modal';
 import { Input } from '../../../components/common/Input/Input';
 import { categoryService } from '../../../features/categories/services/categoryService';
+import { SortableHeaderCell } from '../../components/SortableHeaderCell';
+import { AdminImageUpload } from '../../components/AdminImageUpload';
+import { sortTableData } from '../../utils/sortUtils';
 
 export const AdminCategoriesPage = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState(null);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortState, setSortState] = useState({ field: 'displayOrder', direction: 'asc' });
 
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
@@ -56,6 +65,10 @@ export const AdminCategoriesPage = () => {
     fetchCategories();
   }, []);
 
+  const handleSort = (field, direction) => {
+    setSortState({ field, direction });
+  };
+
   const handleOpenCreate = () => {
     setEditingCategory(null);
     setName('');
@@ -71,12 +84,12 @@ export const AdminCategoriesPage = () => {
 
   const handleOpenEdit = (cat) => {
     setEditingCategory(cat);
-    setName(cat.name);
-    setSlug(cat.slug);
+    setName(cat.name || '');
+    setSlug(cat.slug || '');
     setDescription(cat.description || '');
     setImageUrl(cat.imageUrl || '');
     setParentId(cat.parentId || null);
-    setDisplayOrder(cat.displayOrder || 0);
+    setDisplayOrder(cat.displayOrder ?? 0);
     setIsActive(Boolean(cat.isActive));
     setError(null);
     setModalOpen(true);
@@ -100,13 +113,17 @@ export const AdminCategoriesPage = () => {
       };
 
       if (editingCategory) {
-        await categoryService.updateCategory(editingCategory.id, payload);
+        const updated = await categoryService.updateCategory(editingCategory.id, payload);
+        // Requirement 2: Preserve exact row position in state without moving to the bottom
+        setCategories((prev) =>
+          prev.map((c) => (c.id === editingCategory.id ? { ...c, ...updated } : c))
+        );
       } else {
-        await categoryService.createCategory(payload);
+        const created = await categoryService.createCategory(payload);
+        setCategories((prev) => [created, ...prev]);
       }
 
       setModalOpen(false);
-      fetchCategories();
     } catch (err) {
       setError(err.message || 'Failed to save category');
     } finally {
@@ -118,21 +135,35 @@ export const AdminCategoriesPage = () => {
     if (!window.confirm('Delete this category?')) return;
     try {
       await categoryService.deleteCategory(id);
-      fetchCategories();
+      setCategories((prev) => prev.filter((c) => c.id !== id));
     } catch (err) {
       console.error(err);
     }
   };
 
+  // Filter categories by search
+  const filteredCategories = categories.filter((c) => {
+    if (!searchTerm.trim()) return true;
+    const term = searchTerm.toLowerCase();
+    return (
+      c.name?.toLowerCase().includes(term) ||
+      c.slug?.toLowerCase().includes(term) ||
+      c.parentName?.toLowerCase().includes(term)
+    );
+  });
+
+  // Sort categories
+  const sortedCategories = sortTableData(filteredCategories, sortState.field, sortState.direction);
+
   return (
     <Box>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
         <Box>
           <Typography variant="h4" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
             Category Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Organize departments, parent-child hierarchies, and navigation ordering.
+            Organize departments, parent-child hierarchies, and navigation ordering. ({categories.length} categories)
           </Typography>
         </Box>
         <Button
@@ -145,6 +176,38 @@ export const AdminCategoriesPage = () => {
           New Category
         </Button>
       </Box>
+
+      {/* Search Bar */}
+      <Paper
+        sx={{
+          p: 0,
+          pl: 2,
+          mb: 3,
+          borderRadius: '24px',
+          border: (theme) => `1px solid ${theme.palette.divider}`,
+          display: 'flex',
+          alignItems: 'center',
+          backgroundColor: (theme) => theme.palette.background.paper,
+        }}
+      >
+        <SearchIcon sx={{ color: 'text.secondary', mr: 1 }} />
+        <InputBase
+          placeholder="Search categories by name, slug, or parent..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          fullWidth
+          sx={{
+            fontSize: '0.9rem',
+            color: (theme) => theme.palette.text.primary,
+            '& .MuiInputBase-input': {
+              padding: '11px !important',
+            },
+            '& input::placeholder': {
+              textAlign: 'left',
+            },
+          }}
+        />
+      </Paper>
 
       <Paper
         sx={{
@@ -163,16 +226,37 @@ export const AdminCategoriesPage = () => {
               }}
             >
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Category</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Slug</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Parent</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Order</TableCell>
+                <SortableHeaderCell
+                  label="Category"
+                  field="name"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Slug"
+                  field="slug"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Parent"
+                  field="parentName"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Order"
+                  field="displayOrder"
+                  type="number"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
                 <TableCell sx={{ fontWeight: 700 }}>Active</TableCell>
                 <TableCell align="right" sx={{ fontWeight: 700 }}>Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {categories.map((cat) => (
+              {sortedCategories.map((cat) => (
                 <TableRow key={cat.id} hover>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -211,6 +295,14 @@ export const AdminCategoriesPage = () => {
                   </TableCell>
                 </TableRow>
               ))}
+
+              {sortedCategories.length === 0 && !loading && (
+                <TableRow>
+                  <TableCell colSpan={6} sx={{ textAlign: 'center', py: 4, color: 'text.secondary' }}>
+                    No categories found matching your search.
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </TableContainer>
@@ -247,11 +339,13 @@ export const AdminCategoriesPage = () => {
             onChange={(e) => setSlug(e.target.value)}
           />
 
-          <Input
-            label="Image URL"
-            placeholder="https://..."
+          {/* Unified Image Upload & Preview Component */}
+          <AdminImageUpload
+            label="Category Image / Banner"
             value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
+            onChange={setImageUrl}
+            previewHeight={110}
+            helperText="Upload category thumbnail or banner. If editing, existing image is preserved if no new file is chosen."
           />
 
           <Input
@@ -290,7 +384,7 @@ export const AdminCategoriesPage = () => {
               Cancel
             </Button>
             <Button type="submit" variant="contained" color="primary" loading={saving} size="small">
-              Save Category
+              {editingCategory ? 'Update Category' : 'Save Category'}
             </Button>
           </Box>
         </Box>

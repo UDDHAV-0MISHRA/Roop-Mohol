@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Data
 @Builder
@@ -15,8 +16,12 @@ public class ProductFilterRequest {
     private String search;
     private String category;
     private Long categoryId;
+    private List<String> categories;
+    private List<Long> categoryIds;
     private String brand;
     private Long brandId;
+    private List<String> brands;
+    private List<Long> brandIds;
     private BigDecimal minPrice;
     private BigDecimal maxPrice;
     private Boolean inStock;

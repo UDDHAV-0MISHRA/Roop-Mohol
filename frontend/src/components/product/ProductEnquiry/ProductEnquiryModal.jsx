@@ -98,7 +98,6 @@ export const ProductEnquiryModal = ({
           <Input
             label="WhatsApp / Phone Number"
             required
-            placeholder="+91 98765 43210"
             {...register('phone')}
             error={!!errors.phone}
             helperText={errors.phone?.message}

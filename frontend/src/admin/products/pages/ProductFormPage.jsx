@@ -38,14 +38,14 @@ const productFormSchema = z.object({
   name: z.string().min(2, 'Product name is required'),
   slug: z.string().optional(),
   sku: z.string().min(2, 'SKU is required'),
-  categoryId: z.coerce.number().optional().nullable(),
-  brandId: z.coerce.number().optional().nullable(),
+  categoryId: z.union([z.coerce.number(), z.literal(''), z.null()]).optional(),
+  brandId: z.union([z.coerce.number(), z.literal(''), z.null()]).optional(),
   shortDesc: z.string().optional(),
   description: z.string().optional(),
-  price: z.coerce.number().min(0.01, 'Price must be greater than 0'),
-  originalPrice: z.coerce.number().optional().nullable(),
-  discountPercentage: z.coerce.number().optional().nullable(),
-  stockQuantity: z.coerce.number().min(0, 'Stock quantity cannot be negative'),
+  price: z.coerce.number({ invalid_type_error: 'Valid price is required' }).min(0.01, 'Price must be greater than 0'),
+  originalPrice: z.union([z.coerce.number(), z.literal(''), z.null()]).optional(),
+  discountPercentage: z.union([z.coerce.number(), z.literal(''), z.null()]).optional(),
+  stockQuantity: z.coerce.number({ invalid_type_error: 'Valid stock quantity is required' }).min(0, 'Stock quantity cannot be negative'),
   isFeatured: z.boolean().default(false),
   isTrending: z.boolean().default(false),
   isNewArrival: z.boolean().default(false),
@@ -67,11 +67,11 @@ export const ProductFormPage = () => {
   const [newImageUrl, setNewImageUrl] = useState('');
   const [uploadingImage, setUploadingImage] = useState(false);
 
-  // New variant temp inputs
-  const [newVariantName, setNewVariantName] = useState('Shade');
+  // New variant temp inputs - clean without hardcoded placeholder defaults
+  const [newVariantName, setNewVariantName] = useState('');
   const [newVariantValue, setNewVariantValue] = useState('');
   const [newVariantPrice, setNewVariantPrice] = useState('');
-  const [newVariantStock, setNewVariantStock] = useState('20');
+  const [newVariantStock, setNewVariantStock] = useState('');
   const [newVariantSku, setNewVariantSku] = useState('');
 
   // New feature temp inputs
@@ -92,10 +92,16 @@ export const ProductFormPage = () => {
     resolver: zodResolver(productFormSchema),
     defaultValues: {
       name: '',
+      slug: '',
       sku: '',
-      price: 999,
-      originalPrice: 1199,
-      stockQuantity: 50,
+      categoryId: '',
+      brandId: '',
+      shortDesc: '',
+      description: '',
+      price: '',
+      originalPrice: '',
+      discountPercentage: '',
+      stockQuantity: '',
       isFeatured: false,
       isTrending: false,
       isNewArrival: false,
@@ -125,17 +131,17 @@ export const ProductFormPage = () => {
         .getProductById(Number(id))
         .then((data) => {
           reset({
-            name: data.name,
-            slug: data.slug,
-            sku: data.sku,
-            categoryId: data.categoryId,
-            brandId: data.brandId,
+            name: data.name || '',
+            slug: data.slug || '',
+            sku: data.sku || '',
+            categoryId: data.categoryId != null ? data.categoryId : '',
+            brandId: data.brandId != null ? data.brandId : '',
             shortDesc: data.shortDesc || '',
             description: data.description || '',
-            price: data.price,
-            originalPrice: data.originalPrice,
-            discountPercentage: data.discountPercentage,
-            stockQuantity: data.stockQuantity,
+            price: data.price != null ? data.price : '',
+            originalPrice: data.originalPrice != null ? data.originalPrice : '',
+            discountPercentage: data.discountPercentage != null ? data.discountPercentage : '',
+            stockQuantity: data.stockQuantity != null ? data.stockQuantity : '',
             isFeatured: Boolean(data.isFeatured),
             isTrending: Boolean(data.isTrending),
             isNewArrival: Boolean(data.isNewArrival),
@@ -184,6 +190,36 @@ export const ProductFormPage = () => {
           isPrimary: isFirst,
         },
       ]);
+    } catch (err) {
+      setApiError(err.message || 'Image upload failed');
+    } finally {
+      setUploadingImage(false);
+      e.target.value = '';
+    }
+  };
+
+  const handlePrimaryUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingImage(true);
+    try {
+      const res = await adminProductService.uploadImage(file);
+      setImages((prev) => {
+        const hasExisting = prev.length > 0;
+        if (hasExisting) {
+          const primaryIndex = prev.findIndex((img) => img.isPrimary);
+          if (primaryIndex >= 0) {
+            return prev.map((img, i) =>
+              i === primaryIndex ? { ...img, imageUrl: res.fileUrl } : img
+            );
+          } else {
+            return [{ imageUrl: res.fileUrl, displayOrder: 0, isPrimary: true }, ...prev];
+          }
+        } else {
+          return [{ imageUrl: res.fileUrl, displayOrder: 0, isPrimary: true }];
+        }
+      });
     } catch (err) {
       setApiError(err.message || 'Image upload failed');
     } finally {
@@ -358,8 +394,8 @@ export const ProductFormPage = () => {
                   <Input
                     select
                     label="Category"
-                    defaultValue=""
-                    {...register('categoryId')}
+                    value={watch('categoryId') ?? ''}
+                    onChange={(e) => setValue('categoryId', e.target.value, { shouldValidate: true })}
                   >
                     <MenuItem value="">— None —</MenuItem>
                     {categories.map((c) => (
@@ -374,8 +410,8 @@ export const ProductFormPage = () => {
                   <Input
                     select
                     label="Brand"
-                    defaultValue=""
-                    {...register('brandId')}
+                    value={watch('brandId') ?? ''}
+                    onChange={(e) => setValue('brandId', e.target.value, { shouldValidate: true })}
                   >
                     <MenuItem value="">— None —</MenuItem>
                     {brands.map((b) => (
@@ -406,7 +442,7 @@ export const ProductFormPage = () => {
               </Grid>
             </Paper>
 
-            {/* Images Manager */}
+            {/* Primary & Gallery Images Manager */}
             <Paper
               sx={{
                 p: { xs: 2, sm: 2.5, md: 3 },
@@ -417,13 +453,109 @@ export const ProductFormPage = () => {
               }}
             >
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: '1.05rem', sm: '1.25rem' } }}>
-                Product Gallery &amp; Images
+                Product Image &amp; Gallery
               </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
-                Upload photos directly or add image URLs. Click the star icon to set the primary thumbnail.
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2.5 }}>
+                View existing product image, upload replacement directly from your device, or manage additional gallery photos.
               </Typography>
 
-              {/* Add Image Controls */}
+              {/* Primary Image Upload & Preview Card */}
+              {(() => {
+                const primaryImage = images.find((img) => img.isPrimary) || images[0];
+                return (
+                  <Box
+                    sx={{
+                      p: 2.5,
+                      mb: 3,
+                      borderRadius: 2.5,
+                      border: (theme) => `1px dashed ${theme.palette.divider}`,
+                      backgroundColor: (theme) =>
+                        theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.02)' : '#FAF7F5',
+                    }}
+                  >
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, color: 'text.primary' }}>
+                      Primary Display Image
+                    </Typography>
+
+                    <Grid container spacing={2.5} alignItems="center">
+                      <Grid item xs={12} sm={4} md={3}>
+                        <Box sx={{ textAlign: 'center' }}>
+                          <Typography variant="caption" sx={{ display: 'block', mb: 0.75, fontWeight: 600, color: 'text.secondary' }}>
+                            Current Image Preview:
+                          </Typography>
+                          <Box
+                            sx={{
+                              width: '100%',
+                              height: 140,
+                              borderRadius: 2,
+                              border: (theme) => `1px solid ${theme.palette.divider}`,
+                              overflow: 'hidden',
+                              backgroundColor: (theme) =>
+                                theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.06)' : '#FFFFFF',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                            }}
+                          >
+                            {primaryImage?.imageUrl ? (
+                              <Box
+                                component="img"
+                                src={primaryImage.imageUrl}
+                                alt="Current product display"
+                                sx={{ width: '100%', height: '100%', objectFit: 'contain', p: 0.5 }}
+                              />
+                            ) : (
+                              <Typography variant="caption" color="text.secondary">
+                                No image uploaded
+                              </Typography>
+                            )}
+                          </Box>
+                        </Box>
+                      </Grid>
+
+                      <Grid item xs={12} sm={8} md={9}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, mb: 0.5 }}>
+                          Upload New Primary Image:
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
+                          Select an image from your device. If no new file is chosen, the existing image remains unchanged.
+                        </Typography>
+
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
+                          <Button
+                            variant="contained"
+                            component="label"
+                            loading={uploadingImage}
+                            startIcon={<AddPhotoAlternateIcon />}
+                            sx={{
+                              borderRadius: '20px',
+                              px: 2.5,
+                              textTransform: 'none',
+                              fontWeight: 700,
+                            }}
+                          >
+                            Choose File / Upload
+                            <input type="file" hidden accept="image/*" onChange={handlePrimaryUpload} />
+                          </Button>
+
+                          {primaryImage?.imageUrl && (
+                            <Typography variant="caption" color="text.secondary">
+                              File: <strong>{primaryImage.imageUrl.substring(primaryImage.imageUrl.lastIndexOf('/') + 1)}</strong>
+                            </Typography>
+                          )}
+                        </Box>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                );
+              })()}
+
+              {/* Additional Gallery Photos */}
+              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: 'text.primary' }}>
+                Additional Gallery Photos (Optional)
+              </Typography>
+
+              {/* Add Additional Image Controls */}
               <Grid container spacing={2} alignItems="center" sx={{ mb: 3 }}>
                 <Grid item xs={12} sm={7}>
                   <Input
@@ -439,13 +571,13 @@ export const ProductFormPage = () => {
                 </Grid>
                 <Grid item xs={6} sm={2.5}>
                   <Button
-                    variant="contained"
+                    variant="outlined"
                     component="label"
                     fullWidth
                     loading={uploadingImage}
                     startIcon={<AddPhotoAlternateIcon />}
                   >
-                    Upload
+                    Add File
                     <input type="file" hidden accept="image/*" onChange={handleFileUpload} />
                   </Button>
                 </Grid>

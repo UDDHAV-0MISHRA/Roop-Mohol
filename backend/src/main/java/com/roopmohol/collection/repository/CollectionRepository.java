@@ -11,6 +11,7 @@ import java.util.Optional;
 public interface CollectionRepository extends JpaRepository<Collection, Long> {
     Optional<Collection> findBySlug(String slug);
     List<Collection> findByIsActiveTrueOrderByDisplayOrderAsc();
+    List<Collection> findAllByOrderByDisplayOrderAscIdAsc();
     List<Collection> findAllByOrderByDisplayOrderAsc();
     boolean existsBySlug(String slug);
     boolean existsBySlugAndIdNot(String slug, Long id);

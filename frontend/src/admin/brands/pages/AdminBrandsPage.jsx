@@ -13,20 +13,28 @@ import {
   IconButton,
   Alert,
   Tooltip,
+  InputBase,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import SearchIcon from '@mui/icons-material/Search';
 import { Button } from '../../../components/common/Button/Button';
 import { Modal } from '../../../components/common/Modal/Modal';
 import { Input } from '../../../components/common/Input/Input';
 import { brandService } from '../../../features/brands/services/brandService';
+import { SortableHeaderCell } from '../../components/SortableHeaderCell';
+import { AdminImageUpload } from '../../components/AdminImageUpload';
+import { sortTableData } from '../../utils/sortUtils';
 
 export const AdminBrandsPage = () => {
   const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingBrand, setEditingBrand] = useState(null);
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortState, setSortState] = useState({ field: 'name', direction: 'asc' });
 
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
@@ -54,6 +62,10 @@ export const AdminBrandsPage = () => {
     fetchBrands();
   }, []);
 
+  const handleSort = (field, direction) => {
+    setSortState({ field, direction });
+  };
+
   const handleOpenCreate = () => {
     setEditingBrand(null);
     setName('');
@@ -68,8 +80,8 @@ export const AdminBrandsPage = () => {
 
   const handleOpenEdit = (brand) => {
     setEditingBrand(brand);
-    setName(brand.name);
-    setSlug(brand.slug);
+    setName(brand.name || '');
+    setSlug(brand.slug || '');
     setDescription(brand.description || '');
     setLogoUrl(brand.logoUrl || '');
     setWebsite(brand.website || '');
@@ -95,13 +107,17 @@ export const AdminBrandsPage = () => {
       };
 
       if (editingBrand) {
-        await brandService.updateBrand(editingBrand.id, payload);
+        const updated = await brandService.updateBrand(editingBrand.id, payload);
+        // Requirement 2: Preserve exact row position in state without moving to the bottom
+        setBrands((prev) =>
+          prev.map((b) => (b.id === editingBrand.id ? { ...b, ...updated } : b))
+        );
       } else {
-        await brandService.createBrand(payload);
+        const created = await brandService.createBrand(payload);
+        setBrands((prev) => [created, ...prev]);
       }
 
       setModalOpen(false);
-      fetchBrands();
     } catch (err) {
       setError(err.message || 'Failed to save brand');
     } finally {
@@ -113,21 +129,35 @@ export const AdminBrandsPage = () => {
     if (!window.confirm('Delete this brand partner?')) return;
     try {
       await brandService.deleteBrand(id);
-      fetchBrands();
+      setBrands((prev) => prev.filter((b) => b.id !== id));
     } catch (err) {
       console.error(err);
     }
   };
 
+  // Filter brands by search
+  const filteredBrands = brands.filter((b) => {
+    if (!searchTerm.trim()) return true;
+    const term = searchTerm.toLowerCase();
+    return (
+      b.name?.toLowerCase().includes(term) ||
+      b.slug?.toLowerCase().includes(term) ||
+      b.website?.toLowerCase().includes(term)
+    );
+  });
+
+  // Sort brands
+  const sortedBrands = sortTableData(filteredBrands, sortState.field, sortState.direction);
+
   return (
     <Box>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
         <Box>
           <Typography variant="h4" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
             Brand Partners
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Manage prestige brands, logos, official URLs, and status.
+            Authorized luxury and artisanal partners featured in the store. ({brands.length} brands)
           </Typography>
         </Box>
         <Button
@@ -140,6 +170,38 @@ export const AdminBrandsPage = () => {
           Add Brand
         </Button>
       </Box>
+
+      {/* Search Bar */}
+      <Paper
+        sx={{
+          p: 0,
+          pl: 2,
+          mb: 3,
+          borderRadius: '24px',
+          border: (theme) => `1px solid ${theme.palette.divider}`,
+          display: 'flex',
+          alignItems: 'center',
+          backgroundColor: (theme) => theme.palette.background.paper,
+        }}
+      >
+        <SearchIcon sx={{ color: 'text.secondary', mr: 1 }} />
+        <InputBase
+          placeholder="Search brands by name, slug, or website..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          fullWidth
+          sx={{
+            fontSize: '0.9rem',
+            color: (theme) => theme.palette.text.primary,
+            '& .MuiInputBase-input': {
+              padding: '11px !important',
+            },
+            '& input::placeholder': {
+              textAlign: 'left',
+            },
+          }}
+        />
+      </Paper>
 
       <Paper
         sx={{
@@ -158,15 +220,30 @@ export const AdminBrandsPage = () => {
               }}
             >
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Brand</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Slug</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Website</TableCell>
+                <SortableHeaderCell
+                  label="Brand"
+                  field="name"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Slug"
+                  field="slug"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Website"
+                  field="website"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
                 <TableCell sx={{ fontWeight: 700 }}>Active</TableCell>
                 <TableCell align="right" sx={{ fontWeight: 700 }}>Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {brands.map((b) => (
+              {sortedBrands.map((b) => (
                 <TableRow key={b.id} hover>
                   <TableCell>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -201,16 +278,16 @@ export const AdminBrandsPage = () => {
                         component="a"
                         href={b.website}
                         target="_blank"
-                        rel="noreferrer"
-                        sx={{ color: 'primary.main', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
+                        rel="noopener noreferrer"
+                        sx={{ color: 'primary.main', fontSize: '0.85rem', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
                       >
-                        {b.website}
+                        {b.website.replace(/^https?:\/\//, '')}
                       </Box>
                     ) : (
                       '—'
                     )}
                   </TableCell>
-                  <TableCell>{b.isActive ? 'Active' : 'Disabled'}</TableCell>
+                  <TableCell>{b.isActive ? 'Active' : 'Hidden'}</TableCell>
                   <TableCell align="right">
                     <Tooltip title="Edit Brand" arrow enterDelay={200}>
                       <IconButton size="small" onClick={() => handleOpenEdit(b)}>
@@ -225,6 +302,14 @@ export const AdminBrandsPage = () => {
                   </TableCell>
                 </TableRow>
               ))}
+
+              {sortedBrands.length === 0 && !loading && (
+                <TableRow>
+                  <TableCell colSpan={5} sx={{ textAlign: 'center', py: 4, color: 'text.secondary' }}>
+                    No brands found matching your search.
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </TableContainer>
@@ -257,11 +342,13 @@ export const AdminBrandsPage = () => {
             onChange={(e) => setSlug(e.target.value)}
           />
 
-          <Input
-            label="Logo URL"
-            placeholder="https://..."
+          {/* Unified Brand Logo Upload & Preview Component */}
+          <AdminImageUpload
+            label="Brand Logo"
             value={logoUrl}
-            onChange={(e) => setLogoUrl(e.target.value)}
+            onChange={setLogoUrl}
+            previewHeight={100}
+            helperText="Upload official brand logo. If editing, existing logo is preserved if no new file is chosen."
           />
 
           <Input
@@ -284,7 +371,7 @@ export const AdminBrandsPage = () => {
               Cancel
             </Button>
             <Button type="submit" variant="contained" color="primary" loading={saving} size="small">
-              Save Brand
+              {editingBrand ? 'Update Brand' : 'Save Brand'}
             </Button>
           </Box>
         </Box>

@@ -11,6 +11,7 @@ import java.util.Optional;
 public interface BrandRepository extends JpaRepository<Brand, Long> {
     Optional<Brand> findBySlug(String slug);
     List<Brand> findByIsActiveTrueOrderByNameAsc();
+    List<Brand> findAllByOrderByNameAscIdAsc();
     List<Brand> findAllByOrderByNameAsc();
     boolean existsBySlug(String slug);
     boolean existsBySlugAndIdNot(String slug, Long id);

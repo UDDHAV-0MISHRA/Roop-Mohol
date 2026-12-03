@@ -46,15 +46,23 @@ public class ProductServiceImpl implements ProductService {
 
     private Sort resolveSort(String sortKey) {
         if (sortKey == null || sortKey.isBlank()) {
-            return Sort.by(Sort.Direction.DESC, "createdAt");
+            return Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by(Sort.Direction.DESC, "id"));
         }
         return switch (sortKey.trim().toLowerCase()) {
-            case "priceasc" -> Sort.by(Sort.Direction.ASC, "price");
-            case "pricedesc" -> Sort.by(Sort.Direction.DESC, "price");
-            case "nameasc" -> Sort.by(Sort.Direction.ASC, "name");
-            case "bestseller" -> Sort.by(Sort.Direction.DESC, "isBestSeller").and(Sort.by(Sort.Direction.DESC, "createdAt"));
-            case "newest" -> Sort.by(Sort.Direction.DESC, "createdAt");
-            default -> Sort.by(Sort.Direction.DESC, "createdAt");
+            case "nameasc" -> Sort.by(Sort.Direction.ASC, "name").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "namedesc" -> Sort.by(Sort.Direction.DESC, "name").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "skuasc" -> Sort.by(Sort.Direction.ASC, "sku").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "skudesc" -> Sort.by(Sort.Direction.DESC, "sku").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "priceasc" -> Sort.by(Sort.Direction.ASC, "price").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "pricedesc" -> Sort.by(Sort.Direction.DESC, "price").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "stockasc" -> Sort.by(Sort.Direction.ASC, "stockQuantity").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "stockdesc" -> Sort.by(Sort.Direction.DESC, "stockQuantity").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "activeasc" -> Sort.by(Sort.Direction.DESC, "isActive").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "activedesc" -> Sort.by(Sort.Direction.ASC, "isActive").and(Sort.by(Sort.Direction.ASC, "id"));
+            case "bestseller" -> Sort.by(Sort.Direction.DESC, "isBestSeller").and(Sort.by(Sort.Direction.DESC, "createdAt")).and(Sort.by(Sort.Direction.DESC, "id"));
+            case "newest" -> Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by(Sort.Direction.DESC, "id"));
+            case "oldest" -> Sort.by(Sort.Direction.ASC, "createdAt").and(Sort.by(Sort.Direction.ASC, "id"));
+            default -> Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by(Sort.Direction.DESC, "id"));
         };
     }
 

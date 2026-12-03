@@ -58,7 +58,7 @@ public class CollectionServiceImpl implements CollectionService {
     @Override
     @Transactional(readOnly = true)
     public List<CollectionResponse> getAllCollectionsAdmin() {
-        return collectionRepository.findAllByOrderByDisplayOrderAsc()
+        return collectionRepository.findAllByOrderByDisplayOrderAscIdAsc()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());

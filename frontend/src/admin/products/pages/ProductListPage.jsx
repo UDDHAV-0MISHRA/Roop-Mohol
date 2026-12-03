@@ -31,16 +31,34 @@ import { Button } from '../../../components/common/Button/Button';
 import { adminProductService } from '../services/adminProductService';
 import { useDebounce } from '../../../hooks/useDebounce';
 import { formatPrice } from '../../../app/config';
+import { SortableHeaderCell } from '../../components/SortableHeaderCell';
 
 export const ProductListPage = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState(() => sessionStorage.getItem('admin_product_search') || '');
   const debouncedSearch = useDebounce(searchTerm, 400);
 
-  const [page, setPage] = useState(0);
+  // Preserve page and sort in sessionStorage so editing a product does NOT reset the user's position
+  const [page, setPage] = useState(() => {
+    const saved = sessionStorage.getItem('admin_product_page');
+    return saved ? Number(saved) : 0;
+  });
   const [totalPages, setTotalPages] = useState(1);
   const [totalElements, setTotalElements] = useState(0);
+
+  // Sort state: { field: 'name' | 'sku' | 'price' | 'stock' | 'active', direction: 'asc' | 'desc' }
+  const [sortState, setSortState] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('admin_product_sort');
+      return saved ? JSON.parse(saved) : { field: null, direction: null };
+    } catch {
+      return { field: null, direction: null };
+    }
+  });
+
+  // Department quick filter (All, Imitation Jewellery, Branded Cosmetics, Gift Items)
+  const [departmentFilter, setDepartmentFilter] = useState('ALL');
 
   // Delete confirmation
   const [deleteTargetId, setDeleteTargetId] = useState(null);
@@ -48,11 +66,53 @@ export const ProductListPage = () => {
 
   const navigate = useNavigate();
 
+  // Map sortState to backend sort param
+  const getBackendSortParam = (field, direction) => {
+    if (!field || !direction) return undefined;
+    if (field === 'name') return direction === 'asc' ? 'nameasc' : 'namedesc';
+    if (field === 'sku') return direction === 'asc' ? 'skuasc' : 'skudesc';
+    if (field === 'price') return direction === 'asc' ? 'priceasc' : 'pricedesc';
+    if (field === 'stock') return direction === 'asc' ? 'stockasc' : 'stockdesc';
+    if (field === 'active') return direction === 'asc' ? 'activeasc' : 'activedesc';
+    return undefined;
+  };
+
+  const handleSort = (field, direction) => {
+    const newSort = { field, direction };
+    setSortState(newSort);
+    sessionStorage.setItem('admin_product_sort', JSON.stringify(newSort));
+    setPage(0);
+    sessionStorage.setItem('admin_product_page', '0');
+  };
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+    sessionStorage.setItem('admin_product_page', String(newPage));
+  };
+
+  const handleSearchChange = (val) => {
+    setSearchTerm(val);
+    sessionStorage.setItem('admin_product_search', val);
+    setPage(0);
+    sessionStorage.setItem('admin_product_page', '0');
+  };
+
   const fetchProducts = async () => {
     setLoading(true);
     try {
+      // Combine search and department filter if selected
+      let effectiveSearch = debouncedSearch.trim();
+      if (departmentFilter !== 'ALL') {
+        effectiveSearch = effectiveSearch
+          ? `${effectiveSearch} ${departmentFilter}`
+          : departmentFilter;
+      }
+
+      const sortParam = getBackendSortParam(sortState.field, sortState.direction);
+
       const response = await adminProductService.getAllProducts({
-        search: debouncedSearch || undefined,
+        search: effectiveSearch || undefined,
+        sort: sortParam,
         page,
         size: 15,
       });
@@ -68,11 +128,12 @@ export const ProductListPage = () => {
 
   useEffect(() => {
     fetchProducts();
-  }, [debouncedSearch, page]);
+  }, [debouncedSearch, page, sortState, departmentFilter]);
 
   const handleToggleStatus = async (id, currentStatus) => {
     try {
       await adminProductService.toggleStatus(id, !currentStatus);
+      // Update in-place to strictly preserve row position
       setProducts((prev) =>
         prev.map((p) => (p.id === id ? { ...p, isActive: !currentStatus } : p))
       );
@@ -119,6 +180,42 @@ export const ProductListPage = () => {
         </Button>
       </Box>
 
+      {/* Quick Department Filter Chips */}
+      {/* <Box sx={{ display: 'flex', gap: 1, mb: 2, flexWrap: 'wrap', alignItems: 'center' }}>
+        <Typography variant="caption" sx={{ fontWeight: 700, mr: 0.5, color: 'text.secondary' }}>
+          DEPARTMENTS:
+        </Typography>
+        {[
+          { label: 'All Products', value: 'ALL' },
+          { label: 'Imitation Jewellery 💍', value: 'Jewellery' },
+          { label: 'Branded Cosmetics 💅', value: 'Cosmetics' },
+          { label: 'Gift Items 🎁', value: 'Gift' },
+        ].map((dep) => (
+          <Chip
+            key={dep.value}
+            label={dep.label}
+            size="small"
+            clickable
+            onClick={() => {
+              setDepartmentFilter(dep.value);
+              setPage(0);
+              sessionStorage.setItem('admin_product_page', '0');
+            }}
+            sx={{
+              fontWeight: 600,
+              fontSize: '0.75rem',
+              backgroundColor:
+                departmentFilter === dep.value ? 'primary.main' : undefined,
+              color: departmentFilter === dep.value ? '#FFFFFF' : undefined,
+              '&:hover': {
+                backgroundColor:
+                  departmentFilter === dep.value ? 'primary.dark' : undefined,
+              },
+            }}
+          />
+        ))}
+      </Box> */}
+
       {/* Search Bar */}
       <Paper
         sx={{
@@ -136,7 +233,7 @@ export const ProductListPage = () => {
         <InputBase
           placeholder="Search by name, SKU, or category..."
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e) => handleSearchChange(e.target.value)}
           fullWidth
           sx={{
             fontSize: '0.9rem',
@@ -157,11 +254,33 @@ export const ProductListPage = () => {
           <Table>
             <TableHead sx={{ backgroundColor: (theme) => theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.04)' : (theme.palette.subtle || '#FAF7F5') }}>
               <TableRow>
-                <TableCell sx={{ fontWeight: 700 }}>Product</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>SKU</TableCell>
+                <SortableHeaderCell
+                  label="Product"
+                  field="name"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="SKU"
+                  field="sku"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
                 <TableCell sx={{ fontWeight: 700 }}>Category &amp; Brand</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Price</TableCell>
-                <TableCell sx={{ fontWeight: 700 }}>Stock</TableCell>
+                <SortableHeaderCell
+                  label="Price"
+                  field="price"
+                  type="number"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
+                <SortableHeaderCell
+                  label="Stock"
+                  field="stock"
+                  type="number"
+                  currentSort={sortState}
+                  onSort={handleSort}
+                />
                 <TableCell sx={{ fontWeight: 700 }}>Active</TableCell>
                 <TableCell align="right" sx={{ fontWeight: 700 }}>Actions</TableCell>
               </TableRow>
@@ -266,7 +385,7 @@ export const ProductListPage = () => {
             <Pagination
               count={totalPages}
               page={page + 1}
-              onChange={(_, p) => setPage(p - 1)}
+              onChange={(_, p) => handlePageChange(p - 1)}
               color="primary"
             />
           </Box>

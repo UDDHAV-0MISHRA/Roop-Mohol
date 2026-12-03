@@ -35,7 +35,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional(readOnly = true)
     public List<CategoryResponse> getPublicCategories() {
-        return categoryRepository.findByIsActiveTrueOrderByDisplayOrderAsc()
+        return categoryRepository.findByIsActiveTrueOrderByDisplayOrderAscIdAsc()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
@@ -44,7 +44,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional(readOnly = true)
     public List<CategoryResponse> getCategoryTree() {
-        return categoryRepository.findByParentIsNullAndIsActiveTrueOrderByDisplayOrderAsc()
+        return categoryRepository.findByParentIsNullAndIsActiveTrueOrderByDisplayOrderAscIdAsc()
                 .stream()
                 .map(this::toResponseWithChildren)
                 .collect(Collectors.toList());
@@ -69,7 +69,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAllCategoriesAdmin() {
-        return categoryRepository.findAllByOrderByDisplayOrderAsc()
+        return categoryRepository.findAllByOrderByDisplayOrderAscIdAsc()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());

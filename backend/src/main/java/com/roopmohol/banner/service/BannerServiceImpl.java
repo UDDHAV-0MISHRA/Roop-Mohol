@@ -30,7 +30,7 @@ public class BannerServiceImpl implements BannerService {
     @Override
     @Transactional(readOnly = true)
     public List<BannerResponse> getAllBannersAdmin() {
-        return bannerRepository.findAllByOrderByDisplayOrderAsc()
+        return bannerRepository.findAllByOrderByDisplayOrderAscIdAsc()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());

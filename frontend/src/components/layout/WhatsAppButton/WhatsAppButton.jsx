@@ -4,17 +4,82 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { APP_CONFIG, formatPrice } from '../../../app/config';
 
 export const buildWhatsAppUrl = (message) => {
-  const number = APP_CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
+  let number = (APP_CONFIG.WHATSAPP_NUMBER || '918617456310').replace(/\D/g, '');
+  if (number.length === 10) {
+    number = `91${number}`;
+  }
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 };
 
 export const getProductWhatsAppUrl = (
-  productName,
-  price,
-  productUrl
+  productOrName,
+  priceOrUrl,
+  productUrl,
+  extra = {}
 ) => {
-  const msg = `Hello ROOPMOHOL,\n\nI am interested in ordering:\nProduct: ${productName}\nPrice: ${formatPrice(price)}\nURL: ${productUrl}\n\nPlease let me know availability and delivery options!`;
-  return buildWhatsAppUrl(msg);
+  let name = '';
+  let price = 0;
+  let url = '';
+  let sku = '';
+  let brand = '';
+  let category = '';
+  let image = '';
+  let variantText = '';
+
+  if (typeof productOrName === 'object' && productOrName !== null) {
+    const product = productOrName;
+    name = product.name || 'Product';
+    price = extra.price ?? product.price ?? 0;
+    url = priceOrUrl || (typeof window !== 'undefined' ? `${window.location.origin}/products/${product.slug}` : '');
+    sku = product.sku || '';
+    brand = product.brandName || '';
+    category = product.categoryName || '';
+    image = product.primaryImageUrl || '';
+    if (extra.variant) {
+      variantText = typeof extra.variant === 'string'
+        ? extra.variant
+        : `${extra.variant.variantName}: ${extra.variant.variantValue}`;
+    }
+  } else {
+    name = productOrName || 'Product';
+    price = typeof priceOrUrl === 'number' ? priceOrUrl : 0;
+    url = productUrl || (typeof priceOrUrl === 'string' ? priceOrUrl : '');
+    sku = extra.sku || '';
+    brand = extra.brand || '';
+    category = extra.category || '';
+    image = extra.image || '';
+    variantText = extra.variantText || '';
+  }
+
+  // Beautiful Card-Type Welcome & Product WhatsApp Template
+  const cardTemplate = [
+    `👋 *WELCOME TO ROOP MOHOL (রূপ মহল)!*`,
+    `_Trendy Imitation Jewellery 💍 | Branded Cosmetics 💅 | Gift Items 🎁_`,
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+    ``,
+    `┏━━━━━━━ 📦 *PRODUCT VIEWED / ORDER* ━━━━━━━┓`,
+    `┃`,
+    `┃ 🏷️ *Product:* ${name}`,
+    price ? `┃ 💰 *Price:* ${formatPrice(price)}` : '',
+    sku ? `┃ 🆔 *SKU / Code:* ${sku}` : '',
+    brand ? `┃ 🏢 *Brand:* ${brand}` : '',
+    category ? `┃ 📂 *Category:* ${category}` : '',
+    variantText ? `┃ 🎨 *Option / Shade:* ${variantText}` : '',
+    `┃`,
+    url ? `┃ 🔗 *Product Link:*\n┃ ${url}` : '',
+    image ? `┃\n┃ 🖼️ *Photo Preview:*\n┃ ${image}` : '',
+    `┃`,
+    `┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛`,
+    ``,
+    `💬 *Customer Message:*`,
+    `"Hello Roop Mohol! I am checking this product on your website and would like to order / know availability & payment options."`,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+    `📍 *Store Location:* Village – Chakaltore, District – Purulia, PIN – 723201`,
+    `📞 *Store Helpline / WhatsApp:* ${APP_CONFIG.CONTACT_PHONE || '8617456310'}`,
+  ].filter((line) => line !== '').join('\n');
+
+  return buildWhatsAppUrl(cardTemplate);
 };
 
 export const WhatsAppButton = () => {

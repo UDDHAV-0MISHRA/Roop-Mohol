@@ -48,7 +48,7 @@ public class BrandServiceImpl implements BrandService {
     @Override
     @Transactional(readOnly = true)
     public List<BrandResponse> getAllBrandsAdmin() {
-        return brandRepository.findAllByOrderByNameAsc()
+        return brandRepository.findAllByOrderByNameAscIdAsc()
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());

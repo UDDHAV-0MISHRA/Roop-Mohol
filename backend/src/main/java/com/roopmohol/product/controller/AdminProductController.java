@@ -14,6 +14,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -26,10 +28,14 @@ public class AdminProductController {
     @GetMapping
     public ResponseEntity<ApiResponse<PageResponse<ProductResponse>>> getAllProducts(
             @RequestParam(required = false) String search,
-            @RequestParam(required = false) String category,
-            @RequestParam(required = false) Long categoryId,
-            @RequestParam(required = false) String brand,
-            @RequestParam(required = false) Long brandId,
+            @RequestParam(required = false) List<String> category,
+            @RequestParam(required = false) List<String> categories,
+            @RequestParam(required = false) List<String> categoryId,
+            @RequestParam(required = false) List<String> categoryIds,
+            @RequestParam(required = false) List<String> brand,
+            @RequestParam(required = false) List<String> brands,
+            @RequestParam(required = false) List<String> brandId,
+            @RequestParam(required = false) List<String> brandIds,
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
             @RequestParam(required = false) Boolean inStock,
@@ -41,12 +47,18 @@ public class AdminProductController {
             @RequestParam(defaultValue = "0") Integer page,
             @RequestParam(defaultValue = "20") Integer size
     ) {
+        List<Long> resolvedCategoryIds = parseLongIds(categoryId, categoryIds, category, categories);
+        List<String> resolvedCategorySlugs = parseSlugs(category, categories);
+
+        List<Long> resolvedBrandIds = parseLongIds(brandId, brandIds, brand, brands);
+        List<String> resolvedBrandSlugs = parseSlugs(brand, brands);
+
         ProductFilterRequest filter = ProductFilterRequest.builder()
                 .search(search)
-                .category(category)
-                .categoryId(categoryId)
-                .brand(brand)
-                .brandId(brandId)
+                .categoryIds(resolvedCategoryIds.isEmpty() ? null : resolvedCategoryIds)
+                .categories(resolvedCategorySlugs.isEmpty() ? null : resolvedCategorySlugs)
+                .brandIds(resolvedBrandIds.isEmpty() ? null : resolvedBrandIds)
+                .brands(resolvedBrandSlugs.isEmpty() ? null : resolvedBrandSlugs)
                 .minPrice(minPrice)
                 .maxPrice(maxPrice)
                 .inStock(inStock)
@@ -60,6 +72,56 @@ public class AdminProductController {
                 .build();
 
         return ResponseEntity.ok(ApiResponse.success(productService.getAllProductsAdmin(filter), "Admin products retrieved successfully"));
+    }
+
+    @SafeVarargs
+    private List<Long> parseLongIds(List<String>... lists) {
+        List<Long> result = new ArrayList<>();
+        if (lists == null) return result;
+        for (List<String> list : lists) {
+            if (list == null) continue;
+            for (String item : list) {
+                if (item == null) continue;
+                for (String part : item.split(",")) {
+                    String trimmed = part.trim();
+                    if (!trimmed.isEmpty()) {
+                        try {
+                            Long val = Long.parseLong(trimmed);
+                            if (!result.contains(val)) {
+                                result.add(val);
+                            }
+                        } catch (NumberFormatException ignored) {
+                        }
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    @SafeVarargs
+    private List<String> parseSlugs(List<String>... lists) {
+        List<String> result = new ArrayList<>();
+        if (lists == null) return result;
+        for (List<String> list : lists) {
+            if (list == null) continue;
+            for (String item : list) {
+                if (item == null) continue;
+                for (String part : item.split(",")) {
+                    String trimmed = part.trim();
+                    if (!trimmed.isEmpty()) {
+                        try {
+                            Long.parseLong(trimmed);
+                        } catch (NumberFormatException e) {
+                            if (!result.contains(trimmed)) {
+                                result.add(trimmed);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return result;
     }
 
     @PostMapping

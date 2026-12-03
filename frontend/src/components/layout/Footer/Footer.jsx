@@ -94,7 +94,7 @@ export const Footer = () => {
               ROOPMOHOL
             </Typography>
             <Typography variant="body2" sx={{ color: '#A39C96', lineHeight: 1.7, maxWidth: 360, mb: 2 }}>
-              Celebrating regal elegance and timeless South Asian allure. We curate premier international and luxury home-grown cosmetics, active clinical skincare, and royal artisanal fragrances.
+              Trendy Imitation Jewellery 💍, all types of Branded Cosmetics 💅, and all types of Gift Items 🎁 are available here.
             </Typography>
           </Grid>
 
@@ -143,7 +143,10 @@ export const Footer = () => {
               VISIT &amp; CONNECT
             </Typography>
             <Typography variant="body2" sx={{ color: '#A39C96', mb: 1 }}>
-              Heritage House, Park Mansions, Park Street, Kolkata, WB 700016
+              Village – Chakaltore, District – Purulia, PIN – 723201
+            </Typography>
+            <Typography variant="body2" sx={{ color: '#A39C96', mb: 1 }}>
+              Phone: +91 8617456310 (Mon – Sat, 10:00 AM – 8:00 PM IST)
             </Typography>
             <Typography variant="body2" sx={{ color: '#A39C96', mb: 2 }}>
               Mon – Sat: 10:00 AM – 8:00 PM IST
