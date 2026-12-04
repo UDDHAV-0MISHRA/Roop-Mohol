@@ -228,11 +228,10 @@ export const DashboardPage = () => {
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
+          <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap', width: { xs: '100%', sm: 'auto' } }}>
             <Button
               component={Link}
               to="/"
-              target="_blank"
               variant="outlined"
               startIcon={<StorefrontOutlinedIcon sx={{ fontSize: 16 }} />}
               tooltip="Open Customer Storefront"
@@ -254,10 +253,10 @@ export const DashboardPage = () => {
               startIcon={<AddIcon sx={{ fontSize: 16 }} />}
               tooltip="Add New Product"
               sx={{
-                background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-                color: '#FFFFFF',
+                background: `linear-gradient(135deg, ${primaryColor} 0%, ${theme.palette.primary.dark} 100%)`,
+                color: theme.palette.primary.contrastText,
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #B8766A 0%, #9E5A4E 100%)',
+                  background: `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${primaryColor} 100%)`,
                 },
               }}
             >
@@ -278,7 +277,7 @@ export const DashboardPage = () => {
               sx={{
                 position: 'relative',
                 overflow: 'hidden',
-                p: 1.5,
+                p: { xs: 1.2, sm: 1.5 },
                 height: '100%',
                 borderRadius: '12px',
                 border: `1px solid ${theme.palette.divider}`,
@@ -287,7 +286,7 @@ export const DashboardPage = () => {
                   : `linear-gradient(155deg, #FFFFFF 0%, ${alpha(kpi.accent, 0.04)} 100%)`,
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1.25,
+                gap: { xs: 0.9, sm: 1.25 },
                 textDecoration: 'none',
                 transition: 'all 0.2s ease',
                 '&:hover': {
@@ -301,8 +300,8 @@ export const DashboardPage = () => {
             >
               <Box
                 sx={{
-                  width: 36,
-                  height: 36,
+                  width: { xs: 32, sm: 36 },
+                  height: { xs: 32, sm: 36 },
                   borderRadius: '10px',
                   backgroundColor: alpha(kpi.accent, isDark ? 0.18 : 0.12),
                   border: `1px solid ${alpha(kpi.accent, 0.2)}`,
@@ -471,7 +470,7 @@ export const DashboardPage = () => {
 
               <Grid container spacing={1.5}>
                 {enquiryPipeline.map((item) => (
-                  <Grid item xs={4} key={item.label}>
+                  <Grid item xs={12} sm={4} key={item.label}>
                     <Box
                       component={Link}
                       to="/admin/enquiries"

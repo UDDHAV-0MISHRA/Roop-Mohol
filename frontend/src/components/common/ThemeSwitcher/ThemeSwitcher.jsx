@@ -41,14 +41,13 @@ export const ThemeSwitcher = ({ showLabel = false, sx }) => {
           variant="outlined"
           size="small"
           onClick={handleOpen}
-          startIcon={<PaletteOutlinedIcon sx={{ color: currentThemeObj.primaryColor, fontSize: 17 }} />}
-          endIcon={<KeyboardArrowDownIcon sx={{ fontSize: 15 }} />}
+          aria-label={`Theme: ${currentThemeObj.name}`}
           sx={{
             borderRadius: '20px',
             height: 36,
             minHeight: 36,
-            px: { xs: 1.1, sm: 1.5 },
-            minWidth: 'auto',
+            px: { xs: 0.9, sm: 1.4 },
+            minWidth: { xs: 36, sm: 'auto' },
             borderColor: (theme) => theme.palette.divider,
             color: (theme) => theme.palette.text.primary,
             backgroundColor: (theme) => theme.palette.background.paper,
@@ -61,15 +60,16 @@ export const ThemeSwitcher = ({ showLabel = false, sx }) => {
             ...sx,
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 0.75 } }}>
+            <PaletteOutlinedIcon sx={{ color: currentThemeObj.primaryColor, fontSize: 17 }} />
             <Box
               component="span"
               sx={{
+                display: { xs: showLabel ? 'inline-block' : 'none', sm: 'inline-block' },
                 width: 10,
                 height: 10,
                 borderRadius: '50%',
                 background: `linear-gradient(135deg, ${currentThemeObj.primaryColor} 50%, ${currentThemeObj.secondaryColor} 50%)`,
-                display: 'inline-block',
                 border: '1px solid rgba(0,0,0,0.15)',
                 flexShrink: 0,
               }}
@@ -79,6 +79,7 @@ export const ThemeSwitcher = ({ showLabel = false, sx }) => {
                 {currentThemeObj.label}
               </Box>
             )}
+            <KeyboardArrowDownIcon sx={{ fontSize: 15, display: { xs: 'none', sm: 'inline-flex' } }} />
           </Box>
         </Button>
       </Tooltip>

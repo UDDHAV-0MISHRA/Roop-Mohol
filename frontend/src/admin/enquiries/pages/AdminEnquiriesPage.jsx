@@ -149,9 +149,12 @@ export const AdminEnquiriesPage = () => {
             setStatusTab(v);
             setPage(0);
           }}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
           textColor="primary"
           indicatorColor="primary"
-          sx={{ px: 2 }}
+          sx={{ px: { xs: 0.5, sm: 2 } }}
         >
           <Tab value="ALL" label="All Inquiries" sx={{ fontWeight: 600 }} />
           <Tab value="NEW" label="New (Pending)" sx={{ fontWeight: 600 }} />
@@ -325,7 +328,7 @@ export const AdminEnquiriesPage = () => {
 
         {totalPages > 1 && (
           <Box sx={{ display: 'flex', justifyContent: 'center', p: 2, borderTop: (theme) => `1px solid ${theme.palette.divider}` }}>
-            <Pagination count={totalPages} page={page + 1} onChange={(_, p) => setPage(p - 1)} color="primary" />
+            <Pagination count={totalPages} page={page + 1} onChange={(_, p) => setPage(p - 1)} color="primary" siblingCount={0} boundaryCount={1} />
           </Box>
         )}
       </Paper>

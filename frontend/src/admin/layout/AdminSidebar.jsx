@@ -367,7 +367,6 @@ export const AdminSidebar = ({ onItemClick, collapsed = false, onToggleCollapse 
             <ListItemButton
               component={Link}
               to="/"
-              target="_blank"
               onClick={onItemClick}
               sx={{
                 borderRadius: '12px',

@@ -3,11 +3,11 @@ import { Box, Typography } from '@mui/material';
 import logoMark from '../../../assets/roopmohal-logo-mark.png';
 
 const SIZE_MAP = {
-  xs: { mark: 28, title: '1.05rem', sub: '0.52rem', gap: 1 },
-  sm: { mark: 36, title: '1.25rem', sub: '0.58rem', gap: 1.25 },
-  md: { mark: 44, title: '1.45rem', sub: '0.625rem', gap: 1.5 },
-  lg: { mark: 76, title: '1.85rem', sub: '0.72rem', gap: 1.25 },
-  xl: { mark: 104, title: '2.25rem', sub: '0.8rem', gap: 1.5 },
+  xs: { mark: 24, title: '0.95rem', sub: '0.43rem', subTracking: '0.12em', gap: 0.75 },
+  sm: { mark: 36, title: '1.25rem', sub: '0.58rem', subTracking: '0.24em', gap: 1.25 },
+  md: { mark: 44, title: '1.45rem', sub: '0.625rem', subTracking: '0.24em', gap: 1.5 },
+  lg: { mark: 76, title: '1.85rem', sub: '0.72rem', subTracking: '0.24em', gap: 1.25 },
+  xl: { mark: 104, title: '2.25rem', sub: '0.8rem', subTracking: '0.24em', gap: 1.5 },
 };
 
 /**
@@ -96,7 +96,11 @@ export const BrandLogo = ({
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               fontWeight: 600,
               fontSize: preset.sub,
-              letterSpacing: '0.24em',
+              letterSpacing: preset.subTracking || '0.24em',
+              '@media (max-width: 380px)': {
+                fontSize: variant === 'horizontal' && size === 'xs' ? '0.4rem' : preset.sub,
+                letterSpacing: variant === 'horizontal' && size === 'xs' ? '0.08em' : (preset.subTracking || '0.24em'),
+              },
               lineHeight: 1.3,
               mt: 0.3,
               color: dark ? '#D9A79C' : '#7D7470',

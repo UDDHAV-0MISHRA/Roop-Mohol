@@ -17,6 +17,7 @@ import {
   IconButton,
   Divider,
   Pagination as MuiPagination,
+  alpha,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
@@ -258,14 +259,14 @@ export const ProductsPage = () => {
       width: '4px',
     },
     '&::-webkit-scrollbar-track': {
-      backgroundColor: '#F5F0EB',
+      backgroundColor: theme.palette.subtle || theme.palette.background.default,
       borderRadius: '4px',
     },
     '&::-webkit-scrollbar-thumb': {
-      backgroundColor: '#D1C7BD',
+      backgroundColor: theme.palette.divider,
       borderRadius: '4px',
       '&:hover': {
-        backgroundColor: '#B86B60',
+        backgroundColor: theme.palette.primary.main,
       },
     },
   };
@@ -284,7 +285,7 @@ export const ProductsPage = () => {
               variant="caption"
               onClick={handleSelectAllCategories}
               sx={{
-                color: '#B86B60',
+                color: 'primary.main',
                 cursor: 'pointer',
                 fontWeight: 600,
                 fontSize: '0.75rem',
@@ -302,7 +303,7 @@ export const ProductsPage = () => {
                 checked={selectedCategoryIds.length === 0}
                 onChange={handleSelectAllCategories}
                 size="small"
-                sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
+                color="primary"
               />
             }
             label={
@@ -322,7 +323,7 @@ export const ProductsPage = () => {
                     checked={isChecked}
                     onChange={() => handleToggleCategory(cat.id)}
                     size="small"
-                    sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
+                    color="primary"
                   />
                 }
                 label={
@@ -331,13 +332,13 @@ export const ProductsPage = () => {
                       variant="body2"
                       sx={{
                         fontWeight: isChecked ? 600 : 400,
-                        color: isChecked ? '#1C1A1A' : '#4A423D',
+                        color: isChecked ? 'text.primary' : 'text.secondary',
                       }}
                     >
                       {cat.name}
                     </Typography>
                     {cat.productCount !== undefined && (
-                      <Typography variant="caption" sx={{ color: '#8A807A', ml: 1 }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', ml: 1 }}>
                         ({cat.productCount})
                       </Typography>
                     )}
@@ -347,7 +348,7 @@ export const ProductsPage = () => {
                   m: 0,
                   py: 0.25,
                   borderRadius: 1,
-                  '&:hover': { backgroundColor: 'rgba(184, 107, 96, 0.04)' },
+                  '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.06) },
                 }}
               />
             );
@@ -368,7 +369,7 @@ export const ProductsPage = () => {
               variant="caption"
               onClick={handleSelectAllBrands}
               sx={{
-                color: '#B86B60',
+                color: 'primary.main',
                 cursor: 'pointer',
                 fontWeight: 600,
                 fontSize: '0.75rem',
@@ -386,7 +387,7 @@ export const ProductsPage = () => {
                 checked={selectedBrandIds.length === 0}
                 onChange={handleSelectAllBrands}
                 size="small"
-                sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
+                color="primary"
               />
             }
             label={
@@ -406,7 +407,7 @@ export const ProductsPage = () => {
                     checked={isChecked}
                     onChange={() => handleToggleBrand(b.id)}
                     size="small"
-                    sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
+                    color="primary"
                   />
                 }
                 label={
@@ -414,7 +415,7 @@ export const ProductsPage = () => {
                     variant="body2"
                     sx={{
                       fontWeight: isChecked ? 600 : 400,
-                      color: isChecked ? '#1C1A1A' : '#4A423D',
+                      color: isChecked ? 'text.primary' : 'text.secondary',
                     }}
                   >
                     {b.name}
@@ -424,7 +425,7 @@ export const ProductsPage = () => {
                   m: 0,
                   py: 0.25,
                   borderRadius: 1,
-                  '&:hover': { backgroundColor: 'rgba(184, 107, 96, 0.04)' },
+                  '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.06) },
                 }}
               />
             );
@@ -449,7 +450,7 @@ export const ProductsPage = () => {
           min={0}
           max={10000}
           step={100}
-          sx={{ color: '#B86B60' }}
+          color="primary"
         />
       </Box>
 
@@ -463,7 +464,7 @@ export const ProductsPage = () => {
               checked={inStockOnly}
               onChange={(e) => setInStockOnly(e.target.checked)}
               size="small"
-              sx={{ color: '#B86B60', '&.Mui-checked': { color: '#B86B60' } }}
+              color="primary"
             />
           }
           label={<Typography variant="body2" sx={{ fontWeight: 600 }}>In Stock Only</Typography>}
@@ -480,7 +481,7 @@ export const ProductsPage = () => {
 
   return (
     <PageContainer>
-      <Container maxWidth="xl" sx={{ py: 4 }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 2.5, sm: 4 } }}>
         {/* Breadcrumbs & Title */}
         <Box sx={{ mb: 3 }}>
           <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
@@ -499,11 +500,11 @@ export const ProductsPage = () => {
           sx={{
             display: 'flex',
             flexWrap: 'wrap',
-            gap: 2,
+            gap: { xs: 1.25, sm: 2 },
             alignItems: 'center',
             justifyContent: 'space-between',
             mb: 3,
-            p: 2,
+            p: { xs: 1.5, sm: 2 },
             backgroundColor: theme.palette.background.paper,
             borderRadius: 3,
             border: `1px solid ${theme.palette.divider}`,
@@ -518,8 +519,8 @@ export const ProductsPage = () => {
               borderRadius: '20px',
               height: 36,
               px: 1.75,
-              flexGrow: { xs: 1, sm: 0 },
-              minWidth: { xs: '100%', sm: 300 },
+              width: { xs: '100%', sm: 'auto' },
+              minWidth: { xs: 0, sm: 260, md: 300 },
               border: `1px solid ${theme.palette.divider}`,
             }}
           >
@@ -537,7 +538,7 @@ export const ProductsPage = () => {
             )}
           </Box>
 
-          <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', width: { xs: '100%', sm: 'auto' }, justifyContent: 'space-between' }}>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', width: { xs: '100%', sm: 'auto' } }}>
             {/* Mobile Filter Button */}
             <Button
               variant="outlined"
@@ -545,16 +546,18 @@ export const ProductsPage = () => {
               onClick={() => setMobileFilterOpen(true)}
               sx={{
                 display: { xs: 'flex', md: 'none' },
-                borderColor: '#EAE3DD',
-                color: '#1C1A1A',
-                flexGrow: 1,
+                borderColor: theme.palette.divider,
+                color: theme.palette.text.primary,
+                flex: '1 1 0',
+                minWidth: 0,
+                whiteSpace: 'nowrap',
               }}
             >
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
             </Button>
 
             {/* Sort Dropdown */}
-            <FormControl size="small" sx={{ minWidth: 160, flexGrow: { xs: 1, sm: 0 } }}>
+            <FormControl size="small" sx={{ minWidth: { xs: 0, sm: 175 }, flex: { xs: '1 1 0', sm: '0 0 auto' } }}>
               <Select
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
@@ -577,13 +580,13 @@ export const ProductsPage = () => {
 
         {/* Active Filter Chips */}
         {hasActiveFilters && (
-          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 3 }}>
+          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center', mb: 3 }}>
             {searchTerm && (
               <Chip
                 label={`Search: "${searchTerm}"`}
                 onDelete={() => setSearchTerm('')}
                 size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
+                sx={{ backgroundColor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', fontWeight: 500 }}
               />
             )}
             {selectedCategoryIds.map((id) => {
@@ -594,7 +597,7 @@ export const ProductsPage = () => {
                   label={`Category: ${cat ? cat.name : `ID: ${id}`}`}
                   onDelete={() => handleToggleCategory(id)}
                   size="small"
-                  sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
+                  sx={{ backgroundColor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', fontWeight: 500 }}
                 />
               );
             })}
@@ -606,7 +609,7 @@ export const ProductsPage = () => {
                   label={`Brand: ${b ? b.name : `ID: ${id}`}`}
                   onDelete={() => handleToggleBrand(id)}
                   size="small"
-                  sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
+                  sx={{ backgroundColor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', fontWeight: 500 }}
                 />
               );
             })}
@@ -615,7 +618,7 @@ export const ProductsPage = () => {
                 label={`Price: ${formatPrice(priceRange[0])} - ${formatPrice(priceRange[1])}`}
                 onDelete={() => setPriceRange([0, 10000])}
                 size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
+                sx={{ backgroundColor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', fontWeight: 500 }}
               />
             )}
             {inStockOnly && (
@@ -623,7 +626,7 @@ export const ProductsPage = () => {
                 label="In Stock Only"
                 onDelete={() => setInStockOnly(false)}
                 size="small"
-                sx={{ backgroundColor: '#FDF0ED', color: '#B86B60', fontWeight: 500 }}
+                sx={{ backgroundColor: alpha(theme.palette.primary.main, 0.12), color: 'primary.main', fontWeight: 500 }}
               />
             )}
             <Chip
@@ -631,7 +634,7 @@ export const ProductsPage = () => {
               onClick={handleClearFilters}
               size="small"
               variant="outlined"
-              sx={{ borderColor: '#B86B60', color: '#B86B60', fontWeight: 600 }}
+              sx={{ borderColor: 'primary.main', color: 'primary.main', fontWeight: 600 }}
             />
           </Box>
         )}
@@ -679,7 +682,9 @@ export const ProductsPage = () => {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   color="primary"
-                  size={isMobile ? 'medium' : 'large'}
+                  size={isMobile ? 'small' : 'large'}
+                  siblingCount={isMobile ? 0 : 1}
+                  boundaryCount={1}
                 />
               </Box>
             )}

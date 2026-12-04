@@ -299,9 +299,15 @@ export const createRoopmoholTheme = (themeId = 'default') => {
     components: {
       MuiCssBaseline: {
         styleOverrides: {
+          html: {
+            overflowX: 'hidden',
+            maxWidth: '100%',
+          },
           body: {
             backgroundColor: p.background.default,
             color: p.text.primary,
+            overflowX: 'hidden',
+            maxWidth: '100%',
             transition: 'background-color 0.3s ease, color 0.3s ease',
           },
         },

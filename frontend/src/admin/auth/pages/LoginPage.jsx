@@ -190,7 +190,8 @@ export const LoginPage = () => {
           ? `radial-gradient(circle at 20% 20%, #1B1818 0%, ${theme.palette.background.default} 65%)`
           : `radial-gradient(circle at 20% 20%, ${theme.palette.background.default} 0%, ${theme.palette.subtle || '#F3E5DE'} 60%, ${alpha(primaryColor, 0.14)} 100%)`,
         p: { xs: 0, sm: 3 },
-        overflow: 'hidden',
+        overflowX: 'hidden',
+        overflowY: 'auto',
       }}
     >
       {/* Subtle Desktop Ambient Glow */}
@@ -271,9 +272,9 @@ export const LoginPage = () => {
               ? '0 24px 64px rgba(0, 0, 0, 0.55)'
               : `0 24px 64px rgba(66, 43, 37, 0.14), 0 4px 16px ${alpha(primaryColor, 0.12)}`,
           },
-          px: { xs: 3, sm: 4.5 },
-          pt: { xs: 7, sm: 5 },
-          pb: { xs: 8, sm: 6.5 },
+          px: { xs: 2.5, sm: 4.5 },
+          pt: { xs: 9, sm: 5 },
+          pb: { xs: 7, sm: 6.5 },
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
@@ -290,7 +291,7 @@ export const LoginPage = () => {
             position: 'absolute',
             bottom: -6,
             left: -8,
-            width: { xs: 155, sm: 175 },
+            width: { xs: 120, sm: 175 },
             height: 'auto',
             pointerEvents: 'none',
             userSelect: 'none',
@@ -307,7 +308,7 @@ export const LoginPage = () => {
             position: 'absolute',
             bottom: -6,
             right: -6,
-            width: { xs: 155, sm: 175 },
+            width: { xs: 120, sm: 175 },
             height: 'auto',
             pointerEvents: 'none',
             userSelect: 'none',
@@ -617,18 +618,18 @@ export const LoginPage = () => {
           sx={{
             p: 2,
             borderRadius: 2.5,
-            backgroundColor: '#FAF5F0',
-            border: '1px solid #EAE3DD',
+            backgroundColor: theme.palette.subtle || theme.palette.background.default,
+            border: `1px solid ${theme.palette.divider}`,
             mb: 2.5,
           }}
         >
           <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 0.5 }}>
             Default Admin Credentials:
           </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 600, color: '#252120' }}>
+          <Typography variant="body2" sx={{ fontWeight: 600, color: theme.palette.text.primary }}>
             Username / Email: <code>admin</code> or <code>admin@roopmohol.com</code>
           </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 600, color: '#252120' }}>
+          <Typography variant="body2" sx={{ fontWeight: 600, color: theme.palette.text.primary }}>
             Password: <code>Admin@Password123</code>
           </Typography>
         </Box>

@@ -24,8 +24,8 @@ export const CategoriesPage = () => {
 
   return (
     <PageContainer>
-      <Container maxWidth="xl" sx={{ py: 5 }}>
-        <Box sx={{ mb: 5, textAlign: 'center' }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 3, sm: 4, md: 5 } }}>
+        <Box sx={{ mb: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
           <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             REGAL LUXURY
           </Typography>
@@ -37,7 +37,7 @@ export const CategoriesPage = () => {
           </Typography>
         </Box>
 
-        <Grid container spacing={3}>
+        <Grid container spacing={{ xs: 1.5, sm: 2.5, md: 3 }}>
           {categories.map((cat) => {
             const imgSrc =
               cat.imageUrl ||
@@ -136,7 +136,7 @@ export const CategoriesPage = () => {
                         }}
                       />
                     </Box>
-                    <CardContent sx={{ textAlign: 'center', p: 2 }}>
+                    <CardContent sx={{ textAlign: 'center', p: { xs: 1.25, sm: 2 } }}>
                       <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         {cat.name}
                       </Typography>

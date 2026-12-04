@@ -24,8 +24,8 @@ export const CollectionsPage = () => {
 
   return (
     <PageContainer>
-      <Container maxWidth="xl" sx={{ py: 5 }}>
-        <Box sx={{ mb: 5, textAlign: 'center' }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 3, sm: 4, md: 5 } }}>
+        <Box sx={{ mb: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
           <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             EDITORIAL EDITS
           </Typography>
@@ -37,7 +37,7 @@ export const CollectionsPage = () => {
           </Typography>
         </Box>
 
-        <Grid container spacing={4}>
+        <Grid container spacing={{ xs: 2.5, md: 4 }}>
           {collections.map((col) => {
             const imgSrc =
               col.bannerImageUrl ||
@@ -99,7 +99,7 @@ export const CollectionsPage = () => {
                   onHoverChange={(state) => setHoveredId(state ? col.id : null)}
                   onClick={() => navigate(`/collections/${col.slug}`)}
                   hoverOverlay={colHover}
-                  sx={{ height: 380 }}
+                  sx={{ height: { xs: 250, sm: 310, md: 380 } }}
                 >
                   <Card
                     sx={{

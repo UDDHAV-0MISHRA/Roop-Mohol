@@ -62,8 +62,8 @@ export const ContactPage = () => {
 
   return (
     <PageContainer>
-      <Container maxWidth="lg" sx={{ py: 6 }}>
-        <Box sx={{ textAlign: 'center', mb: 6 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 3.5, sm: 5, md: 6 } }}>
+        <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
           <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             BEAUTY CONCIERGE
           </Typography>
@@ -75,29 +75,29 @@ export const ContactPage = () => {
           </Typography>
         </Box>
 
-        <Grid container spacing={4}>
+        <Grid container spacing={{ xs: 3, md: 4 }}>
           {/* Contact Details Card */}
           <Grid item xs={12} md={5}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, backgroundColor: (t) => t.palette.background.paper, height: '100%' }}>
+            <Paper sx={{ p: { xs: 2.5, sm: 3.5, md: 4 }, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, backgroundColor: (t) => t.palette.background.paper, height: '100%' }}>
               <Typography variant="h4" sx={{ mb: 3 }}>
                 Get In Touch
               </Typography>
 
               <Box sx={{ display: 'flex', gap: 2, mb: 3 }}>
-                <LocationOnOutlinedIcon sx={{ color: 'primary.main', fontSize: 28 }} />
-                <Box>
+                <LocationOnOutlinedIcon sx={{ color: 'primary.main', fontSize: 28, flexShrink: 0 }} />
+                <Box sx={{ minWidth: 0 }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                     Store Address &amp; Location
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="text.secondary" sx={{ wordBreak: 'break-word' }}>
                     Village – Chakaltore, District – Purulia, PIN – 723201
                   </Typography>
                 </Box>
               </Box>
 
               <Box sx={{ display: 'flex', gap: 2, mb: 3 }}>
-                <PhoneOutlinedIcon sx={{ color: 'primary.main', fontSize: 28 }} />
-                <Box>
+                <PhoneOutlinedIcon sx={{ color: 'primary.main', fontSize: 28, flexShrink: 0 }} />
+                <Box sx={{ minWidth: 0 }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                     Contact Number
                   </Typography>
@@ -108,12 +108,12 @@ export const ContactPage = () => {
               </Box>
 
               <Box sx={{ display: 'flex', gap: 2, mb: 4 }}>
-                <EmailOutlinedIcon sx={{ color: 'primary.main', fontSize: 28 }} />
-                <Box>
+                <EmailOutlinedIcon sx={{ color: 'primary.main', fontSize: 28, flexShrink: 0 }} />
+                <Box sx={{ minWidth: 0 }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
                     Email Support
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="text.secondary" sx={{ wordBreak: 'break-word' }}>
                     care@roopmohol.com
                   </Typography>
                 </Box>
@@ -142,7 +142,7 @@ export const ContactPage = () => {
 
           {/* Contact / Enquiry Form */}
           <Grid item xs={12} md={7}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, backgroundColor: (t) => t.palette.background.paper }}>
+            <Paper sx={{ p: { xs: 2.5, sm: 3.5, md: 4 }, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, backgroundColor: (t) => t.palette.background.paper }}>
               <Typography variant="h4" sx={{ mb: 2 }}>
                 Send a Message
               </Typography>

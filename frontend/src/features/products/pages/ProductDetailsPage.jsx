@@ -8,6 +8,9 @@ import {
   Divider,
   Paper,
   Snackbar,
+  alpha,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import ShareIcon from '@mui/icons-material/Share';
@@ -30,6 +33,8 @@ import { getProductWhatsAppUrl } from '../../../components/layout/WhatsAppButton
 
 export const ProductDetailsPage = () => {
   const { slug } = useParams();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const [product, setProduct] = useState(null);
   const [relatedProducts, setRelatedProducts] = useState([]);
@@ -135,33 +140,33 @@ export const ProductDetailsPage = () => {
   };
 
   return (
-    <PageContainer>
-      <Container maxWidth="xl" sx={{ py: { xs: 3, md: 5 } }}>
+    <PageContainer hideFloatingWhatsApp={isMobile}>
+      <Container maxWidth="xl" sx={{ pt: { xs: 2.5, md: 5 }, pb: { xs: 12, md: 5 } }}>
         {/* Back Button & Breadcrumbs */}
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mb: 3, flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', mb: { xs: 2.5, md: 3 }, flexWrap: 'wrap' }}>
           <BackButton fallbackTo="/products" />
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
-          <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', '&:hover': { color: '#B86B60' } }}>
+          <Box sx={{ display: 'flex', gap: 0.75, alignItems: 'center', flexWrap: 'wrap', minWidth: 0 }}>
+          <Typography component={Link} to="/" variant="caption" sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}>
             Home
           </Typography>
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography component={Link} to="/products" variant="caption" sx={{ color: '#8A807A', '&:hover': { color: '#B86B60' } }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>/</Typography>
+          <Typography component={Link} to="/products" variant="caption" sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}>
             Shop
           </Typography>
           {product.categorySlug && (
             <>
-              <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>/</Typography>
               <Typography
                 component={Link}
                 to={`/categories/${product.categorySlug}`}
                 variant="caption"
-                sx={{ color: '#8A807A', '&:hover': { color: '#B86B60' } }}
+                sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}
               >
                 {product.categoryName}
               </Typography>
             </>
           )}
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>/</Typography>
           <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 600 }}>
             {product.name}
           </Typography>
@@ -339,7 +344,12 @@ export const ProductDetailsPage = () => {
                 Product Enquiry
               </Button>
 
-              <Button variant="outlined" size="large" onClick={handleShare} sx={{ borderColor: '#EAE3DD', color: '#1C1A1A' }}>
+              <Button
+                variant="outlined"
+                size="large"
+                onClick={handleShare}
+                sx={{ borderColor: theme.palette.divider, color: theme.palette.text.primary }}
+              >
                 <ShareIcon />
               </Button>
             </Box>
@@ -372,41 +382,63 @@ export const ProductDetailsPage = () => {
             left: 0,
             right: 0,
             zIndex: 1050,
-            p: 1.5,
-            backgroundColor: 'rgba(255, 255, 255, 0.96)',
+            px: 1.5,
+            py: 1.25,
+            backgroundColor: alpha(theme.palette.background.paper, 0.96),
             backdropFilter: 'blur(8px)',
-            borderTop: '1px solid #EAE3DD',
+            borderTop: `1px solid ${theme.palette.divider}`,
             alignItems: 'center',
-            gap: 1.5,
+            gap: 1,
           }}
         >
           <Button
             variant="outlined"
+            aria-label="Share product"
             onClick={handleShare}
             sx={{
-              minWidth: 48,
-              width: 48,
-              height: 48,
+              minWidth: 38,
+              width: 38,
+              height: 36,
               p: 0,
               borderRadius: '50%',
-              borderColor: '#EAE3DD',
-              color: '#1C1A1A',
+              borderColor: theme.palette.divider,
+              color: theme.palette.text.primary,
+              flexShrink: 0,
             }}
           >
-            <ShareIcon />
+            <ShareIcon sx={{ fontSize: 18 }} />
+          </Button>
+
+          <Button
+            variant="outlined"
+            color="primary"
+            aria-label="Product enquiry"
+            onClick={() => setEnquiryModalOpen(true)}
+            sx={{
+              minWidth: 38,
+              width: 38,
+              height: 36,
+              p: 0,
+              borderRadius: '50%',
+              flexShrink: 0,
+            }}
+          >
+            <HelpOutlineIcon sx={{ fontSize: 18 }} />
           </Button>
 
           <Button
             onClick={() => setWhatsAppModalOpen(true)}
             variant="contained"
             fullWidth
-            startIcon={<WhatsAppIcon sx={{ fontSize: 22 }} />}
+            startIcon={<WhatsAppIcon sx={{ fontSize: 20 }} />}
             sx={{
               backgroundColor: '#25D366',
               color: '#FFFFFF',
               fontWeight: 700,
-              fontSize: '0.95rem',
-              height: 48,
+              fontSize: { xs: '0.82rem', sm: '0.9rem' },
+              height: 36,
+              minHeight: 36,
+              whiteSpace: 'nowrap',
               '&:hover': { backgroundColor: '#1EBE5D' },
             }}
           >

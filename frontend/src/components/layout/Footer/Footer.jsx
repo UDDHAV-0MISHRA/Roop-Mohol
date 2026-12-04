@@ -18,18 +18,26 @@ export const Footer = () => {
       sx={{
         backgroundColor: isDark ? '#0B0A0A' : '#1C1A1A',
         color: '#F4EEE9',
-        pt: 7,
-        pb: { xs: 12, md: 6 },
-        mt: 8,
+        pt: { xs: 5, md: 7 },
+        pb: { xs: 11, md: 6 },
+        mt: { xs: 5, md: 8 },
         borderTop: `1px solid ${isDark ? theme.palette.divider : '#2E2A2A'}`,
       }}
     >
       <Container maxWidth="xl">
         {/* Trust Badges Bar */}
-        <Grid container spacing={3} sx={{ mb: 6 }}>
+        <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ mb: { xs: 4, md: 6 } }}>
           <Grid item xs={6} md={3}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <VerifiedUserOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: 'center',
+                textAlign: { xs: 'center', sm: 'left' },
+                gap: { xs: 1, sm: 1.5 },
+              }}
+            >
+              <VerifiedUserOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: { xs: 28, sm: 32 } }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   100% Authentic
@@ -41,8 +49,16 @@ export const Footer = () => {
             </Box>
           </Grid>
           <Grid item xs={6} md={3}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <LocalShippingOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: 'center',
+                textAlign: { xs: 'center', sm: 'left' },
+                gap: { xs: 1, sm: 1.5 },
+              }}
+            >
+              <LocalShippingOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: { xs: 28, sm: 32 } }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   Express Delivery
@@ -54,8 +70,16 @@ export const Footer = () => {
             </Box>
           </Grid>
           <Grid item xs={6} md={3}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <SpaOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: 'center',
+                textAlign: { xs: 'center', sm: 'left' },
+                gap: { xs: 1, sm: 1.5 },
+              }}
+            >
+              <SpaOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: { xs: 28, sm: 32 } }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   Clean Formulations
@@ -67,8 +91,16 @@ export const Footer = () => {
             </Box>
           </Grid>
           <Grid item xs={6} md={3}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <SupportAgentOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: 'center',
+                textAlign: { xs: 'center', sm: 'left' },
+                gap: { xs: 1, sm: 1.5 },
+              }}
+            >
+              <SupportAgentOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: { xs: 28, sm: 32 } }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   Beauty Concierge
@@ -81,7 +113,7 @@ export const Footer = () => {
           </Grid>
         </Grid>
 
-        <Divider sx={{ borderColor: '#2E2A2A', mb: 6 }} />
+        <Divider sx={{ borderColor: '#2E2A2A', mb: { xs: 4, md: 6 } }} />
 
         {/* Footer Navigation Columns */}
         <Grid container spacing={4}>
@@ -147,7 +179,7 @@ export const Footer = () => {
             <Typography variant="body2" sx={{ color: '#A39C96', mb: 2 }}>
               Mon – Sat: 10:00 AM – 8:00 PM IST
             </Typography>
-            <Box sx={{ display: 'flex', gap: 2 }}>
+            <Box sx={{ display: 'flex', gap: { xs: 1.5, sm: 2 }, flexWrap: 'wrap' }}>
               <MuiLink component={Link} to="/about" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Our Heritage
               </MuiLink>
@@ -169,7 +201,8 @@ export const Footer = () => {
             flexDirection: { xs: 'column', sm: 'row' },
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: 2,
+            textAlign: { xs: 'center', sm: 'left' },
+            gap: 1.5,
             fontSize: '0.8125rem',
             color: '#7D7571',
           }}

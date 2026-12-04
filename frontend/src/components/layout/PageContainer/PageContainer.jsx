@@ -9,7 +9,7 @@ import { Input } from '../../common/Input/Input';
 import { Button } from '../../common/Button/Button';
 import { useNavigate } from 'react-router-dom';
 
-export const PageContainer = ({ children }) => {
+export const PageContainer = ({ children, hideFloatingWhatsApp = false }) => {
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [mobileSearchText, setMobileSearchText] = useState('');
   const navigate = useNavigate();
@@ -23,13 +23,21 @@ export const PageContainer = ({ children }) => {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Header />
-      <Box component="main" sx={{ flexGrow: 1 }}>
+    <Box
+      sx={{
+        minHeight: '100vh',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        overflowX: 'hidden',
+      }}
+    >
+      <Header onOpenMobileSearch={() => setSearchModalOpen(true)} />
+      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, width: '100%' }}>
         {children}
       </Box>
       <Footer />
-      <WhatsAppButton />
+      {!hideFloatingWhatsApp && <WhatsAppButton />}
       <MobileBottomNav onOpenSearch={() => setSearchModalOpen(true)} />
 
       {/* Mobile Instant Search Dialog */}

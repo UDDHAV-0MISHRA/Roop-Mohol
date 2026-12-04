@@ -383,12 +383,14 @@ export const ProductListPage = () => {
         </TableContainer>
 
         {totalPages > 1 && (
-          <Box sx={{ display: 'flex', justifyContent: 'center', p: 2, borderTop: '1px solid #EAE3DD' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'center', p: 2, borderTop: (theme) => `1px solid ${theme.palette.divider}` }}>
             <Pagination
               count={totalPages}
               page={page + 1}
               onChange={(_, p) => handlePageChange(p - 1)}
               color="primary"
+              siblingCount={0}
+              boundaryCount={1}
             />
           </Box>
         )}

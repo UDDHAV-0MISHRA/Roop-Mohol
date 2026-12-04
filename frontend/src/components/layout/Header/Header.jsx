@@ -27,13 +27,14 @@ import { BrandLogo } from '../../common/BrandLogo/BrandLogo';
 import { ThemeSwitcher } from '../../common/ThemeSwitcher/ThemeSwitcher';
 import { authStorage } from '../../../services/storage/authStorage';
 
-export const Header = ({ onSearch }) => {
+export const Header = ({ onSearch, onOpenMobileSearch }) => {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
+  const isAuthenticated = authStorage.isAuthenticated();
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -61,19 +62,16 @@ export const Header = ({ onSearch }) => {
           backgroundColor: isDark ? '#181515' : theme.palette.text.primary,
           color: isDark ? theme.palette.primary.light : '#FAF5F0',
           py: 0.75,
-          px: 2,
+          px: { xs: 1.5, sm: 2 },
           textAlign: 'center',
-          fontSize: '0.8rem',
-          letterSpacing: '0.04em',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 1,
+          fontSize: { xs: '0.7rem', sm: '0.8rem' },
+          letterSpacing: '0.03em',
+          lineHeight: 1.35,
           borderBottom: `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
         }}
       >
-        <SparklesIcon sx={{ fontSize: 14, color: 'secondary.main' }} />
-        <span>Free Express Delivery on orders above ₹999 | 100% Authentic Luxury Formulations</span>
+        <SparklesIcon sx={{ fontSize: 13, color: 'secondary.main', verticalAlign: 'middle', mr: 0.6 }} />
+        <span>Free Express Delivery above ₹999 • 100% Authentic Luxury Formulations</span>
       </Box>
 
       {/* Main Sticky Header */}
@@ -86,15 +84,15 @@ export const Header = ({ onSearch }) => {
           borderBottom: `1px solid ${theme.palette.divider}`,
         }}
       >
-        <Container maxWidth="xl">
-          <Toolbar disableGutters sx={{ height: { xs: 62, md: 70 }, gap: 1 }}>
-            {/* Mobile Hamburger Button */}
+        <Container maxWidth="xl" sx={{ px: { xs: 1, sm: 2.5, md: 3 } }}>
+          <Toolbar disableGutters sx={{ minHeight: { xs: 58, sm: 64, md: 70 }, gap: { xs: 0.5, sm: 1 } }}>
+            {/* Mobile / Tablet Hamburger Button */}
             <IconButton
               edge="start"
               color="inherit"
               aria-label="menu"
               onClick={() => setMobileDrawerOpen(true)}
-              sx={{ display: { xs: 'flex', md: 'none' }, mr: 0.5 }}
+              sx={{ display: { xs: 'flex', md: 'none' }, flexShrink: 0, mr: { xs: 0.25, sm: 0.5 } }}
             >
               <MenuIcon />
             </IconButton>
@@ -107,10 +105,18 @@ export const Header = ({ onSearch }) => {
                 display: 'flex',
                 alignItems: 'center',
                 textDecoration: 'none',
-                mr: { xs: 'auto', md: 3 },
+                mr: { xs: 'auto', md: 1.5, lg: 3 },
+                minWidth: 0,
+                overflow: 'hidden',
+                flexShrink: 1,
               }}
             >
-              <BrandLogo variant="horizontal" size="sm" dark={isDark} />
+              <Box sx={{ display: { xs: 'flex', sm: 'none' } }}>
+                <BrandLogo variant="horizontal" size="xs" dark={isDark} />
+              </Box>
+              <Box sx={{ display: { xs: 'none', sm: 'flex' } }}>
+                <BrandLogo variant="horizontal" size="sm" dark={isDark} />
+              </Box>
             </Box>
 
             {/* Desktop Navigation Links */}
@@ -118,7 +124,7 @@ export const Header = ({ onSearch }) => {
               sx={{
                 display: { xs: 'none', md: 'flex' },
                 alignItems: 'center',
-                gap: 2.25,
+                gap: { md: 1.35, lg: 2.25 },
                 mx: 'auto',
               }}
             >
@@ -134,7 +140,7 @@ export const Header = ({ onSearch }) => {
                     component={Link}
                     to={item.path}
                     sx={{
-                      fontSize: '0.88rem',
+                      fontSize: { md: '0.8rem', lg: '0.88rem' },
                       fontWeight: isActive ? 700 : 500,
                       color: isActive ? 'primary.main' : 'text.primary',
                       position: 'relative',
@@ -164,25 +170,26 @@ export const Header = ({ onSearch }) => {
               })}
             </Box>
 
-            {/* Desktop Search Bar */}
+            {/* Tablet-only & Desktop Search Bar */}
             <Box
               component="form"
               onSubmit={handleSearchSubmit}
               sx={{
-                display: { xs: 'none', sm: 'flex' },
+                display: { xs: 'none', sm: 'flex', md: 'none', lg: 'flex' },
                 alignItems: 'center',
                 backgroundColor: theme.palette.subtle || theme.palette.background.default,
                 borderRadius: '20px',
                 height: 36,
                 px: 1.75,
-                width: { sm: 190, lg: 240 },
+                width: { sm: 190, lg: 230 },
                 border: `1px solid ${theme.palette.divider}`,
                 transition: 'all 0.2s ease',
+                flexShrink: 0,
                 '&:focus-within': {
                   borderColor: theme.palette.primary.main,
                   backgroundColor: theme.palette.background.paper,
                   boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.12)}`,
-                  width: { sm: 220, lg: 270 },
+                  width: { sm: 215, lg: 260 },
                 },
               }}
             >
@@ -200,27 +207,51 @@ export const Header = ({ onSearch }) => {
               />
             </Box>
 
+            {/* Compact Search Icon on xs and md (900-1199px) */}
+            {onOpenMobileSearch && (
+              <IconButton
+                aria-label="Search products"
+                onClick={onOpenMobileSearch}
+                sx={{
+                  display: { xs: 'flex', sm: 'none', md: 'flex', lg: 'none' },
+                  width: { xs: 32, sm: 36 },
+                  height: 36,
+                  color: 'text.primary',
+                  border: `1px solid ${theme.palette.divider}`,
+                  flexShrink: 0,
+                }}
+              >
+                <SearchIcon sx={{ fontSize: { xs: 16, sm: 18 } }} />
+              </IconButton>
+            )}
+
             {/* Theme Switcher */}
-            <Box sx={{ ml: { xs: 0.5, sm: 1 } }}>
+            <Box sx={{ flexShrink: 0 }}>
               <ThemeSwitcher />
             </Box>
 
             {/* Admin / Login Quick Link */}
-            <Box sx={{ ml: 0.5 }}>
+            <Box sx={{ flexShrink: 0 }}>
               <MuiButton
                 component={Link}
-                to={authStorage.isAuthenticated() ? '/admin/dashboard' : '/login'}
+                to={isAuthenticated ? '/admin/dashboard' : '/login'}
                 variant="outlined"
                 size="small"
-                startIcon={<AdminPanelSettingsIcon />}
+                startIcon={<AdminPanelSettingsIcon sx={{ fontSize: { xs: 15, sm: 18 } }} />}
                 sx={{
                   borderColor: theme.palette.divider,
                   color: theme.palette.text.primary,
-                  fontSize: '0.8125rem',
+                  fontSize: { xs: '0.72rem', sm: '0.8125rem' },
                   borderRadius: '20px',
                   height: 36,
                   minHeight: 36,
-                  px: 1.75,
+                  minWidth: { xs: 'auto', sm: 64 },
+                  px: { xs: 1, sm: 1.75 },
+                  whiteSpace: 'nowrap',
+                  '& .MuiButton-startIcon': {
+                    mr: { xs: 0.4, sm: 0.75 },
+                    ml: 0,
+                  },
                   '&:hover': {
                     borderColor: theme.palette.primary.main,
                     color: theme.palette.primary.main,
@@ -228,7 +259,14 @@ export const Header = ({ onSearch }) => {
                   },
                 }}
               >
-                {authStorage.isAuthenticated() ? 'Dashboard' : 'Login'}
+                <Box component="span" sx={{ display: { xs: isAuthenticated ? 'none' : 'inline', sm: 'inline' } }}>
+                  {isAuthenticated ? 'Dashboard' : 'Login'}
+                </Box>
+                {isAuthenticated && (
+                  <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+                    Admin
+                  </Box>
+                )}
               </MuiButton>
             </Box>
           </Toolbar>
@@ -307,12 +345,12 @@ export const Header = ({ onSearch }) => {
           <ListItem disablePadding>
             <ListItemButton
               component={Link}
-              to="/admin/dashboard"
+              to={isAuthenticated ? '/admin/dashboard' : '/login'}
               onClick={() => setMobileDrawerOpen(false)}
               sx={{ borderRadius: 2 }}
             >
               <AdminPanelSettingsIcon sx={{ mr: 1.5, color: 'primary.main' }} />
-              <ListItemText primary="Admin Portal" />
+              <ListItemText primary={isAuthenticated ? 'Admin Dashboard' : 'Admin Login'} />
             </ListItemButton>
           </ListItem>
         </List>

@@ -59,19 +59,19 @@ export const BrandDetailsPage = () => {
 
   return (
     <PageContainer>
-      <Container maxWidth="xl" sx={{ py: 4 }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 2.5, md: 4 } }}>
         {/* Back Button & Breadcrumb */}
-        <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
           <BackButton fallbackTo="/brands" />
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+          <Box sx={{ display: 'flex', gap: 0.75, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Typography component={Link} to="/" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none', '&:hover': { color: 'primary.main' } }}>
               Home
             </Typography>
-            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-            <Typography component={Link} to="/brands" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>/</Typography>
+            <Typography component={Link} to="/brands" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none', '&:hover': { color: 'primary.main' } }}>
               Brands
             </Typography>
-            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>/</Typography>
             <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 600 }}>
               {brand?.name}
             </Typography>

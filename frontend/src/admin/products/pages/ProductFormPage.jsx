@@ -12,6 +12,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
   TableRow,
   Alert,
@@ -616,12 +617,12 @@ export const ProductFormPage = () => {
                     onChange={(e) => setNewImageUrl(e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={4} sm={2}>
+                <Grid item xs={6} sm={2}>
                   <Button variant="outlined" fullWidth onClick={handleAddImageUrl}>
                     Add URL
                   </Button>
                 </Grid>
-                <Grid item xs={4} sm={2.5}>
+                <Grid item xs={6} sm={2.5}>
                   <Button
                     variant="outlined"
                     component="label"
@@ -633,7 +634,7 @@ export const ProductFormPage = () => {
                     <input type="file" hidden accept="image/*" onChange={handleSelectGalleryFile} />
                   </Button>
                 </Grid>
-                <Grid item xs={4} sm={2.5}>
+                <Grid item xs={12} sm={2.5}>
                   <Button
                     variant="contained"
                     fullWidth
@@ -747,7 +748,7 @@ export const ProductFormPage = () => {
                     onChange={(e) => setNewVariantValue(e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={4} sm={2}>
+                <Grid item xs={6} sm={2}>
                   <Input
                     label="Price (₹)"
                     type="number"
@@ -755,7 +756,7 @@ export const ProductFormPage = () => {
                     onChange={(e) => setNewVariantPrice(e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={4} sm={2}>
+                <Grid item xs={6} sm={2}>
                   <Input
                     label="Stock"
                     type="number"
@@ -763,7 +764,7 @@ export const ProductFormPage = () => {
                     onChange={(e) => setNewVariantStock(e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={4} sm={2}>
+                <Grid item xs={12} sm={2}>
                   <Button variant="outlined" fullWidth onClick={handleAddVariant} startIcon={<AddIcon />}>
                     Add
                   </Button>
@@ -771,6 +772,7 @@ export const ProductFormPage = () => {
               </Grid>
 
               {variants.length > 0 && (
+                <TableContainer sx={{ overflowX: 'auto' }}>
                 <Table size="small">
                   <TableHead>
                     <TableRow>
@@ -799,6 +801,7 @@ export const ProductFormPage = () => {
                     ))}
                   </TableBody>
                 </Table>
+                </TableContainer>
               )}
             </Paper>
 
@@ -844,6 +847,7 @@ export const ProductFormPage = () => {
               </Grid>
 
               {features.length > 0 && (
+                <TableContainer sx={{ overflowX: 'auto' }}>
                 <Table size="small">
                   <TableHead>
                     <TableRow>
@@ -868,6 +872,7 @@ export const ProductFormPage = () => {
                     ))}
                   </TableBody>
                 </Table>
+                </TableContainer>
               )}
             </Paper>
           </Grid>

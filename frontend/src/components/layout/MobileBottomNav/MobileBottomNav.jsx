@@ -48,11 +48,20 @@ export const MobileBottomNav = ({ onOpenSearch }) => {
           height: 60,
           backgroundColor: 'transparent',
           '& .MuiBottomNavigationAction-root': {
-            minWidth: 'auto',
+            minWidth: 0,
+            px: 0.5,
             color: 'text.secondary',
+            '& .MuiBottomNavigationAction-label': {
+              fontSize: '0.66rem',
+              lineHeight: 1.2,
+              whiteSpace: 'nowrap',
+            },
             '&.Mui-selected': {
               color: 'primary.main',
               fontWeight: 600,
+              '& .MuiBottomNavigationAction-label': {
+                fontSize: '0.68rem',
+              },
             },
           },
         }}

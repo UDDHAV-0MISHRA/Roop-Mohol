@@ -8,8 +8,8 @@ import { PageContainer } from '../../../components/layout/PageContainer/PageCont
 export const AboutPage = () => {
   return (
     <PageContainer>
-      <Container maxWidth="lg" sx={{ py: 6 }}>
-        <Box sx={{ textAlign: 'center', mb: 6 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 3.5, sm: 5, md: 6 } }}>
+        <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
           <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             ABOUT ROOPMOHAL
           </Typography>
@@ -27,8 +27,8 @@ export const AboutPage = () => {
         {/* Portfolio & Details Card */}
         <Paper
           sx={{
-            p: { xs: 3, md: 4 },
-            mb: 6,
+            p: { xs: 2.25, sm: 3, md: 4 },
+            mb: { xs: 4, md: 6 },
             borderRadius: 3,
             border: (t) => `1px solid ${t.palette.divider}`,
             backgroundColor: (t) => t.palette.subtle || t.palette.background.paper,
@@ -65,7 +65,7 @@ export const AboutPage = () => {
           </Grid>
         </Paper>
 
-        <Grid container spacing={4} alignItems="center" sx={{ mb: 8 }}>
+        <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center" sx={{ mb: { xs: 5, md: 8 } }}>
           <Grid item xs={12} md={6}>
             <Box
               component="img"
@@ -94,7 +94,7 @@ export const AboutPage = () => {
         {/* Pillars */}
         <Grid container spacing={3}>
           <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
+            <Paper sx={{ p: { xs: 2.5, sm: 3, md: 4 }, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
               <VerifiedIcon sx={{ color: 'secondary.main', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 100% Authentic Guarantee
@@ -106,7 +106,7 @@ export const AboutPage = () => {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
+            <Paper sx={{ p: { xs: 2.5, sm: 3, md: 4 }, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
               <SpaIcon sx={{ color: 'primary.main', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 Curated Collections
@@ -118,7 +118,7 @@ export const AboutPage = () => {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
+            <Paper sx={{ p: { xs: 2.5, sm: 3, md: 4 }, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
               <AutoAwesomeIcon sx={{ color: 'text.primary', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 Personalized Care

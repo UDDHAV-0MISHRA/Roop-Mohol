@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Box, IconButton } from '@mui/material';
+import { Box, IconButton, useTheme } from '@mui/material';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 export const ProductGallery = ({ images, productName }) => {
+  const theme = useTheme();
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const fallback = 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80';
@@ -31,8 +32,8 @@ export const ProductGallery = ({ images, productName }) => {
           paddingTop: '105%',
           borderRadius: 4,
           overflow: 'hidden',
-          backgroundColor: '#F9F6F3',
-          border: '1px solid #EAE3DD',
+          backgroundColor: theme.palette.subtle || theme.palette.background.paper,
+          border: `1px solid ${theme.palette.divider}`,
         }}
       >
         <Box
@@ -101,13 +102,13 @@ export const ProductGallery = ({ images, productName }) => {
               key={img.id || idx}
               onClick={() => setSelectedIndex(idx)}
               sx={{
-                width: 72,
-                height: 72,
+                width: { xs: 62, sm: 72 },
+                height: { xs: 62, sm: 72 },
                 flexShrink: 0,
                 borderRadius: 2,
                 overflow: 'hidden',
                 cursor: 'pointer',
-                border: selectedIndex === idx ? '2px solid #B86B60' : '1px solid #EAE3DD',
+                border: selectedIndex === idx ? `2px solid ${theme.palette.primary.main}` : `1px solid ${theme.palette.divider}`,
                 opacity: selectedIndex === idx ? 1 : 0.65,
                 transition: 'all 0.2s ease',
                 '&:hover': { opacity: 1 },

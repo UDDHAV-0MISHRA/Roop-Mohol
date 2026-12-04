@@ -373,7 +373,8 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
           {/* Product Information */}
           <CardContent
             sx={{
-              p: { xs: 1.5, sm: 2 },
+              p: { xs: 1.25, sm: 2 },
+              '&:last-child': { pb: { xs: 1.5, sm: 2 } },
               flexGrow: 1,
               display: 'flex',
               flexDirection: 'column',
@@ -449,9 +450,11 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
                     borderColor: '#25D366',
                     color: '#25D366',
                     fontWeight: 600,
-                    fontSize: { xs: '0.74rem', sm: '0.78rem' },
+                    fontSize: { xs: '0.7rem', sm: '0.78rem' },
                     height: 36,
                     minHeight: 36,
+                    px: { xs: 1, sm: 1.5 },
+                    whiteSpace: 'nowrap',
                     borderRadius: '20px',
                     textTransform: 'none',
                     '&:hover': {
@@ -461,7 +464,12 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
                     },
                   }}
                 >
-                  Order on WhatsApp
+                  <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+                    WhatsApp Order
+                  </Box>
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                    Order on WhatsApp
+                  </Box>
                 </Button>
               </Box>
             </Box>

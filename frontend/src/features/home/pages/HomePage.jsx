@@ -228,7 +228,7 @@ export const HomePage = () => {
       <Box
         sx={{
           position: 'relative',
-          minHeight: { xs: 480, sm: 540, md: 610 },
+          minHeight: { xs: 'auto', sm: 500, md: 600 },
           display: 'flex',
           alignItems: 'center',
           backgroundColor: '#1E1A19',
@@ -280,7 +280,15 @@ export const HomePage = () => {
           }}
         />
 
-        <Container maxWidth="xl" sx={{ position: 'relative', zIndex: 2, py: { xs: 6, md: 9 } }}>
+        <Container
+          maxWidth="xl"
+          sx={{
+            position: 'relative',
+            zIndex: 2,
+            pt: { xs: 5, sm: 7, md: 9 },
+            pb: { xs: banners.length > 1 ? 8 : 6, sm: 8, md: 9 },
+          }}
+        >
           <Grid container spacing={4} alignItems="center">
             <Grid item xs={12} md={7}>
               <Chip
@@ -322,7 +330,7 @@ export const HomePage = () => {
                 {currentBanner.subtitle}
               </Typography>
 
-              <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+              <Box sx={{ display: 'flex', gap: { xs: 1.25, sm: 2 }, flexWrap: 'wrap' }}>
                 <Button
                   component={Link}
                   to={currentBanner.buttonLink || '/products'}
@@ -333,7 +341,8 @@ export const HomePage = () => {
                     borderRadius: '999px',
                     background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryDark} 100%)`,
                     color: theme.palette.primary.contrastText,
-                    px: 4,
+                    px: { xs: 3, sm: 4 },
+                    width: { xs: '100%', sm: 'auto' },
                     boxShadow: `0 10px 26px ${alpha(primaryColor, 0.36)}`,
                     '&:hover': {
                       background: `linear-gradient(135deg, ${primaryDark} 0%, ${primaryColor} 100%)`,
@@ -359,7 +368,8 @@ export const HomePage = () => {
                     borderColor: 'rgba(255,255,255,0.38)',
                     backgroundColor: 'rgba(255,255,255,0.06)',
                     backdropFilter: 'blur(8px)',
-                    px: 3.25,
+                    px: { xs: 2.5, sm: 3.25 },
+                    width: { xs: '100%', sm: 'auto' },
                     '&:hover': {
                       borderColor: '#25D366',
                       backgroundColor: 'rgba(37, 211, 102, 0.14)',
@@ -467,25 +477,33 @@ export const HomePage = () => {
       </Box>
 
       {/* Beauty Pillars Strip */}
-      <Container maxWidth="xl" sx={{ mt: { xs: 3, md: -4 }, position: 'relative', zIndex: 4, mb: 6 }}>
+      <Container maxWidth="xl" sx={{ mt: { xs: 2.5, md: -4 }, position: 'relative', zIndex: 4, mb: { xs: 4, md: 6 } }}>
         <Paper
           elevation={0}
           sx={{
-            p: { xs: 2.5, md: 3 },
-            borderRadius: '22px',
+            p: { xs: 2, sm: 2.5, md: 3 },
+            borderRadius: { xs: '18px', md: '22px' },
             backgroundColor: theme.palette.subtle || theme.palette.background.paper,
             border: `1px solid ${theme.palette.divider}`,
             boxShadow: isDark ? '0 14px 36px rgba(0, 0, 0, 0.35)' : '0 14px 36px rgba(48, 34, 29, 0.07)',
           }}
         >
-          <Grid container spacing={2.5}>
+          <Grid container spacing={{ xs: 2, md: 2.5 }}>
             {BEAUTY_PILLARS.map((pillar) => (
               <Grid item xs={6} md={3} key={pillar.title}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: { xs: 'column', sm: 'row' },
+                    alignItems: 'center',
+                    textAlign: { xs: 'center', sm: 'left' },
+                    gap: { xs: 1, sm: 1.5 },
+                  }}
+                >
                   <Box
                     sx={{
-                      width: 44,
-                      height: 44,
+                      width: { xs: 38, sm: 44 },
+                      height: { xs: 38, sm: 44 },
                       borderRadius: '50%',
                       backgroundColor: alpha(primaryColor, 0.14),
                       color: primaryColor,
@@ -497,7 +515,7 @@ export const HomePage = () => {
                   >
                     {pillar.icon}
                   </Box>
-                  <Box>
+                  <Box sx={{ minWidth: 0 }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', lineHeight: 1.25 }}>
                       {pillar.title}
                     </Typography>
@@ -513,8 +531,8 @@ export const HomePage = () => {
       </Container>
 
       {/* Quick Category 3D Showcase Section */}
-      <Container maxWidth="xl" sx={{ mt: { xs: 2, md: 4 }, mb: 8 }}>
-        <Box sx={{ textAlign: 'center', mb: 4 }}>
+      <Container maxWidth="xl" sx={{ mt: { xs: 2, md: 4 }, mb: { xs: 5, md: 8 } }}>
+        <Box sx={{ textAlign: 'center', mb: { xs: 3, md: 4 } }}>
           <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             CURATED BEAUTY
           </Typography>
@@ -523,7 +541,7 @@ export const HomePage = () => {
           </Typography>
         </Box>
 
-        <Grid container spacing={2.5}>
+        <Grid container spacing={{ xs: 1.5, sm: 2.5 }}>
           {categories.slice(0, 6).map((cat) => {
             const catHover = (
               <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -581,7 +599,7 @@ export const HomePage = () => {
                   <Card
                     sx={{
                       textAlign: 'center',
-                      p: 2.25,
+                      p: { xs: 1.5, sm: 2.25 },
                       height: '100%',
                       borderRadius: '18px',
                       border: `1px solid ${theme.palette.divider}`,
@@ -624,9 +642,9 @@ export const HomePage = () => {
 
       {/* Featured Collections 3D Showcase */}
       {collections.length > 0 && (
-        <Box sx={{ backgroundColor: theme.palette.subtle || theme.palette.background.paper, py: 8, mb: 8, borderTop: `1px solid ${theme.palette.divider}`, borderBottom: `1px solid ${theme.palette.divider}` }}>
+        <Box sx={{ backgroundColor: theme.palette.subtle || theme.palette.background.paper, py: { xs: 5, md: 8 }, mb: { xs: 5, md: 8 }, borderTop: `1px solid ${theme.palette.divider}`, borderBottom: `1px solid ${theme.palette.divider}` }}>
           <Container maxWidth="xl">
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: { xs: 3, md: 4 }, flexWrap: 'wrap', gap: 2 }}>
               <Box>
                 <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
                   EDITORIAL CURATIONS
@@ -713,14 +731,14 @@ export const HomePage = () => {
                 );
 
                 return (
-                  <Grid item xs={12} md={4} key={col.id}>
+                  <Grid item xs={12} sm={6} md={4} key={col.id}>
                     <Hover3DCard
                       borderRadius="20px"
                       isBlurred={hoveredCollectionId !== null && hoveredCollectionId !== col.id}
                       onHoverChange={(state) => setHoveredCollectionId(state ? col.id : null)}
                       onClick={() => navigate(`/collections/${col.slug}`)}
                       hoverOverlay={colHover}
-                      sx={{ height: 330 }}
+                      sx={{ height: { xs: 250, sm: 290, md: 330 } }}
                     >
                       <Card
                         sx={{
@@ -789,8 +807,8 @@ export const HomePage = () => {
       )}
 
       {/* Trending Now Section */}
-      <Container maxWidth="xl" sx={{ mb: 8 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
+      <Container maxWidth="xl" sx={{ mb: { xs: 5, md: 8 } }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: { xs: 3, md: 4 }, flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
               MOST COVETED
@@ -814,8 +832,8 @@ export const HomePage = () => {
       </Container>
 
       {/* Best Sellers Section */}
-      <Container maxWidth="xl" sx={{ mb: 8 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
+      <Container maxWidth="xl" sx={{ mb: { xs: 5, md: 8 } }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: { xs: 3, md: 4 }, flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
               TIMELESS CLASSICS
@@ -840,8 +858,8 @@ export const HomePage = () => {
 
       {/* Brands 3D Showcase Grid */}
       {brands.length > 0 && (
-        <Container maxWidth="xl" sx={{ mb: 8 }}>
-          <Box sx={{ textAlign: 'center', mb: 4 }}>
+        <Container maxWidth="xl" sx={{ mb: { xs: 5, md: 8 } }}>
+          <Box sx={{ textAlign: 'center', mb: { xs: 3, md: 4 } }}>
             <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
               PRESTIGE HOUSES
             </Typography>
@@ -850,7 +868,7 @@ export const HomePage = () => {
             </Typography>
           </Box>
 
-          <Grid container spacing={2.5}>
+          <Grid container spacing={{ xs: 1.5, sm: 2.5 }}>
             {brands.map((brand) => {
               const brandHover = (
                 <Box sx={{ p: 1.35, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
@@ -910,7 +928,7 @@ export const HomePage = () => {
                     <Card
                       sx={{
                         textAlign: 'center',
-                        p: 2.25,
+                        p: { xs: 1.5, sm: 2.25 },
                         height: '100%',
                         borderRadius: '18px',
                         border: `1px solid ${theme.palette.divider}`,
@@ -925,7 +943,7 @@ export const HomePage = () => {
                       <Avatar
                         src={brand.logoUrl}
                         alt={brand.name}
-                        sx={{ width: 64, height: 64, mx: 'auto', mb: 1.25, backgroundColor: theme.palette.subtle || theme.palette.background.default }}
+                        sx={{ width: { xs: 52, sm: 64 }, height: { xs: 52, sm: 64 }, mx: 'auto', mb: 1.25, backgroundColor: theme.palette.subtle || theme.palette.background.default }}
                       />
                       <Typography variant="subtitle2" sx={{ fontWeight: 600, color: 'text.primary' }}>
                         {brand.name}
@@ -940,12 +958,12 @@ export const HomePage = () => {
       )}
 
       {/* VIP WhatsApp Concierge Banner */}
-      <Container maxWidth="xl" sx={{ mb: 6 }}>
+      <Container maxWidth="xl" sx={{ mb: { xs: 3, md: 6 } }}>
         <Box
           sx={{
             background: 'linear-gradient(135deg, #241E1D 0%, #382A28 55%, #4B3532 100%)',
-            borderRadius: '24px',
-            p: { xs: 4, md: 6 },
+            borderRadius: { xs: '20px', md: '24px' },
+            p: { xs: 3, sm: 4, md: 6 },
             color: '#FFFFFF',
             position: 'relative',
             overflow: 'hidden',
@@ -1000,7 +1018,8 @@ export const HomePage = () => {
                   borderRadius: '999px',
                   backgroundColor: '#25D366',
                   color: '#FFFFFF',
-                  px: 4,
+                  px: { xs: 3, sm: 4 },
+                  width: { xs: '100%', sm: 'auto' },
                   fontWeight: 700,
                   '&:hover': { backgroundColor: '#1EBE5D' },
                 }}

@@ -25,8 +25,8 @@ export const BrandsPage = () => {
 
   return (
     <PageContainer>
-      <Container maxWidth="xl" sx={{ py: 5 }}>
-        <Box sx={{ mb: 5, textAlign: 'center' }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 3, sm: 4, md: 5 } }}>
+        <Box sx={{ mb: { xs: 3.5, md: 5 }, textAlign: 'center' }}>
           <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             PRESTIGE HOUSES
           </Typography>
@@ -38,7 +38,7 @@ export const BrandsPage = () => {
           </Typography>
         </Box>
 
-        <Grid container spacing={3}>
+        <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
           {brands.map((brand) => {
             const brandHover = (
               <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
@@ -125,8 +125,8 @@ export const BrandsPage = () => {
                     sx={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: 2.5,
-                      p: 3,
+                      gap: { xs: 1.75, sm: 2.5 },
+                      p: { xs: 2, sm: 2.5, md: 3 },
                       height: '100%',
                       borderRadius: '18px',
                       border: `1px solid ${theme.palette.divider}`,
@@ -138,15 +138,15 @@ export const BrandsPage = () => {
                       src={brand.logoUrl}
                       alt={brand.name}
                       sx={{
-                        width: 72,
-                        height: 72,
+                        width: { xs: 56, sm: 72 },
+                        height: { xs: 56, sm: 72 },
                         borderRadius: 2.5,
                         backgroundColor: theme.palette.subtle || theme.palette.background.default,
                         border: `1px solid ${theme.palette.divider}`,
                         flexShrink: 0,
                       }}
                     />
-                    <Box>
+                    <Box sx={{ minWidth: 0, flex: 1 }}>
                       <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         {brand.name}
                       </Typography>

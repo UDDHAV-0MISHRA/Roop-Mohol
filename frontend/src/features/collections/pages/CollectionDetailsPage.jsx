@@ -56,7 +56,8 @@ export const CollectionDetailsPage = () => {
         <Box
           sx={{
             position: 'relative',
-            height: { xs: 240, md: 360 },
+            minHeight: { xs: 200, sm: 260, md: 360 },
+            py: { xs: 4, md: 6 },
             display: 'flex',
             alignItems: 'center',
             backgroundColor: '#1C1A1A',
@@ -91,19 +92,19 @@ export const CollectionDetailsPage = () => {
         </Box>
       )}
 
-      <Container maxWidth="xl" sx={{ py: 4 }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 2.5, md: 4 } }}>
         {/* Back Button & Breadcrumb */}
-        <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
           <BackButton fallbackTo="/collections" />
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+          <Box sx={{ display: 'flex', gap: 0.75, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Typography component={Link} to="/" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none', '&:hover': { color: 'primary.main' } }}>
               Home
             </Typography>
-            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-            <Typography component={Link} to="/collections" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>/</Typography>
+            <Typography component={Link} to="/collections" variant="caption" sx={{ color: 'text.secondary', textDecoration: 'none', '&:hover': { color: 'primary.main' } }}>
               Collections
             </Typography>
-            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>/</Typography>
             <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 600 }}>
               {collection?.name}
             </Typography>
