@@ -1,4 +1,25 @@
 import { axiosInstance } from '../../../services/api/axiosInstance';
+import { APP_CONFIG } from '../../../app/config';
+
+const resolveUploadedFileUrl = (fileUrl) => {
+  if (!fileUrl || typeof fileUrl !== 'string') return fileUrl;
+  if (fileUrl.startsWith('http://') || fileUrl.startsWith('https://')) return fileUrl;
+
+  if (APP_CONFIG.IMAGE_BASE_URL) {
+    return `${APP_CONFIG.IMAGE_BASE_URL.replace(/\/$/, '')}${fileUrl}`;
+  }
+
+  if (APP_CONFIG.API_BASE_URL && APP_CONFIG.API_BASE_URL.startsWith('http')) {
+    try {
+      const origin = new URL(APP_CONFIG.API_BASE_URL).origin;
+      return `${origin}${fileUrl}`;
+    } catch {
+      return fileUrl;
+    }
+  }
+
+  return fileUrl;
+};
 
 export const adminProductService = {
   getAllProducts: async (params) => {
@@ -38,6 +59,10 @@ export const adminProductService = {
         },
       }
     );
-    return response.data.data;
+    const data = response.data.data;
+    if (data?.fileUrl) {
+      data.fileUrl = resolveUploadedFileUrl(data.fileUrl);
+    }
+    return data;
   },
 };

@@ -1,5 +1,5 @@
 server:
-  port: 8040
+  port: ${PORT:8040}
   address: 0.0.0.0
   servlet:
     context-path: /
@@ -8,7 +8,7 @@ spring:
   application:
     name: roopmohol-backend
   profiles:
-    active: dev
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   servlet:
     multipart:
       max-file-size: 10MB
@@ -16,10 +16,10 @@ spring:
 
 app:
   jwt:
-    secret: c2VjdXJlX3Jvb3Btb2hvbF9zdXBlcl9zZWNyZXRfa2V5XzIwMjZfbHV4dXJ5X2Nvc21ldGljcw==
-    expiration-ms: 86400000 # 24 hours
+    secret: ${JWT_SECRET:c2VjdXJlX3Jvb3Btb2hvbF9zdXBlcl9zZWNyZXRfa2V5XzIwMjZfbHV4dXJ5X2Nvc21ldGljcw==}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   upload:
-    dir: uploads
+    dir: ${UPLOAD_DIR:uploads}
   cors:
     allowed-origins:
       - http://localhost:5173
