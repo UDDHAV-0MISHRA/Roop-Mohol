@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Box, Typography, Grid, Card, Chip } from '@mui/material';
+import { Container, Box, Typography, Grid, Card, Chip, useTheme } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useNavigate } from 'react-router-dom';
 import { PageContainer } from '../../../components/layout/PageContainer/PageContainer';
@@ -8,6 +8,7 @@ import { Button } from '../../../components/common/Button/Button';
 import { collectionService } from '../services/collectionService';
 
 export const CollectionsPage = () => {
+  const theme = useTheme();
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
   const [hoveredId, setHoveredId] = useState(null);
@@ -25,10 +26,10 @@ export const CollectionsPage = () => {
     <PageContainer>
       <Container maxWidth="xl" sx={{ py: 5 }}>
         <Box sx={{ mb: 5, textAlign: 'center' }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             EDITORIAL EDITS
           </Typography>
-          <Typography variant="h2" sx={{ color: '#1C1A1A' }}>
+          <Typography variant="h2" sx={{ color: 'text.primary' }}>
             Signature Curated Collections
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640, mx: 'auto', mt: 1 }}>
@@ -79,8 +80,8 @@ export const CollectionsPage = () => {
                       fullWidth
                       endIcon={<ArrowForwardIcon />}
                       sx={{
-                        background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-                        color: '#FFFFFF',
+                        background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
+                        color: theme.palette.primary.contrastText,
                       }}
                     >
                       Explore Edit ({col.productCount || 0} Products)
@@ -106,7 +107,7 @@ export const CollectionsPage = () => {
                       height: '100%',
                       borderRadius: '20px',
                       overflow: 'hidden',
-                      border: '1px solid #EAE3DD',
+                      border: `1px solid ${theme.palette.divider}`,
                       boxShadow: 'none',
                     }}
                   >

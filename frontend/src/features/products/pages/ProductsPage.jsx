@@ -483,10 +483,10 @@ export const ProductsPage = () => {
       <Container maxWidth="xl" sx={{ py: 4 }}>
         {/* Breadcrumbs & Title */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             HAUTE CATALOG
           </Typography>
-          <Typography variant="h2" sx={{ color: '#1C1A1A' }}>
+          <Typography variant="h2" sx={{ color: 'text.primary' }}>
             All Luxury Products
           </Typography>
           <Typography variant="body1" color="text.secondary">
@@ -504,9 +504,9 @@ export const ProductsPage = () => {
             justifyContent: 'space-between',
             mb: 3,
             p: 2,
-            backgroundColor: '#FFFFFF',
+            backgroundColor: theme.palette.background.paper,
             borderRadius: 3,
-            border: '1px solid #EAE3DD',
+            border: `1px solid ${theme.palette.divider}`,
           }}
         >
           {/* Debounced Search Field */}
@@ -514,21 +514,21 @@ export const ProductsPage = () => {
             sx={{
               display: 'flex',
               alignItems: 'center',
-              backgroundColor: '#F9F6F3',
+              backgroundColor: theme.palette.subtle || theme.palette.background.default,
               borderRadius: '20px',
               height: 36,
               px: 1.75,
               flexGrow: { xs: 1, sm: 0 },
               minWidth: { xs: '100%', sm: 300 },
-              border: '1px solid #EBE4DE',
+              border: `1px solid ${theme.palette.divider}`,
             }}
           >
-            <SearchIcon sx={{ color: '#8A807A', mr: 1, fontSize: 20 }} />
+            <SearchIcon sx={{ color: 'text.secondary', mr: 1, fontSize: 20 }} />
             <InputBase
               placeholder="Search products, shades, ingredients..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              sx={{ width: '100%', fontSize: '0.875rem' }}
+              sx={{ width: '100%', fontSize: '0.875rem', color: 'text.primary' }}
             />
             {searchTerm && (
               <IconButton size="small" onClick={() => setSearchTerm('')}>
@@ -561,7 +561,7 @@ export const ProductsPage = () => {
                 sx={{
                   borderRadius: '20px',
                   height: 36,
-                  backgroundColor: '#F9F6F3',
+                  backgroundColor: theme.palette.subtle || theme.palette.background.default,
                   fontSize: '0.825rem',
                 }}
               >
@@ -644,8 +644,8 @@ export const ProductsPage = () => {
               sx={{
                 p: 3,
                 borderRadius: 3,
-                border: '1px solid #EAE3DD',
-                backgroundColor: '#FFFFFF',
+                border: `1px solid ${theme.palette.divider}`,
+                backgroundColor: theme.palette.background.paper,
                 position: 'sticky',
                 top: 90,
               }}

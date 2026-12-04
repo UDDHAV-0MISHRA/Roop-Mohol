@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Box, Typography, Grid, Card, Avatar, Chip } from '@mui/material';
+import { Container, Box, Typography, Grid, Card, Avatar, Chip, useTheme } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import LanguageIcon from '@mui/icons-material/Language';
 import { useNavigate } from 'react-router-dom';
@@ -9,6 +9,7 @@ import { Button } from '../../../components/common/Button/Button';
 import { brandService } from '../services/brandService';
 
 export const BrandsPage = () => {
+  const theme = useTheme();
   const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
   const [hoveredId, setHoveredId] = useState(null);
@@ -26,10 +27,10 @@ export const BrandsPage = () => {
     <PageContainer>
       <Container maxWidth="xl" sx={{ py: 5 }}>
         <Box sx={{ mb: 5, textAlign: 'center' }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             PRESTIGE HOUSES
           </Typography>
-          <Typography variant="h2" sx={{ color: '#1C1A1A' }}>
+          <Typography variant="h2" sx={{ color: 'text.primary' }}>
             Official Brand Catalog
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 620, mx: 'auto', mt: 1 }}>
@@ -102,8 +103,8 @@ export const BrandsPage = () => {
                   fullWidth
                   endIcon={<ArrowForwardIcon />}
                   sx={{
-                    background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-                    color: '#FFFFFF',
+                    background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
+                    color: theme.palette.primary.contrastText,
                   }}
                 >
                   View Brand Products
@@ -128,8 +129,8 @@ export const BrandsPage = () => {
                       p: 3,
                       height: '100%',
                       borderRadius: '18px',
-                      border: '1px solid #EAE3DD',
-                      backgroundColor: '#FFFFFF',
+                      border: `1px solid ${theme.palette.divider}`,
+                      backgroundColor: theme.palette.background.paper,
                       boxShadow: 'none',
                     }}
                   >
@@ -140,13 +141,13 @@ export const BrandsPage = () => {
                         width: 72,
                         height: 72,
                         borderRadius: 2.5,
-                        backgroundColor: '#FAF7F5',
-                        border: '1px solid #EAE3DD',
+                        backgroundColor: theme.palette.subtle || theme.palette.background.default,
+                        border: `1px solid ${theme.palette.divider}`,
                         flexShrink: 0,
                       }}
                     />
                     <Box>
-                      <Typography variant="h6" sx={{ fontWeight: 700, color: '#1C1A1A' }}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         {brand.name}
                       </Typography>
                       <Typography
@@ -162,7 +163,7 @@ export const BrandsPage = () => {
                       >
                         {brand.description}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#B86B60', fontWeight: 600 }}>
+                      <Typography variant="caption" sx={{ color: 'primary.main', fontWeight: 600 }}>
                         VIEW PRODUCTS &rarr;
                       </Typography>
                     </Box>

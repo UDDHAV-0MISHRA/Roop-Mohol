@@ -72,7 +72,7 @@ export const BrandDetailsPage = () => {
               Brands
             </Typography>
             <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-            <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
+            <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 600 }}>
               {brand?.name}
             </Typography>
           </Box>
@@ -83,9 +83,15 @@ export const BrandDetailsPage = () => {
           <Avatar
             src={brand?.logoUrl}
             alt={brand?.name}
-            sx={{ width: 90, height: 90, mb: 2, border: '2px solid #EAE3DD', backgroundColor: '#FAF7F5' }}
+            sx={{
+              width: 90,
+              height: 90,
+              mb: 2,
+              border: (t) => `2px solid ${t.palette.divider}`,
+              backgroundColor: (t) => t.palette.subtle || t.palette.background.paper,
+            }}
           />
-          <Typography variant="h2" sx={{ color: '#1C1A1A', mb: 1 }}>
+          <Typography variant="h2" sx={{ color: 'text.primary', mb: 1 }}>
             {brand?.name}
           </Typography>
           {brand?.description && (
@@ -100,7 +106,7 @@ export const BrandDetailsPage = () => {
               target="_blank"
               rel="noopener noreferrer"
               variant="caption"
-              sx={{ color: '#B86B60', fontWeight: 600, textDecoration: 'underline' }}
+              sx={{ color: 'primary.main', fontWeight: 600, textDecoration: 'underline' }}
             >
               Official Brand Website &rarr;
             </Typography>

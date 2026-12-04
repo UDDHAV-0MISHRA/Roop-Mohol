@@ -104,7 +104,7 @@ export const CollectionDetailsPage = () => {
               Collections
             </Typography>
             <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-            <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
+            <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 600 }}>
               {collection?.name}
             </Typography>
           </Box>

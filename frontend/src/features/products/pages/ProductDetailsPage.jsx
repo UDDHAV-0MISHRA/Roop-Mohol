@@ -162,7 +162,7 @@ export const ProductDetailsPage = () => {
             </>
           )}
           <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
+          <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 600 }}>
             {product.name}
           </Typography>
           </Box>
@@ -193,7 +193,7 @@ export const ProductDetailsPage = () => {
                 to={`/brands/${product.brandSlug}`}
                 variant="overline"
                 sx={{
-                  color: '#B86B60',
+                  color: 'primary.main',
                   fontWeight: 700,
                   letterSpacing: '0.12em',
                   display: 'block',
@@ -209,7 +209,7 @@ export const ProductDetailsPage = () => {
             <Typography
               variant="h2"
               sx={{
-                color: '#1C1A1A',
+                color: 'text.primary',
                 mb: 1.5,
               }}
             >
@@ -231,7 +231,7 @@ export const ProductDetailsPage = () => {
 
             {/* Short Description */}
             {product.shortDesc && (
-              <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.6, mb: 3 }}>
+              <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.6, mb: 3 }}>
                 {product.shortDesc}
               </Typography>
             )}
@@ -256,9 +256,9 @@ export const ProductDetailsPage = () => {
               <Box sx={{ mb: 3 }}>
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5 }}>
                   Select {product.variants[0].variantName || 'Option'}:{' '}
-                  <span style={{ color: '#B86B60', fontWeight: 600 }}>
+                  <Box component="span" sx={{ color: 'primary.main', fontWeight: 600 }}>
                     {selectedVariant?.variantValue}
-                  </span>
+                  </Box>
                 </Typography>
 
                 <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
@@ -277,13 +277,13 @@ export const ProductDetailsPage = () => {
                           px: 1.5,
                           fontSize: '0.85rem',
                           fontWeight: 600,
-                          backgroundColor: isSelected ? '#1C1A1A' : '#FFFFFF',
-                          color: isSelected ? '#D4AF37' : '#1C1A1A',
-                          borderColor: isSelected ? '#1C1A1A' : '#D6CCC2',
+                          backgroundColor: (t) => (isSelected ? t.palette.primary.main : t.palette.background.paper),
+                          color: (t) => (isSelected ? t.palette.primary.contrastText : t.palette.text.primary),
+                          borderColor: (t) => (isSelected ? t.palette.primary.main : t.palette.divider),
                           opacity: variantOutOfStock ? 0.45 : 1,
                           cursor: 'pointer',
                           '&:hover': {
-                            backgroundColor: isSelected ? '#2E2A2A' : '#FAF7F5',
+                            backgroundColor: (t) => (isSelected ? t.palette.primary.dark : (t.palette.subtle || 'action.hover')),
                           },
                         }}
                       />
@@ -352,7 +352,7 @@ export const ProductDetailsPage = () => {
         {/* Related Formulations Carousel / Grid */}
         {relatedProducts.length > 0 && (
           <Box sx={{ mt: 10 }}>
-            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+            <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
               COMPLETE THE REGAL LOOK
             </Typography>
             <Typography variant="h3" sx={{ mb: 4 }}>

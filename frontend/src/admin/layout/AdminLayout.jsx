@@ -8,6 +8,7 @@ import { authStorage } from '../../services/storage/authStorage';
 
 export const AdminLayout = () => {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const location = useLocation();
 
   // Close mobile drawer automatically on location change
@@ -34,7 +35,7 @@ export const AdminLayout = () => {
     return 'Admin Management';
   };
 
-  const SIDEBAR_WIDTH = 260;
+  const SIDEBAR_WIDTH = sidebarCollapsed ? 76 : 248;
 
   return (
     <Box
@@ -54,6 +55,7 @@ export const AdminLayout = () => {
           width: { md: SIDEBAR_WIDTH },
           flexShrink: { md: 0 },
           display: { xs: 'none', md: 'block' },
+          transition: 'width 0.22s ease',
         }}
       >
         <Paper
@@ -66,10 +68,13 @@ export const AdminLayout = () => {
             borderRight: (theme) => `1px solid ${theme.palette.divider}`,
             backgroundColor: (theme) => theme.palette.background.paper,
             zIndex: (theme) => theme.zIndex.drawer,
-            transition: 'background-color 0.3s ease, border-color 0.3s ease',
+            transition: 'width 0.22s ease, background-color 0.3s ease, border-color 0.3s ease',
           }}
         >
-          <AdminSidebar />
+          <AdminSidebar
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+          />
         </Paper>
       </Box>
 
@@ -114,6 +119,7 @@ export const AdminLayout = () => {
           display: 'flex',
           flexDirection: 'column',
           overflowX: 'hidden',
+          transition: 'width 0.22s ease',
         }}
       >
         <AdminHeader

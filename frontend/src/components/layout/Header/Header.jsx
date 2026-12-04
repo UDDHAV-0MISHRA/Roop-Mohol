@@ -14,6 +14,8 @@ import {
   ListItemText,
   Divider,
   Button as MuiButton,
+  alpha,
+  useTheme,
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
@@ -22,9 +24,12 @@ import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import SparklesIcon from '@mui/icons-material/AutoAwesome';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { BrandLogo } from '../../common/BrandLogo/BrandLogo';
+import { ThemeSwitcher } from '../../common/ThemeSwitcher/ThemeSwitcher';
 import { authStorage } from '../../../services/storage/authStorage';
 
 export const Header = ({ onSearch }) => {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
@@ -53,20 +58,21 @@ export const Header = ({ onSearch }) => {
       {/* Top Announcement Bar */}
       <Box
         sx={{
-          backgroundColor: '#1C1A1A',
-          color: '#E8ABA3',
+          backgroundColor: isDark ? '#181515' : theme.palette.text.primary,
+          color: isDark ? theme.palette.primary.light : '#FAF5F0',
           py: 0.75,
           px: 2,
           textAlign: 'center',
-          fontSize: '0.8125rem',
+          fontSize: '0.8rem',
           letterSpacing: '0.04em',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           gap: 1,
+          borderBottom: `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
         }}
       >
-        <SparklesIcon sx={{ fontSize: 14, color: '#D4AF37' }} />
+        <SparklesIcon sx={{ fontSize: 14, color: 'secondary.main' }} />
         <span>Free Express Delivery on orders above ₹999 | 100% Authentic Luxury Formulations</span>
       </Box>
 
@@ -76,19 +82,19 @@ export const Header = ({ onSearch }) => {
         color="inherit"
         elevation={1}
         sx={{
-          backgroundColor: '#FFFFFF',
-          borderBottom: '1px solid #EAE3DD',
+          backgroundColor: theme.palette.background.paper,
+          borderBottom: `1px solid ${theme.palette.divider}`,
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar disableGutters sx={{ height: { xs: 64, md: 74 } }}>
+          <Toolbar disableGutters sx={{ height: { xs: 62, md: 70 }, gap: 1 }}>
             {/* Mobile Hamburger Button */}
             <IconButton
               edge="start"
               color="inherit"
               aria-label="menu"
               onClick={() => setMobileDrawerOpen(true)}
-              sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }}
+              sx={{ display: { xs: 'flex', md: 'none' }, mr: 0.5 }}
             >
               <MenuIcon />
             </IconButton>
@@ -101,10 +107,10 @@ export const Header = ({ onSearch }) => {
                 display: 'flex',
                 alignItems: 'center',
                 textDecoration: 'none',
-                mr: { xs: 'auto', md: 4 },
+                mr: { xs: 'auto', md: 3 },
               }}
             >
-              <BrandLogo variant="horizontal" size="sm" />
+              <BrandLogo variant="horizontal" size="sm" dark={isDark} />
             </Box>
 
             {/* Desktop Navigation Links */}
@@ -112,7 +118,7 @@ export const Header = ({ onSearch }) => {
               sx={{
                 display: { xs: 'none', md: 'flex' },
                 alignItems: 'center',
-                gap: 2.5,
+                gap: 2.25,
                 mx: 'auto',
               }}
             >
@@ -128,11 +134,12 @@ export const Header = ({ onSearch }) => {
                     component={Link}
                     to={item.path}
                     sx={{
-                      fontSize: '0.9375rem',
-                      fontWeight: isActive ? 600 : 500,
-                      color: isActive ? '#B86B60' : '#453E3A',
+                      fontSize: '0.88rem',
+                      fontWeight: isActive ? 700 : 500,
+                      color: isActive ? 'primary.main' : 'text.primary',
                       position: 'relative',
                       py: 0.5,
+                      whiteSpace: 'nowrap',
                       '&::after': {
                         content: '""',
                         position: 'absolute',
@@ -140,11 +147,11 @@ export const Header = ({ onSearch }) => {
                         left: 0,
                         width: isActive ? '100%' : '0%',
                         height: '2px',
-                        backgroundColor: '#B86B60',
+                        backgroundColor: theme.palette.primary.main,
                         transition: 'all 0.25s ease-in-out',
                       },
                       '&:hover': {
-                        color: '#B86B60',
+                        color: 'primary.main',
                         '&::after': {
                           width: '100%',
                         },
@@ -164,36 +171,42 @@ export const Header = ({ onSearch }) => {
               sx={{
                 display: { xs: 'none', sm: 'flex' },
                 alignItems: 'center',
-                backgroundColor: '#F7F3F0',
+                backgroundColor: theme.palette.subtle || theme.palette.background.default,
                 borderRadius: '20px',
                 height: 36,
                 px: 1.75,
-                width: { sm: 220, md: 260 },
-                border: '1px solid #EBE4DE',
+                width: { sm: 190, lg: 240 },
+                border: `1px solid ${theme.palette.divider}`,
                 transition: 'all 0.2s ease',
                 '&:focus-within': {
-                  borderColor: '#B86B60',
-                  backgroundColor: '#FFFFFF',
-                  boxShadow: '0 0 0 3px rgba(184, 107, 96, 0.1)',
-                  width: { sm: 240, md: 300 },
+                  borderColor: theme.palette.primary.main,
+                  backgroundColor: theme.palette.background.paper,
+                  boxShadow: `0 0 0 3px ${alpha(theme.palette.primary.main, 0.12)}`,
+                  width: { sm: 220, lg: 270 },
                 },
               }}
             >
-              <SearchIcon sx={{ color: '#9E948E', fontSize: 20, mr: 1 }} />
+              <SearchIcon sx={{ color: 'text.secondary', fontSize: 18, mr: 1 }} />
               <InputBase
                 placeholder="Search lipsticks, serums..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 sx={{
-                  fontSize: '0.875rem',
+                  fontSize: '0.825rem',
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  color: 'text.primary',
                   width: '100%',
                 }}
               />
             </Box>
 
+            {/* Theme Switcher */}
+            <Box sx={{ ml: { xs: 0.5, sm: 1 } }}>
+              <ThemeSwitcher />
+            </Box>
+
             {/* Admin / Login Quick Link */}
-            <Box sx={{ ml: 2 }}>
+            <Box sx={{ ml: 0.5 }}>
               <MuiButton
                 component={Link}
                 to={authStorage.isAuthenticated() ? '/admin/dashboard' : '/login'}
@@ -201,17 +214,17 @@ export const Header = ({ onSearch }) => {
                 size="small"
                 startIcon={<AdminPanelSettingsIcon />}
                 sx={{
-                  borderColor: '#EAE3DD',
-                  color: '#4A4440',
+                  borderColor: theme.palette.divider,
+                  color: theme.palette.text.primary,
                   fontSize: '0.8125rem',
                   borderRadius: '20px',
                   height: 36,
                   minHeight: 36,
-                  px: 2,
+                  px: 1.75,
                   '&:hover': {
-                    borderColor: '#B86B60',
-                    color: '#B86B60',
-                    backgroundColor: '#FDF7F5',
+                    borderColor: theme.palette.primary.main,
+                    color: theme.palette.primary.main,
+                    backgroundColor: alpha(theme.palette.primary.main, 0.08),
                   },
                 }}
               >
@@ -228,11 +241,15 @@ export const Header = ({ onSearch }) => {
         open={mobileDrawerOpen}
         onClose={() => setMobileDrawerOpen(false)}
         PaperProps={{
-          sx: { width: 280, p: 2 },
+          sx: {
+            width: 280,
+            p: 2,
+            backgroundColor: theme.palette.background.paper,
+          },
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 2 }}>
-          <BrandLogo variant="horizontal" size="xs" />
+          <BrandLogo variant="horizontal" size="xs" dark={isDark} />
           <IconButton onClick={() => setMobileDrawerOpen(false)} size="small">
             <CloseIcon />
           </IconButton>
@@ -245,19 +262,20 @@ export const Header = ({ onSearch }) => {
             sx={{
               display: 'flex',
               alignItems: 'center',
-              backgroundColor: '#F7F3F0',
-              borderRadius: '8px',
-              p: 1,
-              border: '1px solid #EBE4DE',
+              backgroundColor: theme.palette.subtle || theme.palette.background.default,
+              borderRadius: '20px',
+              height: 36,
+              px: 1.5,
+              border: `1px solid ${theme.palette.divider}`,
             }}
           >
-            <SearchIcon sx={{ color: '#9E948E', mr: 1 }} />
+            <SearchIcon sx={{ color: 'text.secondary', fontSize: 18, mr: 1 }} />
             <InputBase
               placeholder="Search products..."
               fullWidth
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              sx={{ fontSize: '0.9rem' }}
+              sx={{ fontSize: '0.84rem', color: 'text.primary' }}
             />
           </Box>
         </Box>
@@ -272,14 +290,14 @@ export const Header = ({ onSearch }) => {
                 sx={{
                   borderRadius: 2,
                   mb: 0.5,
-                  '&:hover': { backgroundColor: '#FDF7F5' },
+                  '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.08) },
                 }}
               >
                 <ListItemText
                   primary={link.label}
                   primaryTypographyProps={{
                     fontWeight: location.pathname === link.path ? 700 : 500,
-                    color: location.pathname === link.path ? '#B86B60' : 'inherit',
+                    color: location.pathname === link.path ? 'primary.main' : 'inherit',
                   }}
                 />
               </ListItemButton>
@@ -293,7 +311,7 @@ export const Header = ({ onSearch }) => {
               onClick={() => setMobileDrawerOpen(false)}
               sx={{ borderRadius: 2 }}
             >
-              <AdminPanelSettingsIcon sx={{ mr: 1.5, color: '#B86B60' }} />
+              <AdminPanelSettingsIcon sx={{ mr: 1.5, color: 'primary.main' }} />
               <ListItemText primary="Admin Portal" />
             </ListItemButton>
           </ListItem>

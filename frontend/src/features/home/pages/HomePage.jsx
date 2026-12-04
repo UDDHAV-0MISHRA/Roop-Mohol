@@ -8,6 +8,7 @@ import {
   Avatar,
   Chip,
   Paper,
+  alpha,
   useTheme,
   useMediaQuery,
 } from '@mui/material';
@@ -58,6 +59,10 @@ const BEAUTY_PILLARS = [
 export const HomePage = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isDark = theme.palette.mode === 'dark';
+  const primaryColor = theme.palette.primary.main;
+  const primaryDark = theme.palette.primary.dark;
+  const primaryLight = theme.palette.primary.light;
   const navigate = useNavigate();
 
   const [banners, setBanners] = useState([]);
@@ -206,8 +211,8 @@ export const HomePage = () => {
             fullWidth
             endIcon={<ArrowForwardIcon />}
             sx={{
-              background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-              color: '#FFFFFF',
+              background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryDark} 100%)`,
+              color: theme.palette.primary.contrastText,
             }}
           >
             {currentBanner.buttonText || 'EXPLORE COLLECTION'}
@@ -279,13 +284,13 @@ export const HomePage = () => {
           <Grid container spacing={4} alignItems="center">
             <Grid item xs={12} md={7}>
               <Chip
-                icon={<SparklesIcon sx={{ fontSize: '14px !important', color: '#E8B8AD !important' }} />}
+                icon={<SparklesIcon sx={{ fontSize: '14px !important', color: `${primaryLight} !important` }} />}
                 label="ROOPMOHAL • COSMETICS & BEAUTY"
                 size="small"
                 sx={{
-                  backgroundColor: 'rgba(213, 155, 142, 0.16)',
-                  color: '#F3D2CA',
-                  border: '1px solid rgba(213, 155, 142, 0.35)',
+                  backgroundColor: alpha(primaryColor, 0.2),
+                  color: '#F8ECE8',
+                  border: `1px solid ${alpha(primaryLight, 0.4)}`,
                   fontWeight: 600,
                   letterSpacing: '0.12em',
                   fontSize: '0.72rem',
@@ -326,12 +331,12 @@ export const HomePage = () => {
                   endIcon={<ArrowForwardIcon />}
                   sx={{
                     borderRadius: '999px',
-                    background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-                    color: '#FFFFFF',
+                    background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryDark} 100%)`,
+                    color: theme.palette.primary.contrastText,
                     px: 4,
-                    boxShadow: '0 10px 26px rgba(184, 107, 96, 0.35)',
+                    boxShadow: `0 10px 26px ${alpha(primaryColor, 0.36)}`,
                     '&:hover': {
-                      background: 'linear-gradient(135deg, #B8766A 0%, #9E5A4E 100%)',
+                      background: `linear-gradient(135deg, ${primaryDark} 0%, ${primaryColor} 100%)`,
                     },
                   }}
                 >
@@ -468,9 +473,9 @@ export const HomePage = () => {
           sx={{
             p: { xs: 2.5, md: 3 },
             borderRadius: '22px',
-            backgroundColor: '#FBF6F1',
-            border: '1px solid #EAE0D8',
-            boxShadow: '0 14px 36px rgba(48, 34, 29, 0.07)',
+            backgroundColor: theme.palette.subtle || theme.palette.background.paper,
+            border: `1px solid ${theme.palette.divider}`,
+            boxShadow: isDark ? '0 14px 36px rgba(0, 0, 0, 0.35)' : '0 14px 36px rgba(48, 34, 29, 0.07)',
           }}
         >
           <Grid container spacing={2.5}>
@@ -482,8 +487,8 @@ export const HomePage = () => {
                       width: 44,
                       height: 44,
                       borderRadius: '50%',
-                      backgroundColor: '#F4E4DF',
-                      color: '#B86B60',
+                      backgroundColor: alpha(primaryColor, 0.14),
+                      color: primaryColor,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -493,10 +498,10 @@ export const HomePage = () => {
                     {pillar.icon}
                   </Box>
                   <Box>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#24201F', lineHeight: 1.25 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'text.primary', lineHeight: 1.25 }}>
                       {pillar.title}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#756B66', display: 'block', lineHeight: 1.3 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', lineHeight: 1.3 }}>
                       {pillar.subtitle}
                     </Typography>
                   </Box>
@@ -510,10 +515,10 @@ export const HomePage = () => {
       {/* Quick Category 3D Showcase Section */}
       <Container maxWidth="xl" sx={{ mt: { xs: 2, md: 4 }, mb: 8 }}>
         <Box sx={{ textAlign: 'center', mb: 4 }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             CURATED BEAUTY
           </Typography>
-          <Typography variant="h3" sx={{ color: '#24201F' }}>
+          <Typography variant="h3" sx={{ color: 'text.primary' }}>
             Explore by Category
           </Typography>
         </Box>
@@ -579,8 +584,8 @@ export const HomePage = () => {
                       p: 2.25,
                       height: '100%',
                       borderRadius: '18px',
-                      border: '1px solid #EAE0D8',
-                      backgroundColor: '#FFFFFF',
+                      border: `1px solid ${theme.palette.divider}`,
+                      backgroundColor: theme.palette.background.paper,
                       boxShadow: 'none',
                       display: 'flex',
                       flexDirection: 'column',
@@ -594,16 +599,16 @@ export const HomePage = () => {
                       sx={{
                         width: { xs: 68, sm: 80 },
                         height: { xs: 68, sm: 80 },
-                        border: '2px solid #E8DCD4',
+                        border: `2px solid ${theme.palette.divider}`,
                         mb: 1.25,
-                        backgroundColor: '#FBF6F1',
+                        backgroundColor: theme.palette.subtle || theme.palette.background.default,
                       }}
                     />
                     <Typography
                       variant="body2"
                       sx={{
                         fontWeight: 600,
-                        color: '#24201F',
+                        color: 'text.primary',
                         textAlign: 'center',
                       }}
                     >
@@ -619,14 +624,14 @@ export const HomePage = () => {
 
       {/* Featured Collections 3D Showcase */}
       {collections.length > 0 && (
-        <Box sx={{ backgroundColor: '#F5ECE6', py: 8, mb: 8, borderTop: '1px solid #EAE0D8', borderBottom: '1px solid #EAE0D8' }}>
+        <Box sx={{ backgroundColor: theme.palette.subtle || theme.palette.background.paper, py: 8, mb: 8, borderTop: `1px solid ${theme.palette.divider}`, borderBottom: `1px solid ${theme.palette.divider}` }}>
           <Container maxWidth="xl">
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
               <Box>
-                <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+                <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
                   EDITORIAL CURATIONS
                 </Typography>
-                <Typography variant="h3" sx={{ color: '#24201F' }}>
+                <Typography variant="h3" sx={{ color: 'text.primary' }}>
                   Signature Collections
                 </Typography>
               </Box>
@@ -635,7 +640,7 @@ export const HomePage = () => {
                 to="/collections"
                 variant="text"
                 endIcon={<ArrowForwardIcon />}
-                sx={{ color: '#B86B60', fontWeight: 600 }}
+                sx={{ color: 'primary.main', fontWeight: 600 }}
               >
                 View All
               </Button>
@@ -696,8 +701,8 @@ export const HomePage = () => {
                           fullWidth
                           endIcon={<ArrowForwardIcon />}
                           sx={{
-                            background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-                            color: '#FFFFFF',
+                            background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryDark} 100%)`,
+                            color: theme.palette.primary.contrastText,
                           }}
                         >
                           Discover Edit
@@ -787,10 +792,10 @@ export const HomePage = () => {
       <Container maxWidth="xl" sx={{ mb: 8 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
           <Box>
-            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+            <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
               MOST COVETED
             </Typography>
-            <Typography variant="h3" sx={{ color: '#24201F' }}>
+            <Typography variant="h3" sx={{ color: 'text.primary' }}>
               Trending Formulations
             </Typography>
           </Box>
@@ -799,7 +804,7 @@ export const HomePage = () => {
             to="/products?trending=true"
             variant="text"
             endIcon={<ArrowForwardIcon />}
-            sx={{ color: '#B86B60', fontWeight: 600 }}
+            sx={{ color: 'primary.main', fontWeight: 600 }}
           >
             Explore All
           </Button>
@@ -812,10 +817,10 @@ export const HomePage = () => {
       <Container maxWidth="xl" sx={{ mb: 8 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
           <Box>
-            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+            <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
               TIMELESS CLASSICS
             </Typography>
-            <Typography variant="h3" sx={{ color: '#24201F' }}>
+            <Typography variant="h3" sx={{ color: 'text.primary' }}>
               Iconic Best Sellers
             </Typography>
           </Box>
@@ -824,7 +829,7 @@ export const HomePage = () => {
             to="/products?bestSeller=true"
             variant="text"
             endIcon={<ArrowForwardIcon />}
-            sx={{ color: '#B86B60', fontWeight: 600 }}
+            sx={{ color: 'primary.main', fontWeight: 600 }}
           >
             View All
           </Button>
@@ -837,10 +842,10 @@ export const HomePage = () => {
       {brands.length > 0 && (
         <Container maxWidth="xl" sx={{ mb: 8 }}>
           <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+            <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
               PRESTIGE HOUSES
             </Typography>
-            <Typography variant="h3" sx={{ color: '#24201F' }}>
+            <Typography variant="h3" sx={{ color: 'text.primary' }}>
               Official Brand Partners
             </Typography>
           </Box>
@@ -908,8 +913,8 @@ export const HomePage = () => {
                         p: 2.25,
                         height: '100%',
                         borderRadius: '18px',
-                        border: '1px solid #EAE0D8',
-                        backgroundColor: '#FFFFFF',
+                        border: `1px solid ${theme.palette.divider}`,
+                        backgroundColor: theme.palette.background.paper,
                         boxShadow: 'none',
                         display: 'flex',
                         flexDirection: 'column',
@@ -920,9 +925,9 @@ export const HomePage = () => {
                       <Avatar
                         src={brand.logoUrl}
                         alt={brand.name}
-                        sx={{ width: 64, height: 64, mx: 'auto', mb: 1.25, backgroundColor: '#FBF6F1' }}
+                        sx={{ width: 64, height: 64, mx: 'auto', mb: 1.25, backgroundColor: theme.palette.subtle || theme.palette.background.default }}
                       />
-                      <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#24201F' }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600, color: 'text.primary' }}>
                         {brand.name}
                       </Typography>
                     </Card>

@@ -35,9 +35,9 @@ export const MobileBottomNav = ({ onOpenSearch }) => {
         right: 0,
         zIndex: 1100,
         display: { xs: 'block', md: 'none' },
-        borderTop: '1px solid #EAE3DD',
+        borderTop: (theme) => `1px solid ${theme.palette.divider}`,
         pb: 'env(safe-area-inset-bottom, 0px)',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: (theme) => theme.palette.background.paper,
       }}
       elevation={8}
     >
@@ -46,11 +46,12 @@ export const MobileBottomNav = ({ onOpenSearch }) => {
         value={getActiveTab()}
         sx={{
           height: 60,
+          backgroundColor: 'transparent',
           '& .MuiBottomNavigationAction-root': {
             minWidth: 'auto',
-            color: '#7D7571',
+            color: 'text.secondary',
             '&.Mui-selected': {
-              color: '#B86B60',
+              color: 'primary.main',
               fontWeight: 600,
             },
           },

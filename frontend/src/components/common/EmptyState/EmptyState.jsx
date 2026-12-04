@@ -27,11 +27,11 @@ export const EmptyState = ({
           width: 72,
           height: 72,
           borderRadius: '50%',
-          backgroundColor: '#FDF2F0',
+          backgroundColor: (theme) => theme.palette.subtle || '#FDF2F0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#B86B60',
+          color: 'primary.main',
           mb: 2,
         }}
       >

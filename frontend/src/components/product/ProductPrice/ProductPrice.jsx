@@ -19,7 +19,7 @@ export const ProductPrice = ({
       <Typography
         sx={{
           fontWeight: 700,
-          color: '#1C1A1A',
+          color: 'text.primary',
           fontSize: priceFontSize,
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           letterSpacing: '-0.02em',
@@ -32,7 +32,8 @@ export const ProductPrice = ({
         <Typography
           sx={{
             textDecoration: 'line-through',
-            color: '#9E948E',
+            color: 'text.secondary',
+            opacity: 0.75,
             fontSize: origFontSize,
           }}
         >
@@ -48,9 +49,9 @@ export const ProductPrice = ({
             height: isSmall ? 18 : 22,
             fontSize: isSmall ? '0.625rem' : '0.7rem',
             fontWeight: 700,
-            backgroundColor: '#FDF0ED',
-            color: '#B86B60',
-            border: '1px solid #F5D3CD',
+            backgroundColor: (theme) => theme.palette.subtle || '#FDF0ED',
+            color: 'primary.main',
+            border: (theme) => `1px solid ${theme.palette.primary.light}`,
           }}
         />
       ) : null}

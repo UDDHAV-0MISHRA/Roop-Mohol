@@ -3,35 +3,48 @@ import { createTheme, alpha } from '@mui/material/styles';
 export const THEME_OPTIONS = [
   {
     id: 'default',
-    name: 'Default (Rose Gold)',
-    label: 'Rose Gold',
-    primaryColor: '#B86B60',
-    bgColor: '#FAF7F5',
+    name: 'Rose Velvet (Signature)',
+    label: 'Rose Velvet',
+    primaryColor: '#B6685D',
+    secondaryColor: '#C9A14A',
+    bgColor: '#FBF7F4',
     icon: '🌹',
   },
   {
     id: 'dark',
-    name: 'Dark (Obsidian)',
-    label: 'Dark',
-    primaryColor: '#D4AF37',
-    bgColor: '#121111',
+    name: 'Obsidian Gold (Dark)',
+    label: 'Obsidian',
+    primaryColor: '#E2A296',
+    secondaryColor: '#D9B44A',
+    bgColor: '#111010',
     icon: '🌙',
   },
   {
     id: 'purple',
-    name: 'Purple (Amethyst)',
-    label: 'Purple',
-    primaryColor: '#7C3AED',
-    bgColor: '#FAF5FF',
+    name: 'Amethyst Orchid (Plum)',
+    label: 'Amethyst',
+    primaryColor: '#7E3AF2',
+    secondaryColor: '#D97706',
+    bgColor: '#FAF6FF',
     icon: '🔮',
   },
   {
     id: 'pink',
-    name: 'Pink (Blossom)',
-    label: 'Pink',
-    primaryColor: '#EC4899',
-    bgColor: '#FDF2F8',
+    name: 'Petal Blush (Sakura)',
+    label: 'Petal Blush',
+    primaryColor: '#DB2777',
+    secondaryColor: '#D97706',
+    bgColor: '#FDF4F8',
     icon: '🌸',
+  },
+  {
+    id: 'emerald',
+    name: 'Botanical Jade (Clean)',
+    label: 'Botanical',
+    primaryColor: '#0F766E',
+    secondaryColor: '#C9A14A',
+    bgColor: '#F4FAF8',
+    icon: '🌿',
   },
 ];
 
@@ -39,102 +52,127 @@ const PALETTES = {
   default: {
     mode: 'light',
     primary: {
-      main: '#B86B60',
-      dark: '#9C5248',
-      light: '#E8ABA3',
+      main: '#B6685D',
+      dark: '#944C42',
+      light: '#E5A99F',
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#D4AF37',
-      dark: '#AA851E',
+      main: '#C9A14A',
+      dark: '#9E7B2E',
       light: '#F5E7B8',
       contrastText: '#1C1A1A',
     },
     text: {
-      primary: '#1C1A1A',
-      secondary: '#66605C',
+      primary: '#241F1E',
+      secondary: '#6B625D',
     },
     background: {
-      default: '#FAF7F5',
+      default: '#FBF7F4',
       paper: '#FFFFFF',
     },
-    divider: '#EAE3DD',
-    subtle: '#FDF2F0',
+    divider: '#EAE0D8',
+    subtle: '#F6ECE6',
   },
   dark: {
     mode: 'dark',
     primary: {
-      main: '#E5A89E',
-      dark: '#B86B60',
-      light: '#F0C4BD',
-      contrastText: '#121111',
+      main: '#E2A296',
+      dark: '#B87366',
+      light: '#F2C6BD',
+      contrastText: '#141111',
     },
     secondary: {
-      main: '#D4AF37',
-      dark: '#AA851E',
+      main: '#D9B44A',
+      dark: '#A88628',
       light: '#F5E7B8',
-      contrastText: '#121111',
+      contrastText: '#141111',
     },
     text: {
-      primary: '#F5F2F0',
-      secondary: '#A8A29E',
+      primary: '#F7F2EE',
+      secondary: '#AFA6A0',
     },
     background: {
-      default: '#121111',
-      paper: '#1C1A1A',
+      default: '#111010',
+      paper: '#1B1818',
     },
-    divider: '#2D2928',
-    subtle: '#291F1E',
+    divider: '#2E2827',
+    subtle: '#241E1D',
   },
   purple: {
     mode: 'light',
     primary: {
-      main: '#7C3AED',
+      main: '#7E3AF2',
       dark: '#5B21B6',
-      light: '#A78BFA',
+      light: '#B692F6',
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#F59E0B',
-      dark: '#D97706',
-      light: '#FCD34D',
-      contrastText: '#1E1035',
+      main: '#D97706',
+      dark: '#B45309',
+      light: '#FDE68A',
+      contrastText: '#1F1235',
     },
     text: {
-      primary: '#1E1035',
-      secondary: '#6B5B82',
+      primary: '#1F1235',
+      secondary: '#675682',
     },
     background: {
-      default: '#FAF5FF',
+      default: '#FAF6FF',
       paper: '#FFFFFF',
     },
-    divider: '#E9D5FF',
-    subtle: '#F3E8FF',
+    divider: '#E8DCF9',
+    subtle: '#F2E9FE',
   },
   pink: {
     mode: 'light',
     primary: {
-      main: '#EC4899',
-      dark: '#BE185D',
+      main: '#DB2777',
+      dark: '#9D174D',
       light: '#F472B6',
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#F59E0B',
-      dark: '#D97706',
-      light: '#FCD34D',
-      contrastText: '#280D1E',
+      main: '#D97706',
+      dark: '#B45309',
+      light: '#FDE68A',
+      contrastText: '#2B1020',
     },
     text: {
-      primary: '#280D1E',
-      secondary: '#784666',
+      primary: '#2B1020',
+      secondary: '#7A4B65',
     },
     background: {
-      default: '#FDF2F8',
+      default: '#FDF4F8',
       paper: '#FFFFFF',
     },
-    divider: '#FBCFE8',
-    subtle: '#FCE7F3',
+    divider: '#F8D4E6',
+    subtle: '#FCE8F2',
+  },
+  emerald: {
+    mode: 'light',
+    primary: {
+      main: '#0F766E',
+      dark: '#115E59',
+      light: '#5EEAD4',
+      contrastText: '#FFFFFF',
+    },
+    secondary: {
+      main: '#C9A14A',
+      dark: '#9E7B2E',
+      light: '#F5E7B8',
+      contrastText: '#132A27',
+    },
+    text: {
+      primary: '#132A27',
+      secondary: '#4B6B66',
+    },
+    background: {
+      default: '#F4FAF8',
+      paper: '#FFFFFF',
+    },
+    divider: '#D6EBE6',
+    subtle: '#E6F4F1',
   },
 };
 
@@ -295,21 +333,11 @@ export const createRoopmoholTheme = (themeId = 'default') => {
             height: 36,
             minHeight: 36,
             padding: '0 14px',
-            '@media (max-width: 600px)': {
-              height: 36,
-              minHeight: 36,
-              padding: '0 12px',
-            },
           },
           sizeLarge: {
             height: 36,
             minHeight: 36,
             padding: '0 22px',
-            '@media (max-width: 600px)': {
-              height: 36,
-              minHeight: 36,
-              padding: '0 18px',
-            },
           },
           containedPrimary: {
             backgroundColor: p.primary.main,
@@ -325,6 +353,14 @@ export const createRoopmoholTheme = (themeId = 'default') => {
               backgroundColor: alpha(p.primary.main, 0.08),
               borderColor: p.primary.dark,
             },
+          },
+        },
+      },
+      MuiIconButton: {
+        styleOverrides: {
+          root: {
+            width: 36,
+            height: 36,
           },
         },
       },
@@ -361,14 +397,6 @@ export const createRoopmoholTheme = (themeId = 'default') => {
           },
         },
       },
-      MuiIconButton: {
-        styleOverrides: {
-          root: {
-            width: 36,
-            height: 36,
-          },
-        },
-      },
       MuiTableCell: {
         styleOverrides: {
           root: {
@@ -401,14 +429,6 @@ export const createRoopmoholTheme = (themeId = 'default') => {
             '&:not(.MuiInputBase-multiline)': {
               height: 36,
               minHeight: 36,
-            },
-            '@media (max-width: 600px)': {
-              borderRadius: 20,
-              fontSize: '0.8rem',
-              '&:not(.MuiInputBase-multiline)': {
-                height: 36,
-                minHeight: 36,
-              },
             },
             '& fieldset': {
               borderColor: p.divider,
@@ -453,13 +473,6 @@ export const createRoopmoholTheme = (themeId = 'default') => {
             },
             '&.MuiInputLabel-shrink': {
               transform: 'translate(12px, -9px) scale(0.75)',
-            },
-            '@media (max-width: 600px)': {
-              fontSize: '0.8rem',
-              transform: 'translate(12px, 8px) scale(1)',
-              '&.MuiInputLabel-shrink': {
-                transform: 'translate(12px, -9px) scale(0.75)',
-              },
             },
             '&.Mui-focused': {
               color: p.primary.main,

@@ -80,10 +80,10 @@ export const CategoryDetailsPage = () => {
 
         {/* Category Header */}
         <Box sx={{ mb: 4, textAlign: 'center' }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             CATEGORY SPOTLIGHT
           </Typography>
-          <Typography variant="h2" sx={{ color: '#1C1A1A', mb: 1 }}>
+          <Typography variant="h2" sx={{ color: 'text.primary', mb: 1 }}>
             {category?.name}
           </Typography>
           {category?.description && (
@@ -103,13 +103,13 @@ export const CategoryDetailsPage = () => {
                   label={sub.name}
                   clickable
                   sx={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #EAE3DD',
+                    backgroundColor: (t) => t.palette.background.paper,
+                    border: (t) => `1px solid ${t.palette.divider}`,
                     fontWeight: 600,
                     '&:hover': {
-                      backgroundColor: '#FDF0ED',
-                      borderColor: '#B86B60',
-                      color: '#B86B60',
+                      backgroundColor: (t) => t.palette.subtle || 'action.hover',
+                      borderColor: 'primary.main',
+                      color: 'primary.main',
                     },
                   }}
                 />

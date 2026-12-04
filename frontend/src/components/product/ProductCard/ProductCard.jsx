@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, CardContent, Box, Typography, IconButton, Tooltip, Button, Chip } from '@mui/material';
+import { Card, CardContent, Box, Typography, IconButton, Tooltip, Button, Chip, alpha, useTheme } from '@mui/material';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
@@ -12,6 +12,7 @@ import { WhatsAppWelcomeModal } from '../WhatsAppWelcome/WhatsAppWelcomeModal';
 import { formatPrice } from '../../../app/config';
 
 export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
+  const theme = useTheme();
   const [isHovered, setIsHovered] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
 
@@ -91,8 +92,8 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
               height: 20,
               fontSize: '0.65rem',
               fontWeight: 700,
-              backgroundColor: '#B86B60',
-              color: '#FFFFFF',
+              backgroundColor: 'primary.main',
+              color: 'primary.contrastText',
             }}
           />
         )}
@@ -231,12 +232,12 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
                 height: 36,
                 minHeight: 36,
                 borderRadius: '20px',
-                background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-                color: '#FFFFFF',
+                background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
+                color: theme.palette.primary.contrastText,
                 fontSize: '0.72rem',
                 px: 1,
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #B8766A 0%, #9E5A4E 100%)',
+                  background: `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.main} 100%)`,
                 },
               }}
             >
@@ -294,7 +295,8 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
             position: 'relative',
             borderRadius: '18px',
             overflow: 'hidden',
-            border: '1px solid #EFEAE5',
+            border: `1px solid ${theme.palette.divider}`,
+            backgroundColor: theme.palette.background.paper,
             boxShadow: 'none',
           }}
         >
@@ -346,7 +348,7 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
               width: '100%',
               paddingTop: '115%',
               overflow: 'hidden',
-              backgroundColor: '#F9F6F3',
+              backgroundColor: theme.palette.subtle || theme.palette.background.default,
               display: 'block',
             }}
           >
@@ -383,7 +385,7 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
                 variant="caption"
                 sx={{
                   textTransform: 'uppercase',
-                  color: '#8A807A',
+                  color: 'text.secondary',
                   fontWeight: 600,
                   fontSize: { xs: '0.66rem', sm: '0.72rem' },
                   letterSpacing: '0.08em',
@@ -400,7 +402,7 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
                 sx={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
                   fontWeight: 600,
-                  color: '#1C1A1A',
+                  color: 'text.primary',
                   fontSize: { xs: '0.82rem', sm: '0.88rem' },
                   lineHeight: 1.35,
                   mb: 1,
@@ -410,7 +412,7 @@ export const ProductCard = ({ product, isBlurred = false, onHoverChange }) => {
                   overflow: 'hidden',
                   textDecoration: 'none',
                   '&:hover': {
-                    color: '#B86B60',
+                    color: 'primary.main',
                   },
                 }}
               >

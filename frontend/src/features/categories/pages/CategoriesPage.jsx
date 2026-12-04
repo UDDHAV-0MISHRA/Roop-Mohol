@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Box, Typography, Grid, Card, CardContent, Chip } from '@mui/material';
+import { Container, Box, Typography, Grid, Card, CardContent, Chip, useTheme } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useNavigate } from 'react-router-dom';
 import { PageContainer } from '../../../components/layout/PageContainer/PageContainer';
@@ -8,6 +8,7 @@ import { Button } from '../../../components/common/Button/Button';
 import { categoryService } from '../services/categoryService';
 
 export const CategoriesPage = () => {
+  const theme = useTheme();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [hoveredId, setHoveredId] = useState(null);
@@ -25,10 +26,10 @@ export const CategoriesPage = () => {
     <PageContainer>
       <Container maxWidth="xl" sx={{ py: 5 }}>
         <Box sx={{ mb: 5, textAlign: 'center' }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             REGAL LUXURY
           </Typography>
-          <Typography variant="h2" sx={{ color: '#1C1A1A' }}>
+          <Typography variant="h2" sx={{ color: 'text.primary' }}>
             Beauty &amp; Cosmetic Categories
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 620, mx: 'auto', mt: 1 }}>
@@ -90,8 +91,8 @@ export const CategoriesPage = () => {
                       fullWidth
                       endIcon={<ArrowForwardIcon />}
                       sx={{
-                        background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
-                        color: '#FFFFFF',
+                        background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
+                        color: theme.palette.primary.contrastText,
                       }}
                     >
                       Explore Products
@@ -115,7 +116,8 @@ export const CategoriesPage = () => {
                       height: '100%',
                       borderRadius: '18px',
                       overflow: 'hidden',
-                      border: '1px solid #EAE3DD',
+                      border: `1px solid ${theme.palette.divider}`,
+                      backgroundColor: theme.palette.background.paper,
                       boxShadow: 'none',
                     }}
                   >
@@ -135,10 +137,10 @@ export const CategoriesPage = () => {
                       />
                     </Box>
                     <CardContent sx={{ textAlign: 'center', p: 2 }}>
-                      <Typography variant="h6" sx={{ fontWeight: 700, color: '#1C1A1A' }}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary' }}>
                         {cat.name}
                       </Typography>
-                      <Typography variant="caption" sx={{ color: '#B86B60', fontWeight: 600 }}>
+                      <Typography variant="caption" sx={{ color: 'primary.main', fontWeight: 600 }}>
                         EXPLORE PRODUCTS &rarr;
                       </Typography>
                     </CardContent>

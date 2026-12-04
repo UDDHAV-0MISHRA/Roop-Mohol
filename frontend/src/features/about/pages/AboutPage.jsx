@@ -10,13 +10,13 @@ export const AboutPage = () => {
     <PageContainer>
       <Container maxWidth="lg" sx={{ py: 6 }}>
         <Box sx={{ textAlign: 'center', mb: 6 }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+          <Typography variant="overline" sx={{ color: 'primary.main', display: 'block' }}>
             ABOUT ROOPMOHAL
           </Typography>
-          <Typography variant="h2" sx={{ color: '#1C1A1A', mb: 2 }}>
+          <Typography variant="h2" sx={{ color: 'text.primary', mb: 2 }}>
             Welcome to ROOPMOHAL
           </Typography>
-          <Typography variant="h5" sx={{ maxWidth: 760, mx: 'auto', lineHeight: 1.6, color: '#B86B60', fontWeight: 600, mb: 2 }}>
+          <Typography variant="h5" sx={{ maxWidth: 760, mx: 'auto', lineHeight: 1.6, color: 'primary.main', fontWeight: 600, mb: 2 }}>
             Trendy Imitation Jewellery 💍, all types of Branded Cosmetics 💅, and all types of Gift Items 🎁 are available here.
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 720, mx: 'auto', lineHeight: 1.8 }}>
@@ -30,16 +30,16 @@ export const AboutPage = () => {
             p: { xs: 3, md: 4 },
             mb: 6,
             borderRadius: 3,
-            border: '1px solid #EAE3DD',
-            backgroundColor: '#FAF7F5',
+            border: (t) => `1px solid ${t.palette.divider}`,
+            backgroundColor: (t) => t.palette.subtle || t.palette.background.paper,
           }}
         >
           <Grid container spacing={3} alignItems="center">
             <Grid item xs={12} md={7}>
-              <Typography variant="h4" sx={{ mb: 1.5, color: '#1C1A1A' }}>
+              <Typography variant="h4" sx={{ mb: 1.5, color: 'text.primary' }}>
                 Our Portfolio
               </Typography>
-              <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.8, mb: 2, fontSize: '1.05rem' }}>
+              <Typography variant="body1" sx={{ color: 'text.primary', lineHeight: 1.8, mb: 2, fontSize: '1.05rem' }}>
                 We work with trendy Imitation Jewellery, Branded Cosmetics, and all types of Gift Items.
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
@@ -47,17 +47,17 @@ export const AboutPage = () => {
               </Typography>
             </Grid>
             <Grid item xs={12} md={5}>
-              <Box sx={{ p: 2.5, borderRadius: 2, backgroundColor: '#FFFFFF', border: '1px solid #EAE3DD' }}>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#B86B60', mb: 1, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <Box sx={{ p: 2.5, borderRadius: 2, backgroundColor: (t) => t.palette.background.paper, border: (t) => `1px solid ${t.palette.divider}` }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 1, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Business &amp; Contact Info
                 </Typography>
-                <Typography variant="body2" sx={{ mb: 1, color: '#1C1A1A', fontWeight: 500 }}>
+                <Typography variant="body2" sx={{ mb: 1, color: 'text.primary', fontWeight: 500 }}>
                   <strong>Address:</strong> Village – Chakaltore, District – Purulia, PIN – 723201
                 </Typography>
-                <Typography variant="body2" sx={{ mb: 1, color: '#1C1A1A', fontWeight: 500 }}>
+                <Typography variant="body2" sx={{ mb: 1, color: 'text.primary', fontWeight: 500 }}>
                   <strong>Contact:</strong> 8617456310 (+91 8617456310)
                 </Typography>
-                <Typography variant="body2" sx={{ color: '#1C1A1A', fontWeight: 500 }}>
+                <Typography variant="body2" sx={{ color: 'text.primary', fontWeight: 500 }}>
                   <strong>WhatsApp:</strong> Available for instant enquiries &amp; customer orders
                 </Typography>
               </Box>
@@ -79,13 +79,13 @@ export const AboutPage = () => {
             />
           </Grid>
           <Grid item xs={12} md={6}>
-            <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', sm: '2.25rem' }, mb: 2 }}>
+            <Typography variant="h3" sx={{ mb: 2 }}>
               Quality, Variety &amp; Trust
             </Typography>
-            <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.8, mb: 2 }}>
+            <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.8, mb: 2 }}>
               Every item at ROOPMOHOL is curated with care. We offer authentic branded cosmetics, trendy imitation jewellery that complements all occasions, and a versatile selection of gift items.
             </Typography>
-            <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.8 }}>
+            <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.8 }}>
               Visit us in Chakaltore, Purulia or reach out directly on WhatsApp and phone for immediate assistance, shade consultations, or gift recommendations.
             </Typography>
           </Grid>
@@ -94,8 +94,8 @@ export const AboutPage = () => {
         {/* Pillars */}
         <Grid container spacing={3}>
           <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: '1px solid #EAE3DD', textAlign: 'center', height: '100%' }}>
-              <VerifiedIcon sx={{ color: '#D4AF37', fontSize: 42, mb: 1.5 }} />
+            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
+              <VerifiedIcon sx={{ color: 'secondary.main', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 100% Authentic Guarantee
               </Typography>
@@ -106,8 +106,8 @@ export const AboutPage = () => {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: '1px solid #EAE3DD', textAlign: 'center', height: '100%' }}>
-              <SpaIcon sx={{ color: '#B86B60', fontSize: 42, mb: 1.5 }} />
+            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
+              <SpaIcon sx={{ color: 'primary.main', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 Curated Collections
               </Typography>
@@ -118,8 +118,8 @@ export const AboutPage = () => {
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 4, borderRadius: 3, border: '1px solid #EAE3DD', textAlign: 'center', height: '100%' }}>
-              <AutoAwesomeIcon sx={{ color: '#1C1A1A', fontSize: 42, mb: 1.5 }} />
+            <Paper sx={{ p: 4, borderRadius: 3, border: (t) => `1px solid ${t.palette.divider}`, textAlign: 'center', height: '100%' }}>
+              <AutoAwesomeIcon sx={{ color: 'text.primary', fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 Personalized Care
               </Typography>

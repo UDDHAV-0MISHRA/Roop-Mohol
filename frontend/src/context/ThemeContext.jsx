@@ -10,7 +10,7 @@ const STORAGE_KEY = 'roopmohol_theme';
 export const AppThemeProvider = ({ children }) => {
   const [themeId, setThemeIdState] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && (saved === 'default' || saved === 'dark' || saved === 'purple' || saved === 'pink')) {
+    if (saved && THEME_OPTIONS.some((opt) => opt.id === saved)) {
       return saved;
     }
     return 'default';

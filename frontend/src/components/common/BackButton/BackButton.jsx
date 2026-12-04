@@ -28,15 +28,15 @@ export const BackButton = ({ fallbackTo = '/', label = 'Back', sx }) => {
       sx={{
         height: 36,
         minHeight: 36,
-        borderColor: '#EAE3DD',
-        color: '#4A4440',
-        backgroundColor: '#FFFFFF',
+        borderColor: (theme) => theme.palette.divider,
+        color: 'text.primary',
+        backgroundColor: (theme) => theme.palette.background.paper,
         fontWeight: 600,
         px: 2,
         '&:hover': {
-          borderColor: '#B86B60',
-          color: '#B86B60',
-          backgroundColor: '#FDF7F5',
+          borderColor: 'primary.main',
+          color: 'primary.main',
+          backgroundColor: (theme) => theme.palette.subtle || 'action.hover',
         },
         ...sx,
       }}

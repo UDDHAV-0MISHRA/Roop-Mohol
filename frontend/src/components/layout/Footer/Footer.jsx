@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Container, Grid, Typography, Link as MuiLink, Divider } from '@mui/material';
+import { Box, Container, Grid, Typography, Link as MuiLink, Divider, useTheme } from '@mui/material';
 import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import SpaOutlinedIcon from '@mui/icons-material/SpaOutlined';
@@ -8,16 +8,20 @@ import { Link } from 'react-router-dom';
 import { BrandLogo } from '../../common/BrandLogo/BrandLogo';
 
 export const Footer = () => {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
+  const accentColor = isDark ? theme.palette.primary.main : theme.palette.primary.light;
+
   return (
     <Box
       component="footer"
       sx={{
-        backgroundColor: '#1C1A1A',
+        backgroundColor: isDark ? '#0B0A0A' : '#1C1A1A',
         color: '#F4EEE9',
         pt: 7,
-        pb: { xs: 12, md: 6 }, // Bottom padding for mobile bottom nav
+        pb: { xs: 12, md: 6 },
         mt: 8,
-        borderTop: '1px solid #2E2A2A',
+        borderTop: `1px solid ${isDark ? theme.palette.divider : '#2E2A2A'}`,
       }}
     >
       <Container maxWidth="xl">
@@ -25,7 +29,7 @@ export const Footer = () => {
         <Grid container spacing={3} sx={{ mb: 6 }}>
           <Grid item xs={6} md={3}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <VerifiedUserOutlinedIcon sx={{ color: '#D4AF37', fontSize: 32 }} />
+              <VerifiedUserOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   100% Authentic
@@ -38,7 +42,7 @@ export const Footer = () => {
           </Grid>
           <Grid item xs={6} md={3}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <LocalShippingOutlinedIcon sx={{ color: '#D4AF37', fontSize: 32 }} />
+              <LocalShippingOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   Express Delivery
@@ -51,7 +55,7 @@ export const Footer = () => {
           </Grid>
           <Grid item xs={6} md={3}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <SpaOutlinedIcon sx={{ color: '#D4AF37', fontSize: 32 }} />
+              <SpaOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   Clean Formulations
@@ -64,7 +68,7 @@ export const Footer = () => {
           </Grid>
           <Grid item xs={6} md={3}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <SupportAgentOutlinedIcon sx={{ color: '#D4AF37', fontSize: 32 }} />
+              <SupportAgentOutlinedIcon sx={{ color: theme.palette.secondary.main, fontSize: 32 }} />
               <Box>
                 <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#FFFFFF' }}>
                   Beauty Concierge
@@ -91,47 +95,47 @@ export const Footer = () => {
           </Grid>
 
           <Grid item xs={6} md={2}>
-            <Typography variant="subtitle2" sx={{ color: '#D4AF37', fontWeight: 600, mb: 2, letterSpacing: '0.06em' }}>
+            <Typography variant="subtitle2" sx={{ color: theme.palette.secondary.main, fontWeight: 600, mb: 2, letterSpacing: '0.06em' }}>
               COLLECTIONS
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-              <MuiLink component={Link} to="/collections" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/collections" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Royal Bridal Glam
               </MuiLink>
-              <MuiLink component={Link} to="/collections" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/collections" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Everyday Clean Beauty
               </MuiLink>
-              <MuiLink component={Link} to="/collections" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/collections" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Festive Glow Edit
               </MuiLink>
-              <MuiLink component={Link} to="/products" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/products" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Trending Velvet Mattes
               </MuiLink>
             </Box>
           </Grid>
 
           <Grid item xs={6} md={2}>
-            <Typography variant="subtitle2" sx={{ color: '#D4AF37', fontWeight: 600, mb: 2, letterSpacing: '0.06em' }}>
+            <Typography variant="subtitle2" sx={{ color: theme.palette.secondary.main, fontWeight: 600, mb: 2, letterSpacing: '0.06em' }}>
               CATEGORIES
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Active Skincare
               </MuiLink>
-              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 High-Pigment Makeup
               </MuiLink>
-              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Artisanal Perfumes
               </MuiLink>
-              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/categories" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Salon Haircare
               </MuiLink>
             </Box>
           </Grid>
 
           <Grid item xs={12} md={4}>
-            <Typography variant="subtitle2" sx={{ color: '#D4AF37', fontWeight: 600, mb: 2, letterSpacing: '0.06em' }}>
+            <Typography variant="subtitle2" sx={{ color: theme.palette.secondary.main, fontWeight: 600, mb: 2, letterSpacing: '0.06em' }}>
               VISIT &amp; CONNECT
             </Typography>
             <Typography variant="body2" sx={{ color: '#A39C96', mb: 1 }}>
@@ -144,13 +148,13 @@ export const Footer = () => {
               Mon – Sat: 10:00 AM – 8:00 PM IST
             </Typography>
             <Box sx={{ display: 'flex', gap: 2 }}>
-              <MuiLink component={Link} to="/about" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/about" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Our Heritage
               </MuiLink>
-              <MuiLink component={Link} to="/contact" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/contact" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Contact &amp; Enquiry
               </MuiLink>
-              <MuiLink component={Link} to="/admin/login" color="inherit" sx={{ '&:hover': { color: '#B86B60' } }}>
+              <MuiLink component={Link} to="/admin/login" color="inherit" sx={{ '&:hover': { color: accentColor } }}>
                 Admin Portal
               </MuiLink>
             </Box>

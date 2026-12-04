@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Box } from '@mui/material';
+import { Box, alpha } from '@mui/material';
 
 /**
  * Hover3DCard — Interactive 3D perspective card with cursor-reactive tilt,
@@ -81,9 +81,10 @@ export const Hover3DCard = ({
           transition: hovered
             ? 'transform 0.14s ease-out, box-shadow 0.3s ease'
             : 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease',
-          boxShadow: hovered
-            ? '0 26px 54px rgba(32, 20, 18, 0.26), 0 10px 24px rgba(184, 107, 96, 0.24)'
-            : '0 4px 18px rgba(28, 26, 26, 0.05)',
+          boxShadow: (theme) =>
+            hovered
+              ? `0 26px 54px rgba(32, 20, 18, 0.26), 0 10px 24px ${alpha(theme.palette.primary.main, 0.28)}`
+              : '0 4px 18px rgba(28, 26, 26, 0.05)',
           overflow: 'hidden',
           ...contentSx,
         }}
@@ -114,7 +115,7 @@ export const Hover3DCard = ({
               display: 'flex',
               flexDirection: 'column',
               borderRadius: 'inherit',
-              border: '1.5px solid rgba(232, 171, 163, 0.55)',
+              border: (theme) => `1.5px solid ${alpha(theme.palette.primary.light, 0.65)}`,
               backgroundColor: 'rgba(26, 21, 20, 0.94)',
               color: '#FCF7F3',
               overflow: 'hidden',

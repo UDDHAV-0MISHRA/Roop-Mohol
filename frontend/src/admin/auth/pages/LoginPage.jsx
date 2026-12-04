@@ -10,6 +10,8 @@ import {
   TextField,
   Button as MuiButton,
   CircularProgress,
+  alpha,
+  useTheme,
 } from '@mui/material';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
@@ -23,6 +25,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { axiosInstance } from '../../../services/api/axiosInstance';
 import { authStorage } from '../../../services/storage/authStorage';
 import { BrandLogo } from '../../../components/common/BrandLogo/BrandLogo';
+import { ThemeSwitcher } from '../../../components/common/ThemeSwitcher/ThemeSwitcher';
 import { Modal } from '../../../components/common/Modal/Modal';
 import { Button } from '../../../components/common/Button/Button';
 import loginCornerLeft from '../../../assets/login-corner-left.png';
@@ -110,6 +113,11 @@ const pillInputSx = {
 };
 
 export const LoginPage = () => {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
+  const primaryColor = theme.palette.primary.main;
+  const primaryDark = theme.palette.primary.dark;
+
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const [infoMessage, setInfoMessage] = useState(null);
@@ -178,8 +186,9 @@ export const LoginPage = () => {
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        background:
-          'radial-gradient(circle at 20% 20%, #FBF5F0 0%, #F3E5DE 52%, #EAD7CE 100%)',
+        background: isDark
+          ? `radial-gradient(circle at 20% 20%, #1B1818 0%, ${theme.palette.background.default} 65%)`
+          : `radial-gradient(circle at 20% 20%, ${theme.palette.background.default} 0%, ${theme.palette.subtle || '#F3E5DE'} 60%, ${alpha(primaryColor, 0.14)} 100%)`,
         p: { xs: 0, sm: 3 },
         overflow: 'hidden',
       }}
@@ -201,13 +210,19 @@ export const LoginPage = () => {
         }}
       />
 
-      {/* Top Back to Store Navigation Pill (Desktop) */}
+      {/* Top Back to Store Navigation Pill & Theme Switcher */}
       <Box
         sx={{
           position: { xs: 'absolute', sm: 'fixed' },
           top: { xs: 14, sm: 20 },
           left: { xs: 14, sm: 24 },
+          right: { xs: 14, sm: 24 },
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           zIndex: 10,
+          pointerEvents: 'none',
+          '& > *': { pointerEvents: 'auto' },
         }}
       >
         <MuiButton
@@ -216,25 +231,27 @@ export const LoginPage = () => {
           size="small"
           startIcon={<ArrowBackIcon sx={{ fontSize: 16 }} />}
           sx={{
-            borderRadius: '999px',
+            borderRadius: '20px',
+            height: 36,
             px: 2,
-            py: 0.75,
             fontSize: '0.8rem',
             fontWeight: 600,
-            color: '#4F4541',
-            backgroundColor: 'rgba(255, 255, 255, 0.72)',
+            color: theme.palette.text.primary,
+            backgroundColor: alpha(theme.palette.background.paper, 0.84),
             backdropFilter: 'blur(8px)',
-            border: '1px solid rgba(223, 215, 210, 0.85)',
+            border: `1px solid ${theme.palette.divider}`,
             textTransform: 'none',
             '&:hover': {
-              backgroundColor: '#FFFFFF',
-              color: '#B86B60',
-              borderColor: '#B86B60',
+              backgroundColor: theme.palette.background.paper,
+              color: primaryColor,
+              borderColor: primaryColor,
             },
           }}
         >
           Back to Store
         </MuiButton>
+
+        <ThemeSwitcher />
       </Box>
 
       {/* Main Login Card matching the Login Page Screenshot */}
@@ -246,11 +263,13 @@ export const LoginPage = () => {
           maxWidth: { xs: '100%', sm: 420 },
           minHeight: { xs: '100vh', sm: 'auto' },
           borderRadius: { xs: 0, sm: '28px' },
-          backgroundColor: '#FBF6F1',
-          border: { xs: 'none', sm: '1px solid rgba(230, 218, 210, 0.9)' },
+          backgroundColor: isDark ? theme.palette.background.paper : '#FBF6F1',
+          border: { xs: 'none', sm: `1px solid ${theme.palette.divider}` },
           boxShadow: {
             xs: 'none',
-            sm: '0 24px 64px rgba(66, 43, 37, 0.14), 0 4px 16px rgba(184, 107, 96, 0.08)',
+            sm: isDark
+              ? '0 24px 64px rgba(0, 0, 0, 0.55)'
+              : `0 24px 64px rgba(66, 43, 37, 0.14), 0 4px 16px ${alpha(primaryColor, 0.12)}`,
           },
           px: { xs: 3, sm: 4.5 },
           pt: { xs: 7, sm: 5 },
@@ -297,14 +316,15 @@ export const LoginPage = () => {
           }}
         />
 
-        {/* Soft Ivory Scrim to keep inputs/buttons ultra-legible over cosmetic edges */}
+        {/* Soft Scrim to keep inputs/buttons ultra-legible over cosmetic edges */}
         <Box
           aria-hidden="true"
           sx={{
             position: 'absolute',
             inset: 0,
-            background:
-              'linear-gradient(to bottom, #FBF6F1 0%, rgba(251,246,241,0.96) 62%, rgba(251,246,241,0.68) 84%, rgba(251,246,241,0.22) 100%)',
+            background: isDark
+              ? `linear-gradient(to bottom, ${theme.palette.background.paper} 0%, ${alpha(theme.palette.background.paper, 0.96)} 64%, ${alpha(theme.palette.background.paper, 0.76)} 100%)`
+              : 'linear-gradient(to bottom, #FBF6F1 0%, rgba(251,246,241,0.96) 62%, rgba(251,246,241,0.68) 84%, rgba(251,246,241,0.22) 100%)',
             pointerEvents: 'none',
             zIndex: 1,
           }}
@@ -324,7 +344,7 @@ export const LoginPage = () => {
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               fontWeight: 700,
               fontSize: { xs: '1.45rem', sm: '1.6rem' },
-              color: '#252120',
+              color: theme.palette.text.primary,
               letterSpacing: '-0.01em',
               lineHeight: 1.25,
               mb: 0.5,
@@ -335,7 +355,7 @@ export const LoginPage = () => {
           <Typography
             variant="body2"
             sx={{
-              color: '#5C5450',
+              color: theme.palette.text.secondary,
               fontSize: '0.92rem',
               fontWeight: 400,
               mb: 3,
@@ -429,23 +449,23 @@ export const LoginPage = () => {
                 height: 36,
                 minHeight: 36,
                 borderRadius: '20px',
-                background: 'linear-gradient(135deg, #C2867B 0%, #B46F63 100%)',
-                color: '#FFFFFF',
+                background: `linear-gradient(135deg, ${primaryColor} 0%, ${primaryDark} 100%)`,
+                color: theme.palette.primary.contrastText,
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontWeight: 600,
                 fontSize: '0.88rem',
                 letterSpacing: '0.02em',
                 textTransform: 'none',
-                boxShadow: '0 8px 20px rgba(180, 111, 99, 0.3)',
+                boxShadow: `0 8px 20px ${alpha(primaryColor, 0.3)}`,
                 transition: 'all 0.25s ease',
                 '&:hover': {
-                  background: 'linear-gradient(135deg, #B57468 0%, #A35E52 100%)',
+                  background: `linear-gradient(135deg, ${primaryDark} 0%, ${primaryColor} 100%)`,
                   transform: 'translateY(-1px)',
-                  boxShadow: '0 10px 24px rgba(180, 111, 99, 0.38)',
+                  boxShadow: `0 10px 24px ${alpha(primaryColor, 0.38)}`,
                 },
                 '&.Mui-disabled': {
-                  background: 'linear-gradient(135deg, #D5ABA3 0%, #C9988F 100%)',
-                  color: '#FFFFFF',
+                  opacity: 0.65,
+                  color: theme.palette.primary.contrastText,
                 },
               }}
             >
@@ -467,9 +487,9 @@ export const LoginPage = () => {
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontSize: '0.82rem',
                 fontWeight: 500,
-                color: '#2B2625',
+                color: theme.palette.text.primary,
                 '&:hover': {
-                  color: '#B86B60',
+                  color: primaryColor,
                   textDecoration: 'underline',
                 },
               }}
@@ -484,7 +504,7 @@ export const LoginPage = () => {
             sx={{
               mt: 2.25,
               fontSize: '0.86rem',
-              color: '#4F4844',
+              color: theme.palette.text.secondary,
             }}
           >
             Don&apos;t have an account?{' '}
@@ -500,7 +520,7 @@ export const LoginPage = () => {
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontSize: '0.86rem',
                 fontWeight: 600,
-                color: '#B86B60',
+                color: primaryColor,
                 '&:hover': { textDecoration: 'underline' },
               }}
             >

@@ -32,8 +32,8 @@ export const ProductBadges = ({
             fontSize: '0.625rem',
             fontWeight: 700,
             letterSpacing: '0.05em',
-            backgroundColor: '#B86B60',
-            color: '#FFFFFF',
+            backgroundColor: 'primary.main',
+            color: 'primary.contrastText',
           }}
         />
       )}
@@ -46,9 +46,9 @@ export const ProductBadges = ({
             fontSize: '0.625rem',
             fontWeight: 700,
             letterSpacing: '0.05em',
-            backgroundColor: '#FAF0E6',
-            color: '#9C5248',
-            border: '1px solid #E8ABA3',
+            backgroundColor: (theme) => theme.palette.subtle || '#FAF0E6',
+            color: 'primary.dark',
+            border: (theme) => `1px solid ${theme.palette.primary.light}`,
           }}
         />
       )}
