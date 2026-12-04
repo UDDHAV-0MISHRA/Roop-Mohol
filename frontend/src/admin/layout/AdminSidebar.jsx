@@ -6,10 +6,10 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Typography,
   Divider,
   IconButton,
   Tooltip,
+  useTheme,
 } from '@mui/material';
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
@@ -23,8 +23,10 @@ import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { authStorage } from '../../services/storage/authStorage';
+import { BrandLogo } from '../../components/common/BrandLogo/BrandLogo';
 
 export const AdminSidebar = ({ onItemClick }) => {
+  const theme = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -70,35 +72,12 @@ export const AdminSidebar = ({ onItemClick }) => {
     >
       {/* Brand Header */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 1, py: 1.5, mb: 1 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <Box
-            sx={{
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              background: (theme) =>
-                `linear-gradient(135deg, ${theme.palette.mode === 'dark' ? '#333' : '#1C1A1A'} 0%, ${theme.palette.primary.main} 100%)`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: (theme) => theme.palette.secondary.main,
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              fontFamily: "'Playfair Display', serif",
-              boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-            }}
-          >
-            RM
-          </Box>
-          <Box>
-            <Typography variant="h6" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, lineHeight: 1.1 }}>
-              ROOPMOHOL
-            </Typography>
-            <Typography variant="caption" sx={{ color: 'primary.main', fontWeight: 600, letterSpacing: '0.1em' }}>
-              ADMIN
-            </Typography>
-          </Box>
-        </Box>
+        <BrandLogo
+          variant="horizontal"
+          size="xs"
+          dark={theme.palette.mode === 'dark'}
+          subtitle="ADMIN PORTAL"
+        />
         {onItemClick && (
           <Tooltip title="Close Sidebar" arrow>
             <IconButton

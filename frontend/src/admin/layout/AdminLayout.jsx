@@ -1,8 +1,9 @@
 import React, { useState, useEffect, Suspense } from 'react';
-import { Box, Drawer, Paper, CircularProgress } from '@mui/material';
+import { Box, Drawer, Paper } from '@mui/material';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminHeader } from './AdminHeader';
+import { PageLoader } from '../../components/common/PageLoader/PageLoader';
 import { authStorage } from '../../services/storage/authStorage';
 
 export const AdminLayout = () => {
@@ -120,13 +121,7 @@ export const AdminLayout = () => {
           onMenuToggle={() => setMobileDrawerOpen((prev) => !prev)}
         />
         <Box sx={{ p: { xs: 2, sm: 3, md: 4 }, flexGrow: 1, minWidth: 0, width: '100%', boxSizing: 'border-box' }}>
-          <Suspense
-            fallback={
-              <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', p: 6 }}>
-                <CircularProgress sx={{ color: (theme) => theme.palette.primary.main }} />
-              </Box>
-            }
-          >
+          <Suspense fallback={<PageLoader fullScreen={false} />}>
             <Outlet />
           </Suspense>
         </Box>

@@ -21,6 +21,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import SparklesIcon from '@mui/icons-material/AutoAwesome';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { BrandLogo } from '../../common/BrandLogo/BrandLogo';
+import { authStorage } from '../../../services/storage/authStorage';
 
 export const Header = ({ onSearch }) => {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -98,57 +100,11 @@ export const Header = ({ onSearch }) => {
               sx={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1.25,
                 textDecoration: 'none',
                 mr: { xs: 'auto', md: 4 },
               }}
             >
-              <Box
-                sx={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #1C1A1A 0%, #B86B60 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#D4AF37',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  fontFamily: "'Playfair Display', serif",
-                  boxShadow: '0 2px 8px rgba(184, 107, 96, 0.3)',
-                }}
-              >
-                RM
-              </Box>
-              <Box>
-                <Typography
-                  variant="h5"
-                  component="div"
-                  sx={{
-                    fontFamily: "'Playfair Display', Georgia, serif",
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    color: '#1C1A1A',
-                    lineHeight: 1.1,
-                  }}
-                >
-                  ROOPMOHOL
-                </Typography>
-                <Typography
-                  variant="caption"
-                  sx={{
-                    fontFamily: "'Outfit', sans-serif",
-                    letterSpacing: '0.22em',
-                    color: '#B86B60',
-                    fontSize: '0.625rem',
-                    fontWeight: 600,
-                    display: 'block',
-                  }}
-                >
-                  HAUTE COSMETICS
-                </Typography>
-              </Box>
+              <BrandLogo variant="horizontal" size="sm" />
             </Box>
 
             {/* Desktop Navigation Links */}
@@ -236,11 +192,11 @@ export const Header = ({ onSearch }) => {
               />
             </Box>
 
-            {/* Admin Portal Quick Link */}
+            {/* Admin / Login Quick Link */}
             <Box sx={{ ml: 2 }}>
               <MuiButton
                 component={Link}
-                to="/admin/dashboard"
+                to={authStorage.isAuthenticated() ? '/admin/dashboard' : '/login'}
                 variant="outlined"
                 size="small"
                 startIcon={<AdminPanelSettingsIcon />}
@@ -257,7 +213,7 @@ export const Header = ({ onSearch }) => {
                   },
                 }}
               >
-                Login
+                {authStorage.isAuthenticated() ? 'Dashboard' : 'Login'}
               </MuiButton>
             </Box>
           </Toolbar>
@@ -274,9 +230,7 @@ export const Header = ({ onSearch }) => {
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 2 }}>
-          <Typography variant="h6" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
-            ROOPMOHOL
-          </Typography>
+          <BrandLogo variant="horizontal" size="xs" />
           <IconButton onClick={() => setMobileDrawerOpen(false)} size="small">
             <CloseIcon />
           </IconButton>

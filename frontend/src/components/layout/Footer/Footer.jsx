@@ -5,6 +5,7 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import SpaOutlinedIcon from '@mui/icons-material/SpaOutlined';
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
 import { Link } from 'react-router-dom';
+import { BrandLogo } from '../../common/BrandLogo/BrandLogo';
 
 export const Footer = () => {
   return (
@@ -81,18 +82,9 @@ export const Footer = () => {
         {/* Footer Navigation Columns */}
         <Grid container spacing={4}>
           <Grid item xs={12} md={4}>
-            <Typography
-              variant="h5"
-              sx={{
-                fontFamily: "'Playfair Display', serif",
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-                color: '#FFFFFF',
-                mb: 1.5,
-              }}
-            >
-              ROOPMOHOL
-            </Typography>
+            <Box sx={{ mb: 2 }}>
+              <BrandLogo variant="horizontal" size="sm" dark />
+            </Box>
             <Typography variant="body2" sx={{ color: '#A39C96', lineHeight: 1.7, maxWidth: 360, mb: 2 }}>
               Trendy Imitation Jewellery 💍, all types of Branded Cosmetics 💅, and all types of Gift Items 🎁 are available here.
             </Typography>
@@ -179,7 +171,7 @@ export const Footer = () => {
           }}
         >
           <Typography variant="caption">
-            &copy; {new Date().getFullYear()} ROOPMOHOL Cosmetics Ltd. All rights reserved. Handcrafted luxury for beauty connoisseurs.
+            &copy; {new Date().getFullYear()} ROOPMOHAL Cosmetics &amp; Beauty. All rights reserved. Handcrafted luxury for beauty connoisseurs.
           </Typography>
           <Typography variant="caption">
             Phase 1 Production Release • Spring Boot 3 + React Architecture

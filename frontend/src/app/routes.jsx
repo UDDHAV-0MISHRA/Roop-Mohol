@@ -1,13 +1,9 @@
 import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { Box, CircularProgress } from '@mui/material';
+import { PageLoader } from '../components/common/PageLoader/PageLoader';
 
 // Loading fallback
-const LoadingFallback = () => (
-  <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-    <CircularProgress sx={{ color: '#B86B60' }} />
-  </Box>
-);
+const LoadingFallback = () => <PageLoader />;
 
 // Public Customer Pages (Lazy loaded for optimal performance as per PRD Section 66)
 const HomePage = lazy(() => import('../features/home/pages/HomePage').then(m => ({ default: m.HomePage })));
@@ -51,7 +47,8 @@ export const AppRoutes = () => {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
 
-        {/* Admin Authentication */}
+        {/* Authentication */}
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/admin/login" element={<LoginPage />} />
 
         {/* Admin Dashboard Protected Routes */}
