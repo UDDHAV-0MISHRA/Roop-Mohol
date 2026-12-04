@@ -251,10 +251,10 @@ export const PageLoader = ({
       {/* Loader Copy */}
       <Typography
         sx={{
-          fontFamily: "'Outfit', sans-serif",
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
           color: '#F7F1EC',
           fontSize: { xs: '0.98rem', sm: '1.08rem' },
-          fontWeight: 400,
+          fontWeight: 500,
           letterSpacing: '0.02em',
           textAlign: 'center',
           lineHeight: 1.45,

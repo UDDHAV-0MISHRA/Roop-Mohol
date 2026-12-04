@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { PageContainer } from '../../../components/layout/PageContainer/PageContainer';
 import { ProductGrid } from '../../../components/product/ProductGrid/ProductGrid';
 import { ErrorState } from '../../../components/common/ErrorState/ErrorState';
+import { BackButton } from '../../../components/common/BackButton/BackButton';
 import { brandService } from '../services/brandService';
 import { productService } from '../../products/services/productService';
 
@@ -43,7 +44,10 @@ export const BrandDetailsPage = () => {
   if (error || (!loading && !brand)) {
     return (
       <PageContainer>
-        <Container maxWidth="xl" sx={{ py: 8 }}>
+        <Container maxWidth="xl" sx={{ py: 6 }}>
+          <Box sx={{ mb: 3 }}>
+            <BackButton fallbackTo="/brands" />
+          </Box>
           <ErrorState
             title="Brand Not Found"
             message="The requested brand could not be found."
@@ -56,19 +60,22 @@ export const BrandDetailsPage = () => {
   return (
     <PageContainer>
       <Container maxWidth="xl" sx={{ py: 4 }}>
-        {/* Breadcrumb */}
-        <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-          <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
-            Home
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography component={Link} to="/brands" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
-            Brands
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
-            {brand?.name}
-          </Typography>
+        {/* Back Button & Breadcrumb */}
+        <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
+          <BackButton fallbackTo="/brands" />
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+              Home
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography component={Link} to="/brands" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+              Brands
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
+              {brand?.name}
+            </Typography>
+          </Box>
         </Box>
 
         {/* Brand Header */}
@@ -78,7 +85,7 @@ export const BrandDetailsPage = () => {
             alt={brand?.name}
             sx={{ width: 90, height: 90, mb: 2, border: '2px solid #EAE3DD', backgroundColor: '#FAF7F5' }}
           />
-          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', sm: '2.5rem' }, color: '#1C1A1A', mb: 1 }}>
+          <Typography variant="h2" sx={{ color: '#1C1A1A', mb: 1 }}>
             {brand?.name}
           </Typography>
           {brand?.description && (

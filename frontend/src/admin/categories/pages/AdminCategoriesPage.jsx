@@ -159,7 +159,7 @@ export const AdminCategoriesPage = () => {
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
         <Box>
-          <Typography variant="h4" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Category Management
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -197,10 +197,12 @@ export const AdminCategoriesPage = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           fullWidth
           sx={{
-            fontSize: '0.9rem',
+            fontSize: '0.85rem',
+            height: 36,
             color: (theme) => theme.palette.text.primary,
             '& .MuiInputBase-input': {
-              padding: '11px !important',
+              padding: '0 10px !important',
+              height: 36,
             },
             '& input::placeholder': {
               textAlign: 'left',

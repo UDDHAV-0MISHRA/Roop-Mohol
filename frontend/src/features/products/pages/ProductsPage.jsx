@@ -483,13 +483,13 @@ export const ProductsPage = () => {
       <Container maxWidth="xl" sx={{ py: 4 }}>
         {/* Breadcrumbs & Title */}
         <Box sx={{ mb: 3 }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
+          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
             HAUTE CATALOG
           </Typography>
-          <Typography variant="h2" sx={{ fontSize: { xs: '1.875rem', sm: '2.5rem' }, color: '#1C1A1A' }}>
+          <Typography variant="h2" sx={{ color: '#1C1A1A' }}>
             All Luxury Products
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body1" color="text.secondary">
             Showing {totalElements} exquisite beauty formulations
           </Typography>
         </Box>
@@ -515,9 +515,9 @@ export const ProductsPage = () => {
               display: 'flex',
               alignItems: 'center',
               backgroundColor: '#F9F6F3',
-              borderRadius: '24px',
-              px: 2,
-              py: 0.5,
+              borderRadius: '20px',
+              height: 36,
+              px: 1.75,
               flexGrow: { xs: 1, sm: 0 },
               minWidth: { xs: '100%', sm: 300 },
               border: '1px solid #EBE4DE',
@@ -560,8 +560,9 @@ export const ProductsPage = () => {
                 onChange={(e) => setSortOption(e.target.value)}
                 sx={{
                   borderRadius: '20px',
+                  height: 36,
                   backgroundColor: '#F9F6F3',
-                  fontSize: '0.875rem',
+                  fontSize: '0.825rem',
                 }}
               >
                 <MenuItem value="newest">Newest Arrivals</MenuItem>
@@ -649,7 +650,7 @@ export const ProductsPage = () => {
                 top: 90,
               }}
             >
-              <Typography variant="h6" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, mb: 2 }}>
+              <Typography variant="h5" sx={{ mb: 2 }}>
                 Refine Catalog
               </Typography>
               {renderFilterContent()}

@@ -18,10 +18,12 @@ import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
 import SpaOutlinedIcon from '@mui/icons-material/SpaOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import FaceRetouchingNaturalOutlinedIcon from '@mui/icons-material/FaceRetouchingNaturalOutlined';
-import { Link } from 'react-router-dom';
+import LanguageIcon from '@mui/icons-material/Language';
+import { Link, useNavigate } from 'react-router-dom';
 import { PageContainer } from '../../../components/layout/PageContainer/PageContainer';
 import { Button } from '../../../components/common/Button/Button';
 import { BrandLogo } from '../../../components/common/BrandLogo/BrandLogo';
+import { Hover3DCard } from '../../../components/common/Hover3DCard/Hover3DCard';
 import { ProductGrid } from '../../../components/product/ProductGrid/ProductGrid';
 import { bannerService } from '../../banners/services/bannerService';
 import { categoryService } from '../../categories/services/categoryService';
@@ -56,6 +58,7 @@ const BEAUTY_PILLARS = [
 export const HomePage = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const navigate = useNavigate();
 
   const [banners, setBanners] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -65,6 +68,9 @@ export const HomePage = () => {
   const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeBannerIndex, setActiveBannerIndex] = useState(0);
+  const [hoveredCategoryId, setHoveredCategoryId] = useState(null);
+  const [hoveredCollectionId, setHoveredCollectionId] = useState(null);
+  const [hoveredBrandId, setHoveredBrandId] = useState(null);
 
   useEffect(() => {
     const fetchHomeData = async () => {
@@ -117,13 +123,107 @@ export const HomePage = () => {
     buttonLink: '/products',
   };
 
+  const bannerHoverOverlay = (
+    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <Box sx={{ height: '38%', width: '100%', overflow: 'hidden', borderBottom: '1px solid rgba(232, 171, 163, 0.35)' }}>
+        <Box
+          component="img"
+          src={
+            isMobile && currentBanner.mobileImageUrl
+              ? currentBanner.mobileImageUrl
+              : currentBanner.desktopImageUrl
+          }
+          alt={currentBanner.title}
+          sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      </Box>
+      <Box sx={{ p: 2.25, flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.75 }}>
+            <Chip
+              label={`BANNER ${activeBannerIndex + 1} OF ${Math.max(1, banners.length)}`}
+              size="small"
+              sx={{
+                height: 20,
+                fontSize: '0.64rem',
+                fontWeight: 700,
+                backgroundColor: 'rgba(232, 171, 163, 0.22)',
+                color: '#F3D2CA',
+                border: '1px solid rgba(232, 171, 163, 0.35)',
+              }}
+            />
+            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.65)', fontFamily: 'monospace' }}>
+              {currentBanner.buttonLink || '/products'}
+            </Typography>
+          </Box>
+          <Typography variant="h4" sx={{ color: '#FFFFFF', mb: 0.5 }}>
+            {currentBanner.title}
+          </Typography>
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'rgba(247, 238, 232, 0.86)',
+              lineHeight: 1.45,
+              display: '-webkit-box',
+              WebkitLineClamp: 3,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+            }}
+          >
+            {currentBanner.subtitle}
+          </Typography>
+        </Box>
+
+        <Box sx={{ pt: 1 }}>
+          {banners.length > 1 && (
+            <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mb: 1.25 }}>
+              {banners.map((b, idx) => (
+                <Chip
+                  key={b.id || idx}
+                  label={`#${idx + 1}`}
+                  size="small"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveBannerIndex(idx);
+                  }}
+                  sx={{
+                    height: 22,
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    backgroundColor:
+                      activeBannerIndex === idx ? '#C6897E' : 'rgba(255,255,255,0.12)',
+                    color: '#FFFFFF',
+                  }}
+                />
+              ))}
+            </Box>
+          )}
+          <Button
+            component={Link}
+            to={currentBanner.buttonLink || '/products'}
+            variant="contained"
+            fullWidth
+            endIcon={<ArrowForwardIcon />}
+            sx={{
+              background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
+              color: '#FFFFFF',
+            }}
+          >
+            {currentBanner.buttonText || 'EXPLORE COLLECTION'}
+          </Button>
+        </Box>
+      </Box>
+    </Box>
+  );
+
   return (
     <PageContainer>
       {/* Editorial Hero Banner Section */}
       <Box
         sx={{
           position: 'relative',
-          minHeight: { xs: 500, sm: 560, md: 630 },
+          minHeight: { xs: 480, sm: 540, md: 610 },
           display: 'flex',
           alignItems: 'center',
           backgroundColor: '#1E1A19',
@@ -197,9 +297,7 @@ export const HomePage = () => {
               <Typography
                 variant="h1"
                 sx={{
-                  fontSize: { xs: '2.25rem', sm: '3.1rem', md: '3.85rem' },
                   color: '#FCF7F3',
-                  lineHeight: 1.12,
                   mb: 2.25,
                   textShadow: '0 4px 18px rgba(0,0,0,0.35)',
                 }}
@@ -211,7 +309,6 @@ export const HomePage = () => {
                 variant="body1"
                 sx={{
                   color: '#E2D8D2',
-                  fontSize: { xs: '0.98rem', md: '1.15rem' },
                   lineHeight: 1.65,
                   mb: 4,
                   maxWidth: 540,
@@ -232,8 +329,6 @@ export const HomePage = () => {
                     background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
                     color: '#FFFFFF',
                     px: 4,
-                    py: 1.5,
-                    fontSize: '0.95rem',
                     boxShadow: '0 10px 26px rgba(184, 107, 96, 0.35)',
                     '&:hover': {
                       background: 'linear-gradient(135deg, #B8766A 0%, #9E5A4E 100%)',
@@ -260,7 +355,6 @@ export const HomePage = () => {
                     backgroundColor: 'rgba(255,255,255,0.06)',
                     backdropFilter: 'blur(8px)',
                     px: 3.25,
-                    py: 1.5,
                     '&:hover': {
                       borderColor: '#25D366',
                       backgroundColor: 'rgba(37, 211, 102, 0.14)',
@@ -272,61 +366,65 @@ export const HomePage = () => {
               </Box>
             </Grid>
 
-            {/* Right Editorial Brand Crest Card */}
+            {/* Right 3D Interactive Banner Showcase Card */}
             <Grid item xs={12} md={5} sx={{ display: { xs: 'none', md: 'flex' }, justifyContent: 'flex-end' }}>
-              <Paper
-                elevation={0}
-                sx={{
-                  width: '100%',
-                  maxWidth: 360,
-                  p: 4,
-                  borderRadius: '28px',
-                  textAlign: 'center',
-                  background:
-                    'linear-gradient(155deg, rgba(251, 246, 241, 0.12) 0%, rgba(251, 246, 241, 0.04) 100%)',
-                  backdropFilter: 'blur(18px)',
-                  WebkitBackdropFilter: 'blur(18px)',
-                  border: '1px solid rgba(242, 200, 190, 0.25)',
-                  boxShadow: '0 24px 50px rgba(0, 0, 0, 0.35)',
-                }}
+              <Hover3DCard
+                borderRadius="28px"
+                hoverOverlay={bannerHoverOverlay}
+                sx={{ width: '100%', maxWidth: 370 }}
               >
-                <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>
-                  <BrandLogo variant="stacked" size="lg" dark markHeight={88} />
-                </Box>
-                <Typography
-                  variant="body2"
+                <Paper
+                  elevation={0}
                   sx={{
-                    color: 'rgba(247, 238, 232, 0.82)',
-                    fontSize: '0.86rem',
-                    lineHeight: 1.6,
-                    mb: 2.5,
+                    width: '100%',
+                    p: 4,
+                    borderRadius: '28px',
+                    textAlign: 'center',
+                    background:
+                      'linear-gradient(155deg, rgba(251, 246, 241, 0.14) 0%, rgba(251, 246, 241, 0.05) 100%)',
+                    backdropFilter: 'blur(18px)',
+                    WebkitBackdropFilter: 'blur(18px)',
+                    border: '1px solid rgba(242, 200, 190, 0.28)',
+                    boxShadow: 'none',
                   }}
                 >
-                  Curated skincare, high-pigment lip couture, and artisanal fragrances crafted to illuminate your natural beauty.
-                </Typography>
-                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1, flexWrap: 'wrap' }}>
-                  {['Skincare', 'Lip Couture', 'Serums', 'Fragrance'].map((tag) => (
-                    <Chip
-                      key={tag}
-                      component={Link}
-                      to={`/products?search=${encodeURIComponent(tag)}`}
-                      clickable
-                      label={tag}
-                      size="small"
-                      sx={{
-                        backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                        color: '#F7EDE6',
-                        border: '1px solid rgba(255, 255, 255, 0.18)',
-                        fontSize: '0.75rem',
-                        '&:hover': {
-                          backgroundColor: 'rgba(198, 137, 126, 0.35)',
-                          borderColor: '#E8ABA3',
-                        },
-                      }}
-                    />
-                  ))}
-                </Box>
-              </Paper>
+                  <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>
+                    <BrandLogo variant="stacked" size="lg" dark markHeight={86} />
+                  </Box>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'rgba(247, 238, 232, 0.86)',
+                      lineHeight: 1.6,
+                      mb: 2.5,
+                    }}
+                  >
+                    Hover to preview active banner details, or browse our curated skincare, lip couture, and artisanal fragrances.
+                  </Typography>
+                  <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1, flexWrap: 'wrap' }}>
+                    {['Skincare', 'Lip Couture', 'Serums', 'Fragrance'].map((tag) => (
+                      <Chip
+                        key={tag}
+                        component={Link}
+                        to={`/products?search=${encodeURIComponent(tag)}`}
+                        clickable
+                        label={tag}
+                        size="small"
+                        sx={{
+                          backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                          color: '#F7EDE6',
+                          border: '1px solid rgba(255, 255, 255, 0.18)',
+                          fontSize: '0.75rem',
+                          '&:hover': {
+                            backgroundColor: 'rgba(198, 137, 126, 0.35)',
+                            borderColor: '#E8ABA3',
+                          },
+                        }}
+                      />
+                    ))}
+                  </Box>
+                </Paper>
+              </Hover3DCard>
             </Grid>
           </Grid>
         </Container>
@@ -409,101 +507,126 @@ export const HomePage = () => {
         </Paper>
       </Container>
 
-      {/* Quick Category Icons Section */}
-      <Container maxWidth="xl" sx={{ mt: { xs: 2, md: 4 }, mb: 7 }}>
-        <Box sx={{ textAlign: 'center', mb: 3.5 }}>
-          <Typography
-            variant="overline"
-            sx={{
-              letterSpacing: '0.18em',
-              color: '#B86B60',
-              fontWeight: 700,
-              display: 'block',
-            }}
-          >
+      {/* Quick Category 3D Showcase Section */}
+      <Container maxWidth="xl" sx={{ mt: { xs: 2, md: 4 }, mb: 8 }}>
+        <Box sx={{ textAlign: 'center', mb: 4 }}>
+          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
             CURATED BEAUTY
           </Typography>
-          <Typography variant="h4" sx={{ fontSize: { xs: '1.5rem', md: '2rem' }, color: '#24201F' }}>
+          <Typography variant="h3" sx={{ color: '#24201F' }}>
             Explore by Category
           </Typography>
         </Box>
 
-        <Box
-          sx={{
-            display: 'flex',
-            gap: { xs: 2, sm: 3, md: 4.5 },
-            overflowX: 'auto',
-            py: 1,
-            px: 1,
-            justifyContent: { xs: 'flex-start', sm: 'center' },
-            '&::-webkit-scrollbar': { height: 4 },
-          }}
-        >
-          {categories.slice(0, 6).map((cat) => (
-            <Box
-              key={cat.id}
-              component={Link}
-              to={`/categories/${cat.slug}`}
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                minWidth: { xs: 84, sm: 108 },
-                textDecoration: 'none',
-                transition: 'transform 0.25s ease',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  '& .cat-avatar': {
-                    borderColor: '#B86B60',
-                    boxShadow: '0 10px 24px rgba(184, 107, 96, 0.26)',
-                  },
-                  '& .cat-name': {
-                    color: '#B86B60',
-                  },
-                },
-              }}
-            >
-              <Avatar
-                className="cat-avatar"
-                src={cat.imageUrl}
-                alt={cat.name}
-                sx={{
-                  width: { xs: 72, sm: 88 },
-                  height: { xs: 72, sm: 88 },
-                  border: '2px solid #E8DCD4',
-                  mb: 1.25,
-                  transition: 'all 0.25s ease',
-                  backgroundColor: '#FBF6F1',
-                }}
-              />
-              <Typography
-                className="cat-name"
-                variant="body2"
-                sx={{
-                  fontWeight: 600,
-                  fontSize: { xs: '0.8rem', sm: '0.9rem' },
-                  color: '#24201F',
-                  textAlign: 'center',
-                  transition: 'color 0.2s',
-                }}
-              >
-                {cat.name}
-              </Typography>
-            </Box>
-          ))}
-        </Box>
+        <Grid container spacing={2.5}>
+          {categories.slice(0, 6).map((cat) => {
+            const catHover = (
+              <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                <Box sx={{ height: '38%', minHeight: 54, width: '100%', overflow: 'hidden', borderBottom: '1px solid rgba(232, 171, 163, 0.35)' }}>
+                  <Box
+                    component="img"
+                    src={cat.imageUrl || 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80'}
+                    alt={cat.name}
+                    sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </Box>
+                <Box sx={{ p: 1.25, flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <Box>
+                    <Typography variant="subtitle2" sx={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: '1rem', color: '#FFFFFF', lineHeight: 1.15, mb: 0.35 }}>
+                      {cat.name}
+                    </Typography>
+                    {cat.description && (
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: 'rgba(247, 238, 232, 0.84)',
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                          lineHeight: 1.3,
+                          fontSize: '0.68rem',
+                        }}
+                      >
+                        {cat.description}
+                      </Typography>
+                    )}
+                  </Box>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pt: 0.5 }}>
+                    <Typography variant="caption" sx={{ color: '#E8ABA3', fontWeight: 700, fontSize: '0.66rem' }}>
+                      {cat.productCount !== undefined ? `${cat.productCount} Items` : 'Curated'}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: '#FFFFFF', fontWeight: 700, fontSize: '0.68rem' }}>
+                      Explore &rarr;
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+            );
+
+            return (
+              <Grid item xs={6} sm={4} md={2} key={cat.id}>
+                <Hover3DCard
+                  borderRadius="18px"
+                  isBlurred={hoveredCategoryId !== null && hoveredCategoryId !== cat.id}
+                  onHoverChange={(state) => setHoveredCategoryId(state ? cat.id : null)}
+                  onClick={() => navigate(`/categories/${cat.slug}`)}
+                  hoverOverlay={catHover}
+                >
+                  <Card
+                    sx={{
+                      textAlign: 'center',
+                      p: 2.25,
+                      height: '100%',
+                      borderRadius: '18px',
+                      border: '1px solid #EAE0D8',
+                      backgroundColor: '#FFFFFF',
+                      boxShadow: 'none',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Avatar
+                      src={cat.imageUrl}
+                      alt={cat.name}
+                      sx={{
+                        width: { xs: 68, sm: 80 },
+                        height: { xs: 68, sm: 80 },
+                        border: '2px solid #E8DCD4',
+                        mb: 1.25,
+                        backgroundColor: '#FBF6F1',
+                      }}
+                    />
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontWeight: 600,
+                        color: '#24201F',
+                        textAlign: 'center',
+                      }}
+                    >
+                      {cat.name}
+                    </Typography>
+                  </Card>
+                </Hover3DCard>
+              </Grid>
+            );
+          })}
+        </Grid>
       </Container>
 
-      {/* Featured Collections Showcase */}
+      {/* Featured Collections 3D Showcase */}
       {collections.length > 0 && (
         <Box sx={{ backgroundColor: '#F5ECE6', py: 8, mb: 8, borderTop: '1px solid #EAE0D8', borderBottom: '1px solid #EAE0D8' }}>
           <Container maxWidth="xl">
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
               <Box>
-                <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
+                <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
                   EDITORIAL CURATIONS
                 </Typography>
-                <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', sm: '2.5rem' }, color: '#24201F' }}>
+                <Typography variant="h3" sx={{ color: '#24201F' }}>
                   Signature Collections
                 </Typography>
               </Box>
@@ -519,74 +642,142 @@ export const HomePage = () => {
             </Box>
 
             <Grid container spacing={3}>
-              {collections.slice(0, 3).map((col) => (
-                <Grid item xs={12} md={4} key={col.id}>
-                  <Card
-                    component={Link}
-                    to={`/collections/${col.slug}`}
-                    sx={{
-                      position: 'relative',
-                      height: 330,
-                      borderRadius: '20px',
-                      overflow: 'hidden',
-                      textDecoration: 'none',
-                      display: 'block',
-                      border: '1px solid rgba(213, 155, 142, 0.25)',
-                      '&:hover img': {
-                        transform: 'scale(1.06)',
-                      },
-                    }}
-                  >
-                    <Box
-                      component="img"
-                      src={
-                        col.bannerImageUrl ||
-                        'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'
-                      }
-                      alt={col.name}
-                      sx={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        transition: 'transform 0.5s ease',
-                      }}
-                    />
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        inset: 0,
-                        background:
-                          'linear-gradient(to top, rgba(28,24,23,0.88) 0%, rgba(28,24,23,0.24) 60%, transparent 100%)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'flex-end',
-                        p: 3,
-                        color: '#FFFFFF',
-                      }}
+              {collections.slice(0, 3).map((col) => {
+                const colImg =
+                  col.bannerImageUrl ||
+                  'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80';
+
+                const colHover = (
+                  <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <Box sx={{ height: '42%', width: '100%', overflow: 'hidden', borderBottom: '1px solid rgba(232, 171, 163, 0.35)' }}>
+                      <Box component="img" src={colImg} alt={col.name} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </Box>
+                    <Box sx={{ p: 2, flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                      <Box>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
+                          <Chip
+                            label="SIGNATURE EDIT"
+                            size="small"
+                            sx={{
+                              height: 20,
+                              fontSize: '0.64rem',
+                              fontWeight: 700,
+                              backgroundColor: 'rgba(232, 171, 163, 0.22)',
+                              color: '#F3D2CA',
+                            }}
+                          />
+                          <Typography variant="caption" sx={{ color: '#E8ABA3', fontWeight: 700 }}>
+                            {col.productCount ?? 0} Curated Items
+                          </Typography>
+                        </Box>
+                        <Typography variant="h4" sx={{ color: '#FFFFFF', mb: 0.5 }}>
+                          {col.name}
+                        </Typography>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: 'rgba(247, 238, 232, 0.88)',
+                            lineHeight: 1.45,
+                            display: '-webkit-box',
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: 'vertical',
+                            overflow: 'hidden',
+                          }}
+                        >
+                          {col.description || 'Handcrafted cosmetic curation tailored for signature radiance.'}
+                        </Typography>
+                      </Box>
+
+                      <Box sx={{ pt: 1 }}>
+                        <Button
+                          component={Link}
+                          to={`/collections/${col.slug}`}
+                          variant="contained"
+                          fullWidth
+                          endIcon={<ArrowForwardIcon />}
+                          sx={{
+                            background: 'linear-gradient(135deg, #C6897E 0%, #B46E62 100%)',
+                            color: '#FFFFFF',
+                          }}
+                        >
+                          Discover Edit
+                        </Button>
+                      </Box>
+                    </Box>
+                  </Box>
+                );
+
+                return (
+                  <Grid item xs={12} md={4} key={col.id}>
+                    <Hover3DCard
+                      borderRadius="20px"
+                      isBlurred={hoveredCollectionId !== null && hoveredCollectionId !== col.id}
+                      onHoverChange={(state) => setHoveredCollectionId(state ? col.id : null)}
+                      onClick={() => navigate(`/collections/${col.slug}`)}
+                      hoverOverlay={colHover}
+                      sx={{ height: 330 }}
                     >
-                      <Typography variant="h5" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, mb: 0.5 }}>
-                        {col.name}
-                      </Typography>
-                      <Typography
-                        variant="body2"
+                      <Card
                         sx={{
-                          color: '#E8ABA3',
-                          mb: 1,
-                          display: '-webkit-box',
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: 'vertical',
+                          position: 'relative',
+                          height: '100%',
+                          borderRadius: '20px',
                           overflow: 'hidden',
+                          border: '1px solid rgba(213, 155, 142, 0.25)',
+                          boxShadow: 'none',
                         }}
                       >
-                        {col.description}
-                      </Typography>
-                      <Typography variant="caption" sx={{ fontWeight: 600, letterSpacing: '0.08em', color: '#F3D2CA' }}>
-                        DISCOVER EDIT &rarr;
-                      </Typography>
-                    </Box>
-                  </Card>
-                </Grid>
-              ))}
+                        <Box
+                          component="img"
+                          src={
+                            col.bannerImageUrl ||
+                            'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'
+                          }
+                          alt={col.name}
+                          sx={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                          }}
+                        />
+                        <Box
+                          sx={{
+                            position: 'absolute',
+                            inset: 0,
+                            background:
+                              'linear-gradient(to top, rgba(28,24,23,0.88) 0%, rgba(28,24,23,0.24) 60%, transparent 100%)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'flex-end',
+                            p: 3,
+                            color: '#FFFFFF',
+                          }}
+                        >
+                          <Typography variant="h5" sx={{ color: '#FFFFFF', mb: 0.5 }}>
+                            {col.name}
+                          </Typography>
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              color: '#E8ABA3',
+                              mb: 1,
+                              display: '-webkit-box',
+                              WebkitLineClamp: 2,
+                              WebkitBoxOrient: 'vertical',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            {col.description}
+                          </Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 600, letterSpacing: '0.08em', color: '#F3D2CA' }}>
+                            DISCOVER EDIT &rarr;
+                          </Typography>
+                        </Box>
+                      </Card>
+                    </Hover3DCard>
+                  </Grid>
+                );
+              })}
             </Grid>
           </Container>
         </Box>
@@ -594,12 +785,12 @@ export const HomePage = () => {
 
       {/* Trending Now Section */}
       <Container maxWidth="xl" sx={{ mb: 8 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
           <Box>
-            <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
+            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
               MOST COVETED
             </Typography>
-            <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', sm: '2.5rem' }, color: '#24201F' }}>
+            <Typography variant="h3" sx={{ color: '#24201F' }}>
               Trending Formulations
             </Typography>
           </Box>
@@ -619,12 +810,12 @@ export const HomePage = () => {
 
       {/* Best Sellers Section */}
       <Container maxWidth="xl" sx={{ mb: 8 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 4, flexWrap: 'wrap', gap: 2 }}>
           <Box>
-            <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
+            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
               TIMELESS CLASSICS
             </Typography>
-            <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', sm: '2.5rem' }, color: '#24201F' }}>
+            <Typography variant="h3" sx={{ color: '#24201F' }}>
               Iconic Best Sellers
             </Typography>
           </Box>
@@ -642,51 +833,103 @@ export const HomePage = () => {
         <ProductGrid products={bestSellers.slice(0, 4)} loading={loading} />
       </Container>
 
-      {/* Brands Showcase Grid */}
+      {/* Brands 3D Showcase Grid */}
       {brands.length > 0 && (
         <Container maxWidth="xl" sx={{ mb: 8 }}>
           <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
+            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
               PRESTIGE HOUSES
             </Typography>
-            <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', sm: '2.5rem' }, color: '#24201F' }}>
+            <Typography variant="h3" sx={{ color: '#24201F' }}>
               Official Brand Partners
             </Typography>
           </Box>
 
-          <Grid container spacing={2}>
-            {brands.map((brand) => (
-              <Grid item xs={6} sm={4} md={2} key={brand.id}>
-                <Card
-                  component={Link}
-                  to={`/brands/${brand.slug}`}
-                  sx={{
-                    textAlign: 'center',
-                    p: 2.25,
-                    borderRadius: '18px',
-                    border: '1px solid #EAE0D8',
-                    backgroundColor: '#FFFFFF',
-                    textDecoration: 'none',
-                    display: 'block',
-                    transition: 'all 0.25s ease',
-                    '&:hover': {
-                      transform: 'translateY(-3px)',
-                      borderColor: '#B86B60',
-                      boxShadow: '0 8px 22px rgba(184, 107, 96, 0.14)',
-                    },
-                  }}
-                >
-                  <Avatar
-                    src={brand.logoUrl}
-                    alt={brand.name}
-                    sx={{ width: 60, height: 60, mx: 'auto', mb: 1, backgroundColor: '#FBF6F1' }}
-                  />
-                  <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#24201F' }}>
-                    {brand.name}
-                  </Typography>
-                </Card>
-              </Grid>
-            ))}
+          <Grid container spacing={2.5}>
+            {brands.map((brand) => {
+              const brandHover = (
+                <Box sx={{ p: 1.35, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%' }}>
+                  <Box>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.65 }}>
+                      <Avatar
+                        src={brand.logoUrl}
+                        alt={brand.name}
+                        sx={{ width: 34, height: 34, backgroundColor: '#FAF7F5', border: '1px solid rgba(232,171,163,0.5)' }}
+                      />
+                      <Typography variant="subtitle2" sx={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700, fontSize: '1rem', color: '#FFFFFF', lineHeight: 1.15 }}>
+                        {brand.name}
+                      </Typography>
+                    </Box>
+                    {brand.description && (
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: 'rgba(247, 238, 232, 0.85)',
+                          display: '-webkit-box',
+                          WebkitLineClamp: 3,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                          lineHeight: 1.35,
+                          fontSize: '0.68rem',
+                        }}
+                      >
+                        {brand.description}
+                      </Typography>
+                    )}
+                  </Box>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pt: 0.75 }}>
+                    {brand.website ? (
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4, color: '#E8ABA3' }}>
+                        <LanguageIcon sx={{ fontSize: 12 }} />
+                        <Typography variant="caption" sx={{ fontWeight: 600, fontSize: '0.66rem' }}>Official</Typography>
+                      </Box>
+                    ) : (
+                      <span />
+                    )}
+                    <Typography variant="caption" sx={{ color: '#FFFFFF', fontWeight: 700, fontSize: '0.68rem' }}>
+                      Catalog &rarr;
+                    </Typography>
+                  </Box>
+                </Box>
+              );
+
+              return (
+                <Grid item xs={6} sm={4} md={2} key={brand.id}>
+                  <Hover3DCard
+                    borderRadius="18px"
+                    isBlurred={hoveredBrandId !== null && hoveredBrandId !== brand.id}
+                    onHoverChange={(state) => setHoveredBrandId(state ? brand.id : null)}
+                    onClick={() => navigate(`/brands/${brand.slug}`)}
+                    hoverOverlay={brandHover}
+                  >
+                    <Card
+                      sx={{
+                        textAlign: 'center',
+                        p: 2.25,
+                        height: '100%',
+                        borderRadius: '18px',
+                        border: '1px solid #EAE0D8',
+                        backgroundColor: '#FFFFFF',
+                        boxShadow: 'none',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Avatar
+                        src={brand.logoUrl}
+                        alt={brand.name}
+                        sx={{ width: 64, height: 64, mx: 'auto', mb: 1.25, backgroundColor: '#FBF6F1' }}
+                      />
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#24201F' }}>
+                        {brand.name}
+                      </Typography>
+                    </Card>
+                  </Hover3DCard>
+                </Grid>
+              );
+            })}
           </Grid>
         </Container>
       )}
@@ -732,7 +975,7 @@ export const HomePage = () => {
                   mb: 1.5,
                 }}
               />
-              <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', md: '2.45rem' }, mb: 1.5 }}>
+              <Typography variant="h3" sx={{ mb: 1.5, color: '#FFFFFF' }}>
                 Order Directly on WhatsApp with Our Beauty Advisors
               </Typography>
               <Typography variant="body1" sx={{ color: '#D7CCC6', maxWidth: 620, mb: 3 }}>
@@ -753,7 +996,6 @@ export const HomePage = () => {
                   backgroundColor: '#25D366',
                   color: '#FFFFFF',
                   px: 4,
-                  py: 1.5,
                   fontWeight: 700,
                   '&:hover': { backgroundColor: '#1EBE5D' },
                 }}

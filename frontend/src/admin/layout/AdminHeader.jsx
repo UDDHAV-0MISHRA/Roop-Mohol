@@ -92,9 +92,9 @@ export const AdminHeader = ({ onMenuToggle, title }) => {
             component="h1"
             noWrap
             sx={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
               fontWeight: 700,
-              fontSize: { xs: '1rem', sm: '1.25rem', md: '1.35rem' },
+              fontSize: { xs: '0.95rem', sm: '1.1rem', md: '1.2rem' },
               color: (theme) => theme.palette.text.primary,
               overflow: 'hidden',
               textOverflow: 'ellipsis',

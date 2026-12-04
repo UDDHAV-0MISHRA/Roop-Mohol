@@ -78,11 +78,11 @@ export const BrandLogo = ({
         <Typography
           component="div"
           sx={{
-            fontFamily: "'Playfair Display', Georgia, serif",
-            fontWeight: 600,
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontWeight: 700,
             fontSize: preset.title,
             letterSpacing: '0.07em',
-            lineHeight: 1.08,
+            lineHeight: 1.05,
             color: dark ? '#FAF5F0' : '#2D2B2B',
             whiteSpace: 'nowrap',
           }}
@@ -93,12 +93,12 @@ export const BrandLogo = ({
           <Typography
             component="div"
             sx={{
-              fontFamily: "'Outfit', sans-serif",
-              fontWeight: 500,
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontWeight: 600,
               fontSize: preset.sub,
-              letterSpacing: '0.26em',
+              letterSpacing: '0.24em',
               lineHeight: 1.3,
-              mt: 0.35,
+              mt: 0.3,
               color: dark ? '#D9A79C' : '#7D7470',
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',

@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { PageContainer } from '../../../components/layout/PageContainer/PageContainer';
 import { ProductGrid } from '../../../components/product/ProductGrid/ProductGrid';
 import { ErrorState } from '../../../components/common/ErrorState/ErrorState';
+import { BackButton } from '../../../components/common/BackButton/BackButton';
 import { collectionService } from '../services/collectionService';
 
 export const CollectionDetailsPage = () => {
@@ -35,7 +36,10 @@ export const CollectionDetailsPage = () => {
   if (error || (!loading && !collection)) {
     return (
       <PageContainer>
-        <Container maxWidth="xl" sx={{ py: 8 }}>
+        <Container maxWidth="xl" sx={{ py: 6 }}>
+          <Box sx={{ mb: 3 }}>
+            <BackButton fallbackTo="/collections" />
+          </Box>
           <ErrorState
             title="Collection Not Found"
             message="The requested beauty edit could not be found."
@@ -74,10 +78,10 @@ export const CollectionDetailsPage = () => {
             }}
           />
           <Container maxWidth="xl" sx={{ position: 'relative', zIndex: 2 }}>
-            <Typography variant="overline" sx={{ color: '#D4AF37', fontWeight: 700, letterSpacing: '0.15em' }}>
+            <Typography variant="overline" sx={{ color: '#E8ABA3', display: 'block' }}>
               SIGNATURE EDIT
             </Typography>
-            <Typography variant="h2" sx={{ color: '#FFFFFF', fontSize: { xs: '2rem', md: '3rem' }, mb: 1 }}>
+            <Typography variant="h2" sx={{ color: '#FFFFFF', mb: 1 }}>
               {collection.name}
             </Typography>
             <Typography variant="body1" sx={{ color: '#E0D7D0', maxWidth: 640 }}>
@@ -87,20 +91,23 @@ export const CollectionDetailsPage = () => {
         </Box>
       )}
 
-      <Container maxWidth="xl" sx={{ py: 5 }}>
-        {/* Breadcrumb */}
-        <Box sx={{ display: 'flex', gap: 1, mb: 3, alignItems: 'center' }}>
-          <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
-            Home
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography component={Link} to="/collections" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
-            Collections
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
-            {collection?.name}
-          </Typography>
+      <Container maxWidth="xl" sx={{ py: 4 }}>
+        {/* Back Button & Breadcrumb */}
+        <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
+          <BackButton fallbackTo="/collections" />
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+              Home
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography component={Link} to="/collections" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+              Collections
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
+              {collection?.name}
+            </Typography>
+          </Box>
         </Box>
 
         {/* Collection Products */}

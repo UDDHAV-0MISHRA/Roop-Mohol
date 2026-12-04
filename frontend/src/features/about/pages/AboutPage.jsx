@@ -10,11 +10,11 @@ export const AboutPage = () => {
     <PageContainer>
       <Container maxWidth="lg" sx={{ py: 6 }}>
         <Box sx={{ textAlign: 'center', mb: 6 }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
-            ABOUT ROOPMOHOL
+          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
+            ABOUT ROOPMOHAL
           </Typography>
-          <Typography variant="h1" sx={{ fontSize: { xs: '2.25rem', md: '3.25rem' }, color: '#1C1A1A', mb: 2 }}>
-            Welcome to ROOPMOHOL
+          <Typography variant="h2" sx={{ color: '#1C1A1A', mb: 2 }}>
+            Welcome to ROOPMOHAL
           </Typography>
           <Typography variant="h5" sx={{ maxWidth: 760, mx: 'auto', lineHeight: 1.6, color: '#B86B60', fontWeight: 600, mb: 2 }}>
             Trendy Imitation Jewellery 💍, all types of Branded Cosmetics 💅, and all types of Gift Items 🎁 are available here.
@@ -36,7 +36,7 @@ export const AboutPage = () => {
         >
           <Grid container spacing={3} alignItems="center">
             <Grid item xs={12} md={7}>
-              <Typography variant="h5" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, mb: 1.5, color: '#1C1A1A' }}>
+              <Typography variant="h4" sx={{ mb: 1.5, color: '#1C1A1A' }}>
                 Our Portfolio
               </Typography>
               <Typography variant="body1" sx={{ color: '#59524D', lineHeight: 1.8, mb: 2, fontSize: '1.05rem' }}>

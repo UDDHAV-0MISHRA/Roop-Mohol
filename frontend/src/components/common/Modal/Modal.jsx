@@ -57,9 +57,9 @@ export const Modal = ({
             variant="h6"
             component="div"
             sx={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
               fontWeight: 700,
-              fontSize: { xs: '1.15rem', sm: '1.3rem' },
+              fontSize: { xs: '1.25rem', sm: '1.45rem' },
               lineHeight: 1.2,
             }}
           >

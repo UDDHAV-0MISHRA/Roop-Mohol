@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { PageContainer } from '../../../components/layout/PageContainer/PageContainer';
 import { ProductGrid } from '../../../components/product/ProductGrid/ProductGrid';
 import { ErrorState } from '../../../components/common/ErrorState/ErrorState';
+import { BackButton } from '../../../components/common/BackButton/BackButton';
 import { categoryService } from '../services/categoryService';
 import { productService } from '../../products/services/productService';
 
@@ -43,7 +44,10 @@ export const CategoryDetailsPage = () => {
   if (error || (!loading && !category)) {
     return (
       <PageContainer>
-        <Container maxWidth="xl" sx={{ py: 8 }}>
+        <Container maxWidth="xl" sx={{ py: 6 }}>
+          <Box sx={{ mb: 3 }}>
+            <BackButton fallbackTo="/categories" />
+          </Box>
           <ErrorState
             title="Category Not Found"
             message="The requested cosmetics category could not be located."
@@ -56,27 +60,30 @@ export const CategoryDetailsPage = () => {
   return (
     <PageContainer>
       <Container maxWidth="xl" sx={{ py: 4 }}>
-        {/* Breadcrumb */}
-        <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'center' }}>
-          <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
-            Home
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography component={Link} to="/categories" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
-            Categories
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
-          <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
-            {category?.name || 'Category'}
-          </Typography>
+        {/* Back Button & Breadcrumb */}
+        <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
+          <BackButton fallbackTo="/categories" />
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+              Home
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography component={Link} to="/categories" variant="caption" sx={{ color: '#8A807A', textDecoration: 'none' }}>
+              Categories
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#8A807A' }}>/</Typography>
+            <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
+              {category?.name || 'Category'}
+            </Typography>
+          </Box>
         </Box>
 
         {/* Category Header */}
         <Box sx={{ mb: 4, textAlign: 'center' }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.12em' }}>
+          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
             CATEGORY SPOTLIGHT
           </Typography>
-          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', sm: '2.75rem' }, color: '#1C1A1A', mb: 1 }}>
+          <Typography variant="h2" sx={{ color: '#1C1A1A', mb: 1 }}>
             {category?.name}
           </Typography>
           {category?.description && (

@@ -22,8 +22,8 @@ export const ErrorState = ({
     >
       <ErrorOutlineIcon sx={{ fontSize: 48, color: '#D32F2F', mb: 2 }} />
       <Typography
-        variant="h6"
-        sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, mb: 1 }}
+        variant="h5"
+        sx={{ fontWeight: 700, mb: 1 }}
       >
         {title}
       </Typography>

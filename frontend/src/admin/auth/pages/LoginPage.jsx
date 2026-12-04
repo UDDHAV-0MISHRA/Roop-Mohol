@@ -66,16 +66,18 @@ const FacebookIcon = () => (
 
 const pillInputSx = {
   '& .MuiOutlinedInput-root': {
-    borderRadius: '999px',
+    borderRadius: '20px',
+    height: 36,
+    minHeight: 36,
     backgroundColor: 'rgba(255, 255, 255, 0.86)',
     backdropFilter: 'blur(6px)',
-    fontFamily: "'Outfit', sans-serif",
-    fontSize: '0.92rem',
+    fontFamily: "'Plus Jakarta Sans', sans-serif",
+    fontSize: '0.84rem',
     color: '#2B2625',
     transition: 'all 0.2s ease',
     '& fieldset': {
       borderColor: '#DFD7D2',
-      borderRadius: '999px',
+      borderRadius: '20px',
     },
     '&:hover fieldset': {
       borderColor: '#C58A7E',
@@ -90,9 +92,10 @@ const pillInputSx = {
     },
   },
   '& .MuiOutlinedInput-input': {
-    py: '13px',
+    py: 0,
+    height: '100%',
     pr: 1.5,
-    fontSize: '0.92rem',
+    fontSize: '0.84rem',
     color: '#2B2625',
     '&::placeholder': {
       color: '#8D837D',
@@ -318,7 +321,7 @@ export const LoginPage = () => {
           <Typography
             component="h1"
             sx={{
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
               fontWeight: 700,
               fontSize: { xs: '1.45rem', sm: '1.6rem' },
               color: '#252120',
@@ -423,13 +426,14 @@ export const LoginPage = () => {
               disabled={submitting}
               sx={{
                 mt: 0.75,
-                height: 48,
-                borderRadius: '999px',
+                height: 36,
+                minHeight: 36,
+                borderRadius: '20px',
                 background: 'linear-gradient(135deg, #C2867B 0%, #B46F63 100%)',
                 color: '#FFFFFF',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontWeight: 600,
-                fontSize: '0.98rem',
+                fontSize: '0.88rem',
                 letterSpacing: '0.02em',
                 textTransform: 'none',
                 boxShadow: '0 8px 20px rgba(180, 111, 99, 0.3)',
@@ -460,7 +464,7 @@ export const LoginPage = () => {
                 border: 'none',
                 p: 0,
                 cursor: 'pointer',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontSize: '0.82rem',
                 fontWeight: 500,
                 color: '#2B2625',
@@ -493,7 +497,7 @@ export const LoginPage = () => {
                 border: 'none',
                 p: 0,
                 cursor: 'pointer',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontSize: '0.86rem',
                 fontWeight: 600,
                 color: '#B86B60',
@@ -529,14 +533,15 @@ export const LoginPage = () => {
               variant="outlined"
               startIcon={<GoogleIcon />}
               sx={{
-                height: 44,
-                borderRadius: '999px',
+                height: 36,
+                minHeight: 36,
+                borderRadius: '20px',
                 backgroundColor: 'rgba(255, 255, 255, 0.92)',
                 borderColor: '#DED6D0',
                 color: '#252120',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontWeight: 600,
-                fontSize: '0.88rem',
+                fontSize: '0.82rem',
                 textTransform: 'none',
                 boxShadow: '0 2px 8px rgba(40, 28, 24, 0.05)',
                 '&:hover': {
@@ -555,14 +560,15 @@ export const LoginPage = () => {
               variant="outlined"
               startIcon={<FacebookIcon />}
               sx={{
-                height: 44,
-                borderRadius: '999px',
+                height: 36,
+                minHeight: 36,
+                borderRadius: '20px',
                 backgroundColor: 'rgba(255, 255, 255, 0.92)',
                 borderColor: '#DED6D0',
                 color: '#252120',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontWeight: 600,
-                fontSize: '0.88rem',
+                fontSize: '0.82rem',
                 textTransform: 'none',
                 boxShadow: '0 2px 8px rgba(40, 28, 24, 0.05)',
                 '&:hover': {

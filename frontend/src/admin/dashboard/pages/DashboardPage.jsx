@@ -100,7 +100,7 @@ export const DashboardPage = () => {
       {/* Welcome Header */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
         <Box>
-          <Typography variant="h4" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Executive Overview
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -186,7 +186,7 @@ export const DashboardPage = () => {
       {/* Recent Enquiries Feed */}
       <Paper sx={{ p: 3, borderRadius: 3, border: (theme) => `1px solid ${theme.palette.divider}`, backgroundColor: (theme) => theme.palette.background.paper }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Typography variant="h6" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          <Typography variant="h5" sx={{ fontWeight: 700 }}>
             Recent Customer Inquiries
           </Typography>
           <Button component={Link} to="/admin/enquiries" variant="text" sx={{ color: 'primary.main', fontWeight: 600 }} tooltip="View All Customer Enquiries">

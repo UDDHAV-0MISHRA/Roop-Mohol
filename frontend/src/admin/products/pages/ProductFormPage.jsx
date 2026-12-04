@@ -19,6 +19,8 @@ import {
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate';
+import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
+import FolderOpenOutlinedIcon from '@mui/icons-material/FolderOpenOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import AddIcon from '@mui/icons-material/Add';
 import StarIcon from '@mui/icons-material/Star';
@@ -65,6 +67,10 @@ export const ProductFormPage = () => {
   const [features, setFeatures] = useState([]);
 
   const [newImageUrl, setNewImageUrl] = useState('');
+  const [selectedPrimaryFile, setSelectedPrimaryFile] = useState(null);
+  const [primaryLocalPreview, setPrimaryLocalPreview] = useState('');
+  const [selectedGalleryFile, setSelectedGalleryFile] = useState(null);
+  const [galleryLocalPreview, setGalleryLocalPreview] = useState('');
   const [uploadingImage, setUploadingImage] = useState(false);
 
   // New variant temp inputs - clean without hardcoded placeholder defaults
@@ -174,13 +180,24 @@ export const ProductFormPage = () => {
     setNewImageUrl('');
   };
 
-  const handleFileUpload = async (e) => {
+  const handleSelectGalleryFile = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setApiError('Please select a valid image file.');
+      return;
+    }
+    if (galleryLocalPreview) URL.revokeObjectURL(galleryLocalPreview);
+    setSelectedGalleryFile(file);
+    setGalleryLocalPreview(URL.createObjectURL(file));
+    e.target.value = '';
+  };
 
+  const handleUploadGalleryFile = async () => {
+    if (!selectedGalleryFile) return;
     setUploadingImage(true);
     try {
-      const res = await adminProductService.uploadImage(file);
+      const res = await adminProductService.uploadImage(selectedGalleryFile);
       const isFirst = images.length === 0;
       setImages((prev) => [
         ...prev,
@@ -190,21 +207,34 @@ export const ProductFormPage = () => {
           isPrimary: isFirst,
         },
       ]);
+      if (galleryLocalPreview) URL.revokeObjectURL(galleryLocalPreview);
+      setSelectedGalleryFile(null);
+      setGalleryLocalPreview('');
     } catch (err) {
       setApiError(err.message || 'Image upload failed');
     } finally {
       setUploadingImage(false);
-      e.target.value = '';
     }
   };
 
-  const handlePrimaryUpload = async (e) => {
+  const handleSelectPrimaryFile = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setApiError('Please select a valid image file.');
+      return;
+    }
+    if (primaryLocalPreview) URL.revokeObjectURL(primaryLocalPreview);
+    setSelectedPrimaryFile(file);
+    setPrimaryLocalPreview(URL.createObjectURL(file));
+    e.target.value = '';
+  };
 
+  const handlePrimaryUpload = async () => {
+    if (!selectedPrimaryFile) return;
     setUploadingImage(true);
     try {
-      const res = await adminProductService.uploadImage(file);
+      const res = await adminProductService.uploadImage(selectedPrimaryFile);
       setImages((prev) => {
         const hasExisting = prev.length > 0;
         if (hasExisting) {
@@ -220,11 +250,13 @@ export const ProductFormPage = () => {
           return [{ imageUrl: res.fileUrl, displayOrder: 0, isPrimary: true }];
         }
       });
+      if (primaryLocalPreview) URL.revokeObjectURL(primaryLocalPreview);
+      setSelectedPrimaryFile(null);
+      setPrimaryLocalPreview('');
     } catch (err) {
       setApiError(err.message || 'Image upload failed');
     } finally {
       setUploadingImage(false);
-      e.target.value = '';
     }
   };
 
@@ -337,7 +369,7 @@ export const ProductFormPage = () => {
             <ArrowBackIcon />
           </IconButton>
         </Tooltip>
-        <Typography variant="h4" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+        <Typography variant="h4" sx={{ fontWeight: 700 }}>
           {isEdit ? 'Edit Product Details' : 'Create New Luxury Formulation'}
         </Typography>
       </Box>
@@ -497,10 +529,10 @@ export const ProductFormPage = () => {
                               justifyContent: 'center',
                             }}
                           >
-                            {primaryImage?.imageUrl ? (
+                            {primaryLocalPreview || primaryImage?.imageUrl ? (
                               <Box
                                 component="img"
-                                src={primaryImage.imageUrl}
+                                src={primaryLocalPreview || primaryImage.imageUrl}
                                 alt="Current product display"
                                 sx={{ width: '100%', height: '100%', objectFit: 'contain', p: 0.5 }}
                               />
@@ -518,31 +550,51 @@ export const ProductFormPage = () => {
                           Upload New Primary Image:
                         </Typography>
                         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
-                          Select an image from your device. If no new file is chosen, the existing image remains unchanged.
+                          Step 1: Choose an image file from your device. Step 2: Click Upload to save it.
                         </Typography>
 
-                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.25, alignItems: 'center' }}>
                           <Button
-                            variant="contained"
+                            variant="outlined"
                             component="label"
-                            loading={uploadingImage}
-                            startIcon={<AddPhotoAlternateIcon />}
+                            disabled={uploadingImage}
+                            startIcon={<FolderOpenOutlinedIcon />}
                             sx={{
                               borderRadius: '20px',
-                              px: 2.5,
+                              px: 2,
                               textTransform: 'none',
-                              fontWeight: 700,
+                              fontWeight: 600,
                             }}
                           >
-                            Choose File / Upload
-                            <input type="file" hidden accept="image/*" onChange={handlePrimaryUpload} />
+                            Choose File
+                            <input type="file" hidden accept="image/*" onChange={handleSelectPrimaryFile} />
                           </Button>
 
-                          {primaryImage?.imageUrl && (
+                          <Button
+                            variant="contained"
+                            disabled={uploadingImage || !selectedPrimaryFile}
+                            loading={uploadingImage}
+                            onClick={handlePrimaryUpload}
+                            startIcon={<CloudUploadOutlinedIcon />}
+                            sx={{
+                              borderRadius: '20px',
+                              px: 2,
+                              textTransform: 'none',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {uploadingImage ? 'Uploading...' : 'Upload'}
+                          </Button>
+
+                          {selectedPrimaryFile ? (
+                            <Typography variant="caption" color="primary.main" sx={{ fontWeight: 600 }}>
+                              Selected: <strong>{selectedPrimaryFile.name}</strong>
+                            </Typography>
+                          ) : primaryImage?.imageUrl ? (
                             <Typography variant="caption" color="text.secondary">
                               File: <strong>{primaryImage.imageUrl.substring(primaryImage.imageUrl.lastIndexOf('/') + 1)}</strong>
                             </Typography>
-                          )}
+                          ) : null}
                         </Box>
                       </Grid>
                     </Grid>
@@ -556,32 +608,59 @@ export const ProductFormPage = () => {
               </Typography>
 
               {/* Add Additional Image Controls */}
-              <Grid container spacing={2} alignItems="center" sx={{ mb: 3 }}>
-                <Grid item xs={12} sm={7}>
+              <Grid container spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                <Grid item xs={12} sm={5}>
                   <Input
                     placeholder="Paste image URL (https://...)"
                     value={newImageUrl}
                     onChange={(e) => setNewImageUrl(e.target.value)}
                   />
                 </Grid>
-                <Grid item xs={6} sm={2.5}>
+                <Grid item xs={4} sm={2}>
                   <Button variant="outlined" fullWidth onClick={handleAddImageUrl}>
                     Add URL
                   </Button>
                 </Grid>
-                <Grid item xs={6} sm={2.5}>
+                <Grid item xs={4} sm={2.5}>
                   <Button
                     variant="outlined"
                     component="label"
                     fullWidth
-                    loading={uploadingImage}
-                    startIcon={<AddPhotoAlternateIcon />}
+                    disabled={uploadingImage}
+                    startIcon={<FolderOpenOutlinedIcon />}
                   >
-                    Add File
-                    <input type="file" hidden accept="image/*" onChange={handleFileUpload} />
+                    Choose File
+                    <input type="file" hidden accept="image/*" onChange={handleSelectGalleryFile} />
+                  </Button>
+                </Grid>
+                <Grid item xs={4} sm={2.5}>
+                  <Button
+                    variant="contained"
+                    fullWidth
+                    disabled={uploadingImage || !selectedGalleryFile}
+                    loading={uploadingImage}
+                    onClick={handleUploadGalleryFile}
+                    startIcon={<CloudUploadOutlinedIcon />}
+                  >
+                    Upload
                   </Button>
                 </Grid>
               </Grid>
+              {selectedGalleryFile && (
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+                  {galleryLocalPreview && (
+                    <Box
+                      component="img"
+                      src={galleryLocalPreview}
+                      alt="Selected gallery preview"
+                      sx={{ width: 42, height: 42, borderRadius: 1.5, objectFit: 'cover', border: '1px solid #EAE3DD' }}
+                    />
+                  )}
+                  <Typography variant="caption" color="primary.main" sx={{ fontWeight: 600 }}>
+                    Ready to upload: <strong>{selectedGalleryFile.name}</strong> — click &ldquo;Upload&rdquo; to add it.
+                  </Typography>
+                </Box>
+              )}
 
               {/* Images Grid */}
               <Grid container spacing={2}>

@@ -21,7 +21,7 @@ export const ProductPrice = ({
           fontWeight: 700,
           color: '#1C1A1A',
           fontSize: priceFontSize,
-          fontFamily: "'Outfit', sans-serif",
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
           letterSpacing: '-0.02em',
         }}
       >

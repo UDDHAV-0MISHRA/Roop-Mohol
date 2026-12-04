@@ -24,6 +24,7 @@ import { ProductEnquiryModal } from '../../../components/product/ProductEnquiry/
 import { WhatsAppWelcomeModal } from '../../../components/product/WhatsAppWelcome/WhatsAppWelcomeModal';
 import { ProductGrid } from '../../../components/product/ProductGrid/ProductGrid';
 import { ErrorState } from '../../../components/common/ErrorState/ErrorState';
+import { BackButton } from '../../../components/common/BackButton/BackButton';
 import { productService } from '../services/productService';
 import { getProductWhatsAppUrl } from '../../../components/layout/WhatsAppButton/WhatsAppButton';
 
@@ -88,7 +89,10 @@ export const ProductDetailsPage = () => {
   if (error || !product) {
     return (
       <PageContainer>
-        <Container maxWidth="xl" sx={{ py: 8 }}>
+        <Container maxWidth="xl" sx={{ py: 6 }}>
+          <Box sx={{ mb: 3 }}>
+            <BackButton fallbackTo="/products" />
+          </Box>
           <ErrorState
             title="Cosmetic Product Not Found"
             message="The requested luxury product may have been archived or is temporarily unavailable."
@@ -132,9 +136,11 @@ export const ProductDetailsPage = () => {
 
   return (
     <PageContainer>
-      <Container maxWidth="xl" sx={{ py: { xs: 3, md: 6 } }}>
-        {/* Breadcrumbs */}
-        <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', mb: 3, flexWrap: 'wrap' }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 3, md: 5 } }}>
+        {/* Back Button & Breadcrumbs */}
+        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mb: 3, flexWrap: 'wrap' }}>
+          <BackButton fallbackTo="/products" />
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
           <Typography component={Link} to="/" variant="caption" sx={{ color: '#8A807A', '&:hover': { color: '#B86B60' } }}>
             Home
           </Typography>
@@ -159,6 +165,7 @@ export const ProductDetailsPage = () => {
           <Typography variant="caption" sx={{ color: '#1C1A1A', fontWeight: 600 }}>
             {product.name}
           </Typography>
+          </Box>
         </Box>
 
         <Grid container spacing={{ xs: 3, md: 6 }}>
@@ -202,9 +209,7 @@ export const ProductDetailsPage = () => {
             <Typography
               variant="h2"
               sx={{
-                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.5rem' },
                 color: '#1C1A1A',
-                lineHeight: 1.25,
                 mb: 1.5,
               }}
             >
@@ -347,10 +352,10 @@ export const ProductDetailsPage = () => {
         {/* Related Formulations Carousel / Grid */}
         {relatedProducts.length > 0 && (
           <Box sx={{ mt: 10 }}>
-            <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
+            <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
               COMPLETE THE REGAL LOOK
             </Typography>
-            <Typography variant="h3" sx={{ fontSize: { xs: '1.75rem', sm: '2.25rem' }, mb: 4 }}>
+            <Typography variant="h3" sx={{ mb: 4 }}>
               Related Formulations
             </Typography>
             <ProductGrid products={relatedProducts} />

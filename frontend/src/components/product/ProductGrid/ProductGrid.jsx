@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Grid } from '@mui/material';
 import { ProductCard } from '../ProductCard/ProductCard';
 import { SkeletonCard } from '../../common/Skeleton/SkeletonCard';
@@ -12,6 +12,8 @@ export const ProductGrid = ({
   emptyDescription,
   onClearFilters,
 }) => {
+  const [hoveredProductId, setHoveredProductId] = useState(null);
+
   if (loading) {
     return (
       <Grid container spacing={{ xs: 1.5, sm: 2, md: 3 }}>
@@ -39,7 +41,13 @@ export const ProductGrid = ({
     <Grid container spacing={{ xs: 1.5, sm: 2, md: 3 }}>
       {products.map((product) => (
         <Grid item xs={6} sm={4} md={3} key={product.id}>
-          <ProductCard product={product} />
+          <ProductCard
+            product={product}
+            isBlurred={hoveredProductId !== null && hoveredProductId !== product.id}
+            onHoverChange={(isHovered) =>
+              setHoveredProductId(isHovered ? product.id : null)
+            }
+          />
         </Grid>
       ))}
     </Grid>

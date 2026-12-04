@@ -161,7 +161,7 @@ export const ProductListPage = () => {
       {/* Header & Action */}
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
         <Box>
-          <Typography variant="h4" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Product Catalog
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -236,10 +236,12 @@ export const ProductListPage = () => {
           onChange={(e) => handleSearchChange(e.target.value)}
           fullWidth
           sx={{
-            fontSize: '0.9rem',
+            fontSize: '0.85rem',
+            height: 36,
             color: (theme) => theme.palette.text.primary,
             '& .MuiInputBase-input': {
-              padding: '11px !important',
+              padding: '0 10px !important',
+              height: 36,
             },
             '& input::placeholder': {
               textAlign: 'left',
@@ -394,7 +396,7 @@ export const ProductListPage = () => {
 
       {/* Delete Confirmation Modal */}
       <Dialog open={deleteTargetId !== null} onClose={() => setDeleteTargetId(null)}>
-        <DialogTitle sx={{ fontFamily: "'Playfair Display', serif" }}>Delete Product?</DialogTitle>
+        <DialogTitle sx={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 700 }}>Delete Product?</DialogTitle>
         <DialogContent>
           <DialogContentText>
             Are you sure you want to permanently delete this product? All linked images, variants, and features will also be removed.

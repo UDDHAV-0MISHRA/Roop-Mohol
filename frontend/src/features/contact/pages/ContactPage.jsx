@@ -64,10 +64,10 @@ export const ContactPage = () => {
     <PageContainer>
       <Container maxWidth="lg" sx={{ py: 6 }}>
         <Box sx={{ textAlign: 'center', mb: 6 }}>
-          <Typography variant="overline" sx={{ color: '#B86B60', fontWeight: 700, letterSpacing: '0.15em' }}>
+          <Typography variant="overline" sx={{ color: '#B86B60', display: 'block' }}>
             BEAUTY CONCIERGE
           </Typography>
-          <Typography variant="h1" sx={{ fontSize: { xs: '2.25rem', md: '3.25rem' }, color: '#1C1A1A', mb: 2 }}>
+          <Typography variant="h2" sx={{ color: '#1C1A1A', mb: 2 }}>
             Contact &amp; Personal Inquiries
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640, mx: 'auto' }}>
@@ -79,7 +79,7 @@ export const ContactPage = () => {
           {/* Contact Details Card */}
           <Grid item xs={12} md={5}>
             <Paper sx={{ p: 4, borderRadius: 3, border: '1px solid #EAE3DD', backgroundColor: '#FFFFFF', height: '100%' }}>
-              <Typography variant="h5" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, mb: 3 }}>
+              <Typography variant="h4" sx={{ mb: 3 }}>
                 Get In Touch
               </Typography>
 
@@ -143,7 +143,7 @@ export const ContactPage = () => {
           {/* Contact / Enquiry Form */}
           <Grid item xs={12} md={7}>
             <Paper sx={{ p: 4, borderRadius: 3, border: '1px solid #EAE3DD', backgroundColor: '#FFFFFF' }}>
-              <Typography variant="h5" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, mb: 2 }}>
+              <Typography variant="h4" sx={{ mb: 2 }}>
                 Send a Message
               </Typography>
 
@@ -186,7 +186,7 @@ export const ContactPage = () => {
                     helperText={errors.message?.message}
                   />
 
-                  <Button type="submit" variant="contained" color="primary" size="large" loading={submitting}>
+                  <Button type="submit" variant="contained" color="primary" fullWidth loading={submitting}>
                     Submit Inquiry
                   </Button>
                 </Box>

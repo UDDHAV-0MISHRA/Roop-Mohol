@@ -165,9 +165,9 @@ export const Header = ({ onSearch }) => {
                 display: { xs: 'none', sm: 'flex' },
                 alignItems: 'center',
                 backgroundColor: '#F7F3F0',
-                borderRadius: '50px',
-                px: 2,
-                py: 0.6,
+                borderRadius: '20px',
+                height: 36,
+                px: 1.75,
                 width: { sm: 220, md: 260 },
                 border: '1px solid #EBE4DE',
                 transition: 'all 0.2s ease',
@@ -186,7 +186,7 @@ export const Header = ({ onSearch }) => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 sx={{
                   fontSize: '0.875rem',
-                  fontFamily: "'Outfit', sans-serif",
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
                   width: '100%',
                 }}
               />
@@ -205,7 +205,9 @@ export const Header = ({ onSearch }) => {
                   color: '#4A4440',
                   fontSize: '0.8125rem',
                   borderRadius: '20px',
-                  px: 1.75,
+                  height: 36,
+                  minHeight: 36,
+                  px: 2,
                   '&:hover': {
                     borderColor: '#B86B60',
                     color: '#B86B60',

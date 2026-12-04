@@ -39,7 +39,7 @@ export const EmptyState = ({
       </Box>
       <Typography
         variant="h5"
-        sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, mb: 1 }}
+        sx={{ fontWeight: 700, mb: 1 }}
       >
         {title}
       </Typography>

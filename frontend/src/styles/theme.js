@@ -153,75 +153,105 @@ export const createRoopmoholTheme = (themeId = 'default') => {
       subtle: p.subtle,
     },
     typography: {
-      fontFamily: "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       h1: {
-        fontFamily: "'Playfair Display', Georgia, serif",
-        fontWeight: 600,
-        letterSpacing: '-0.02em',
-        fontSize: '2.5rem',
-        '@media (max-width: 768px)': {
-          fontSize: '1.75rem',
+        fontFamily: "'Cormorant Garamond', Georgia, serif",
+        fontWeight: 700,
+        letterSpacing: '-0.015em',
+        lineHeight: 1.15,
+        fontSize: '2.35rem',
+        '@media (max-width: 900px)': {
+          fontSize: '1.95rem',
+        },
+        '@media (max-width: 600px)': {
+          fontSize: '1.65rem',
         },
       },
       h2: {
-        fontFamily: "'Playfair Display', Georgia, serif",
-        fontWeight: 600,
+        fontFamily: "'Cormorant Garamond', Georgia, serif",
+        fontWeight: 700,
         letterSpacing: '-0.01em',
-        fontSize: '2rem',
-        '@media (max-width: 768px)': {
-          fontSize: '1.45rem',
+        lineHeight: 1.2,
+        fontSize: '1.85rem',
+        '@media (max-width: 900px)': {
+          fontSize: '1.6rem',
+        },
+        '@media (max-width: 600px)': {
+          fontSize: '1.4rem',
         },
       },
       h3: {
-        fontFamily: "'Playfair Display', Georgia, serif",
-        fontWeight: 600,
-        fontSize: '1.75rem',
-        '@media (max-width: 768px)': {
-          fontSize: '1.3rem',
+        fontFamily: "'Cormorant Garamond', Georgia, serif",
+        fontWeight: 700,
+        letterSpacing: '-0.005em',
+        lineHeight: 1.22,
+        fontSize: '1.55rem',
+        '@media (max-width: 900px)': {
+          fontSize: '1.35rem',
+        },
+        '@media (max-width: 600px)': {
+          fontSize: '1.2rem',
         },
       },
       h4: {
-        fontFamily: "'Playfair Display', Georgia, serif",
-        fontWeight: 600,
-        fontSize: '1.5rem',
-        '@media (max-width: 768px)': {
-          fontSize: '1.15rem',
+        fontFamily: "'Cormorant Garamond', Georgia, serif",
+        fontWeight: 700,
+        lineHeight: 1.25,
+        fontSize: '1.32rem',
+        '@media (max-width: 600px)': {
+          fontSize: '1.125rem',
         },
       },
       h5: {
-        fontFamily: "'Playfair Display', Georgia, serif",
-        fontWeight: 500,
-        fontSize: '1.25rem',
-        '@media (max-width: 768px)': {
-          fontSize: '1rem',
+        fontFamily: "'Cormorant Garamond', Georgia, serif",
+        fontWeight: 700,
+        lineHeight: 1.3,
+        fontSize: '1.1rem',
+        '@media (max-width: 600px)': {
+          fontSize: '0.98rem',
         },
       },
       h6: {
-        fontFamily: "'Outfit', sans-serif",
+        fontFamily: "'Plus Jakarta Sans', sans-serif",
         fontWeight: 600,
-        fontSize: '1.1rem',
-        '@media (max-width: 768px)': {
-          fontSize: '0.9rem',
+        lineHeight: 1.35,
+        fontSize: '0.92rem',
+        '@media (max-width: 600px)': {
+          fontSize: '0.85rem',
         },
       },
       body1: {
-        fontSize: '1rem',
-        '@media (max-width: 768px)': {
-          fontSize: '0.875rem',
+        fontSize: '0.875rem',
+        lineHeight: 1.55,
+        '@media (max-width: 600px)': {
+          fontSize: '0.825rem',
         },
       },
       body2: {
-        fontSize: '0.875rem',
-        '@media (max-width: 768px)': {
-          fontSize: '0.8rem',
+        fontSize: '0.8rem',
+        lineHeight: 1.5,
+        '@media (max-width: 600px)': {
+          fontSize: '0.76rem',
         },
       },
+      caption: {
+        fontSize: '0.74rem',
+      },
+      overline: {
+        fontFamily: "'Plus Jakarta Sans', sans-serif",
+        fontSize: '0.7rem',
+        fontWeight: 700,
+        letterSpacing: '0.16em',
+        lineHeight: 1.4,
+      },
       button: {
+        fontFamily: "'Plus Jakarta Sans', sans-serif",
         textTransform: 'none',
         fontWeight: 600,
-        letterSpacing: '0.04em',
-        '@media (max-width: 768px)': {
-          fontSize: '0.825rem',
+        fontSize: '0.8125rem',
+        letterSpacing: '0.02em',
+        '@media (max-width: 600px)': {
+          fontSize: '0.78rem',
         },
       },
     },
@@ -241,19 +271,44 @@ export const createRoopmoholTheme = (themeId = 'default') => {
       MuiButton: {
         styleOverrides: {
           root: {
-            borderRadius: 24,
-            padding: '10px 22px',
-            minHeight: 44,
+            borderRadius: 20,
+            padding: '0 16px',
+            height: 36,
+            minHeight: 36,
+            minWidth: 36,
+            boxSizing: 'border-box',
             boxShadow: 'none',
+            fontSize: '0.8125rem',
             transition: 'all 0.25s ease-in-out',
             '@media (max-width: 600px)': {
+              height: 36,
               minHeight: 36,
-              padding: '6px 16px',
-              fontSize: '0.8125rem',
+              padding: '0 14px',
+              fontSize: '0.78rem',
             },
             '&:hover': {
               transform: 'translateY(-1px)',
               boxShadow: `0 6px 20px ${alpha(p.primary.main, 0.3)}`,
+            },
+          },
+          sizeSmall: {
+            height: 36,
+            minHeight: 36,
+            padding: '0 14px',
+            '@media (max-width: 600px)': {
+              height: 36,
+              minHeight: 36,
+              padding: '0 12px',
+            },
+          },
+          sizeLarge: {
+            height: 36,
+            minHeight: 36,
+            padding: '0 22px',
+            '@media (max-width: 600px)': {
+              height: 36,
+              minHeight: 36,
+              padding: '0 18px',
             },
           },
           containedPrimary: {
@@ -306,16 +361,26 @@ export const createRoopmoholTheme = (themeId = 'default') => {
           },
         },
       },
+      MuiIconButton: {
+        styleOverrides: {
+          root: {
+            width: 36,
+            height: 36,
+          },
+        },
+      },
       MuiTableCell: {
         styleOverrides: {
           root: {
             borderColor: p.divider,
             color: p.text.primary,
+            fontSize: '0.8125rem',
           },
           head: {
             backgroundColor: isDark ? alpha(p.primary.main, 0.1) : p.subtle,
             color: p.text.primary,
             fontWeight: 700,
+            fontSize: '0.8rem',
           },
         },
       },
@@ -329,16 +394,25 @@ export const createRoopmoholTheme = (themeId = 'default') => {
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
-            borderRadius: 24,
+            borderRadius: 20,
             backgroundColor: p.background.paper,
-            fontSize: '0.875rem',
+            fontSize: '0.825rem',
+            boxSizing: 'border-box',
+            '&:not(.MuiInputBase-multiline)': {
+              height: 36,
+              minHeight: 36,
+            },
             '@media (max-width: 600px)': {
-              borderRadius: 24,
-              fontSize: '0.8125rem',
+              borderRadius: 20,
+              fontSize: '0.8rem',
+              '&:not(.MuiInputBase-multiline)': {
+                height: 36,
+                minHeight: 36,
+              },
             },
             '& fieldset': {
               borderColor: p.divider,
-              borderRadius: 24,
+              borderRadius: 20,
             },
             '& .MuiOutlinedInput-notchedOutline legend': {
               float: 'unset',
@@ -353,13 +427,15 @@ export const createRoopmoholTheme = (themeId = 'default') => {
           },
           input: {
             textAlign: 'left',
-            padding: '11px !important',
+            padding: '0 12px !important',
+            height: '100%',
+            boxSizing: 'border-box',
             '&::placeholder': {
               textAlign: 'left',
               opacity: 0.7,
             },
             '&:not(.MuiInputBase-inputMultiline)': {
-              padding: '11px !important',
+              padding: '0 12px !important',
             },
           },
         },
@@ -370,19 +446,19 @@ export const createRoopmoholTheme = (themeId = 'default') => {
             textAlign: 'left',
             transformOrigin: 'top left',
             color: p.text.secondary,
-            fontSize: '0.875rem',
-            transform: 'translate(11px, 11px) scale(1)',
+            fontSize: '0.825rem',
+            transform: 'translate(12px, 8px) scale(1)',
             '&.MuiInputLabel-sizeSmall': {
-              transform: 'translate(11px, 11px) scale(1)',
+              transform: 'translate(12px, 8px) scale(1)',
             },
             '&.MuiInputLabel-shrink': {
-              transform: 'translate(11px, -9px) scale(0.75)',
+              transform: 'translate(12px, -9px) scale(0.75)',
             },
             '@media (max-width: 600px)': {
-              fontSize: '0.8125rem',
-              transform: 'translate(11px, 11px) scale(1)',
+              fontSize: '0.8rem',
+              transform: 'translate(12px, 8px) scale(1)',
               '&.MuiInputLabel-shrink': {
-                transform: 'translate(11px, -9px) scale(0.75)',
+                transform: 'translate(12px, -9px) scale(0.75)',
               },
             },
             '&.Mui-focused': {

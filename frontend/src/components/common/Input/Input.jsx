@@ -1,38 +1,35 @@
 import React, { forwardRef } from 'react';
-import { TextField, useTheme, useMediaQuery } from '@mui/material';
+import { TextField } from '@mui/material';
 
-export const Input = forwardRef(({ size, sx, InputLabelProps, ...props }, ref) => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const effectiveSize = size || (isMobile ? 'small' : 'medium');
-
+export const Input = forwardRef(({ size = 'small', sx, ...props }, ref) => {
   return (
     <TextField
       inputRef={ref}
       variant="outlined"
       fullWidth
-      size={effectiveSize}
-      InputLabelProps={{
-        shrink: true,
-        ...InputLabelProps,
-      }}
+      size={size}
       {...props}
       sx={{
         '& .MuiOutlinedInput-root': {
-          borderRadius: '24px',
+          borderRadius: '20px',
           backgroundColor: (t) => t.palette.background.paper,
           color: (t) => t.palette.text.primary,
-          fontSize: { xs: '0.8125rem', sm: '0.875rem' },
+          fontSize: { xs: '0.8rem', sm: '0.825rem' },
+          boxSizing: 'border-box',
           transition: 'border-color 0.2s ease-in-out, background-color 0.3s ease',
+          ...(!props.multiline && {
+            height: 36,
+            minHeight: 36,
+          }),
           '&.MuiInputBase-adornedStart': {
-            paddingLeft: '11px',
+            paddingLeft: '12px',
           },
           '&.MuiInputBase-adornedEnd': {
-            paddingRight: '11px',
+            paddingRight: '12px',
           },
           '& fieldset': {
             borderColor: (t) => t.palette.divider,
-            borderRadius: '24px',
+            borderRadius: '20px',
           },
           '&:hover fieldset': {
             borderColor: (t) => t.palette.primary.light,
@@ -44,7 +41,7 @@ export const Input = forwardRef(({ size, sx, InputLabelProps, ...props }, ref) =
         },
         '& .MuiOutlinedInput-notchedOutline': {
           textAlign: 'left',
-          borderRadius: '24px',
+          borderRadius: '20px',
         },
         '& .MuiOutlinedInput-notchedOutline legend': {
           textAlign: 'left',
@@ -54,10 +51,10 @@ export const Input = forwardRef(({ size, sx, InputLabelProps, ...props }, ref) =
           textAlign: 'left',
           transformOrigin: 'top left',
           color: (t) => t.palette.text.secondary,
-          fontSize: { xs: '0.8125rem', sm: '0.875rem' },
-          transform: 'translate(11px, 11px) scale(1)',
+          fontSize: { xs: '0.8rem', sm: '0.825rem' },
+          transform: 'translate(12px, 8px) scale(1)',
           '&.MuiInputLabel-shrink': {
-            transform: 'translate(11px, -9px) scale(0.75)',
+            transform: 'translate(12px, -9px) scale(0.75)',
           },
           '&.Mui-focused': {
             color: (t) => t.palette.primary.main,
@@ -65,21 +62,22 @@ export const Input = forwardRef(({ size, sx, InputLabelProps, ...props }, ref) =
         },
         '& .MuiInputBase-input': {
           color: (t) => t.palette.text.primary,
-          fontSize: { xs: '0.8125rem', sm: '0.875rem' },
+          fontSize: { xs: '0.8rem', sm: '0.825rem' },
           textAlign: 'left',
           ...(!props.multiline && {
-            padding: '11px !important',
+            padding: '0 12px !important',
+            height: '100%',
+            boxSizing: 'border-box',
             '&.MuiInputBase-inputAdornedStart': {
-              paddingLeft: '0 !important',
+              paddingLeft: '4px !important',
             },
             '&.MuiInputBase-inputAdornedEnd': {
-              paddingRight: '0 !important',
+              paddingRight: '4px !important',
             },
           }),
           '&::placeholder': {
             textAlign: 'left',
-            opacity: 0.45,
-            color: (t) => t.palette.text.secondary,
+            opacity: 0.7,
           },
         },
         '& input': {
@@ -87,35 +85,33 @@ export const Input = forwardRef(({ size, sx, InputLabelProps, ...props }, ref) =
         },
         '& input::placeholder': {
           textAlign: 'left',
-          opacity: 0.45,
-          color: (t) => t.palette.text.secondary,
+          opacity: 0.7,
         },
         '& textarea': {
           textAlign: 'left',
         },
         '& textarea::placeholder': {
           textAlign: 'left',
-          opacity: 0.45,
-          color: (t) => t.palette.text.secondary,
+          opacity: 0.7,
         },
         '& .MuiInputBase-multiline': {
-          padding: '11px !important',
-          borderRadius: '24px',
+          padding: '10px 12px !important',
+          borderRadius: '20px',
         },
         '& .MuiSelect-select': {
-          fontSize: { xs: '0.8125rem', sm: '0.875rem' },
-          padding: '11px !important',
-          paddingRight: '32px !important',
-          borderRadius: '24px',
+          fontSize: { xs: '0.8rem', sm: '0.825rem' },
+          padding: '0 32px 0 12px !important',
+          height: '36px !important',
+          borderRadius: '20px',
           textAlign: 'left',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'flex-start',
         },
         '& .MuiFormHelperText-root': {
-          fontSize: { xs: '0.7rem', sm: '0.75rem' },
-          mt: 0.5,
-          px: 1,
+          fontSize: { xs: '0.7rem', sm: '0.72rem' },
+          mt: 0.4,
+          px: 1.5,
           textAlign: 'left',
         },
         ...sx,

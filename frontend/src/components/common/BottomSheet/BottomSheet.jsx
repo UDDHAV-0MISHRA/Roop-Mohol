@@ -37,7 +37,7 @@ export const BottomSheet = ({
 
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
         {title && (
-          <Typography variant="h6" sx={{ fontFamily: "'Playfair Display', serif", fontWeight: 600 }}>
+          <Typography variant="h5" sx={{ fontWeight: 700 }}>
             {title}
           </Typography>
         )}
